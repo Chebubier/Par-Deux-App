@@ -1,0 +1,40 @@
+import { createClient } from '@supabase/supabase-js'
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../config'
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+
+export type Profile = {
+  id: string
+  display_name: string
+  requested_name: string
+  name_conflict: boolean
+  status: 'pending' | 'approved' | 'deactivated'
+  role: 'player' | 'admin'
+  lk: number
+  best_lk: number
+  matches_played: number
+  wins: number
+  avatar_url: string | null
+  created_at: string
+}
+
+/** Ruft die Edge Function "users" auf und liefert eine verständliche Fehlermeldung. */
+export async function callUsersFunction(body: Record<string, unknown>): Promise<void> {
+  const { data, error } = await supabase.functions.invoke('users', { body })
+  if (error) {
+    let message = 'Verbindung zum Server fehlgeschlagen.'
+    try {
+      const ctx = (error as { context?: Response }).context
+      const json = ctx ? await ctx.json() : null
+      if (json?.error) message = json.error
+    } catch {
+      /* Standardmeldung behalten */
+    }
+    throw new Error(message)
+  }
+  if (data?.error) throw new Error(data.error)
+}
+
+export function formatLk(lk: number): string {
+  return Number(lk).toFixed(1).replace('.', ',')
+}

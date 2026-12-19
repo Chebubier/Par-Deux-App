@@ -1,0 +1,21 @@
+# Entscheidungslog
+
+| Datum | Entscheidung | Begründung |
+|---|---|---|
+| 19.12.2026 | Erst Strategie, dann Code. Kein Code/Repo ohne Max' Freigabe. | Wunsch von Max |
+| 19.12.2026 | Null Kosten, keine Kreditkarte, keine Paid-Upgrades, keine zugekauften Tokens. | Harte Vorgabe |
+| 19.12.2026 | Web-App (PWA) für iPhone, kein App Store. | App-Store-Gebühr vermeiden |
+| 19.12.2026 | Online-first mit lokalem Offline-Puffer. | Netz meist gut, Funklöcher abfangen |
+| 19.12.2026 | Ein Scorekeeper pro Match; Teilnahme nur nach Zustimmung; Start mit den bereits Zugestimmten. | Max |
+| 19.12.2026 | LK nur nach Platzierung, Bereich 0–20, Start 15, Mindestgewinn bei Sieg, Gleichstand = halber Sieg. | Max |
+| 19.12.2026 | Gewertet ab 5 Löchern; Abbruch ohne Wertung jederzeit; ungewertete Matches auch mit Gästen. | Max |
+| 19.12.2026 | Lochgewichtung: bis 10 Löcher gleich, darüber leicht steigend. | Max |
+| 19.12.2026 | Erster Lochwähler zufällig, dann reihum. | Max |
+| 19.12.2026 | Login: Vor-/Nachname + Passwort, ohne E-Mail. | Max |
+| 19.12.2026 | Versteckter Admin-Bereich: Freigabe (mit Hinweis bei doppeltem Namen), Passwort-Reset, Sandbox. | Max |
+| 19.12.2026 | Profilbild oder Icon-Avatar; How-to-Seite; Design schlicht und sehr modern. | Max |
+| 19.12.2026 | **Backend: Supabase Free.** | Alles im Gratis-Plan möglich |
+| 19.12.2026 | **Frontend-Hosting: GitHub Pages** (kein Cloudflare). Accounts: nur GitHub + Supabase. | Ein Account weniger |
+| 19.12.2026 | **Ein öffentliches Repository** (für GitHub Pages im Gratis-Plan). Keine Geheimnisse (service_role key) im Repo. | Einfachste Einrichtung |
+| 19.12.2026 | Meilensteine: 1. Login + Admin-Freigabe, 2. Match + Scorekarte, 3. LK + Sandbox, 4. Rangliste, Statistiken, How-to, Design. | Max |
+| 19.12.2026 | Arbeitsordner Max' lokaler Projektordner. | Max |

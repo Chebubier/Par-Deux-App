@@ -1,0 +1,43 @@
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider, useAuth } from './lib/auth'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Home from './pages/Home'
+import Admin from './pages/Admin'
+
+function Routed() {
+  const { loading, profile } = useAuth()
+  if (loading) {
+    return (
+      <div className="screen center">
+        <div className="spinner" aria-label="Lädt" />
+      </div>
+    )
+  }
+  if (!profile) {
+    return (
+      <Routes>
+        <Route path="/registrieren" element={<Register />} />
+        <Route path="*" element={<Login />} />
+      </Routes>
+    )
+  }
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      {/* Versteckter Admin-Bereich: nicht verlinkt, Rechte prüft der Server */}
+      <Route path="/admin" element={profile.role === 'admin' ? <Admin /> : <Navigate to="/" />} />
+      <Route path="*" element={<Navigate to="/" />} />
+    </Routes>
+  )
+}
+
+export default function App() {
+  return (
+    <HashRouter>
+      <AuthProvider>
+        <Routed />
+      </AuthProvider>
+    </HashRouter>
+  )
+}
