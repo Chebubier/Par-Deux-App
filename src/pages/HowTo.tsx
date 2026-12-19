@@ -1,13 +1,8 @@
-import { Link } from 'react-router-dom'
-
 export default function HowTo() {
   return (
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">So geht’s</h1>
-        <Link className="btn ghost small" to="/">
-          Zurück
-        </Link>
       </header>
 
       <section className="card howto">
