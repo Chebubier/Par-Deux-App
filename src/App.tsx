@@ -4,6 +4,8 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Home from './pages/Home'
 import Admin from './pages/Admin'
+import NewMatch from './pages/NewMatch'
+import MatchPage from './pages/Match'
 
 function Routed() {
   const { loading, profile } = useAuth()
@@ -25,6 +27,8 @@ function Routed() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/match/neu" element={<NewMatch />} />
+      <Route path="/match/:id" element={<MatchPage />} />
       {/* Versteckter Admin-Bereich: nicht verlinkt, Rechte prüft der Server */}
       <Route path="/admin" element={profile.role === 'admin' ? <Admin /> : <Navigate to="/" />} />
       <Route path="*" element={<Navigate to="/" />} />

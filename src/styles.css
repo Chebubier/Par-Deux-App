@@ -376,3 +376,359 @@ input:focus {
     transform: rotate(360deg);
   }
 }
+
+/* ---------- Meilenstein 2: Matches ---------- */
+
+.upper {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.hint {
+  margin: 10px 0 0;
+}
+
+.btn.big {
+  padding: 16px 20px;
+  font-size: 1.35rem;
+  width: 100%;
+}
+
+.left {
+  text-align: left;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.highlight {
+  border-color: var(--gold);
+  background: linear-gradient(160deg, rgba(242, 193, 78, 0.12), var(--surface));
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.segmented button {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 9px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: var(--emerald);
+  color: var(--bg);
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font: inherit;
+  color: var(--white);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.pick.picked {
+  border-color: var(--emerald);
+  background: rgba(29, 185, 122, 0.12);
+}
+
+.pick .check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  font-weight: 800;
+}
+
+.pick.picked .check {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.guest-row {
+  margin-top: 10px;
+}
+
+.player-row {
+  padding: 8px 0;
+}
+
+.status-pill {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--muted);
+}
+
+.status-pill.accepted {
+  background: var(--emerald);
+  color: var(--bg);
+}
+
+.status-pill.declined,
+.status-pill.expired {
+  background: var(--danger-bg);
+  color: var(--white);
+}
+
+.chooser {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-darker));
+  border: none;
+}
+
+.chooser-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+
+.hole-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.hole-head h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.score-name {
+  font-weight: 600;
+}
+
+.step {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--white);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.step:active {
+  background: var(--border);
+}
+
+.score-value {
+  width: 56px;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.9rem;
+  color: var(--white);
+  background: var(--border);
+  cursor: pointer;
+}
+
+.score-value:disabled {
+  cursor: default;
+}
+
+.score-value.empty {
+  color: var(--muted);
+  background: transparent;
+  border: 1.5px dashed var(--border);
+}
+
+.score-value.under {
+  background: var(--emerald);
+  color: var(--bg);
+}
+
+.score-value.par {
+  background: #2a3a32;
+}
+
+.score-value.over {
+  background: #3a3a2a;
+}
+
+.score-value.bad {
+  background: var(--danger-bg);
+}
+
+.hole-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.chip {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.chip.open {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+}
+
+.standings {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.standings th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+  padding: 6px 4px;
+}
+
+.standings td {
+  padding: 9px 4px;
+  border-top: 1px solid var(--border);
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.standings th:first-child,
+.standings td:first-child {
+  text-align: left;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.standings td.under {
+  color: var(--emerald);
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.result-row:first-of-type {
+  border-top: none;
+}
+
+.place {
+  width: 28px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.result-row.winner .place {
+  color: var(--gold);
+}
+
+.result-over {
+  min-width: 44px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.4rem;
+}
+
+.list-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.list-link:first-of-type {
+  border-top: none;
+}

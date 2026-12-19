@@ -43,3 +43,6 @@ Dort: Registrierungen freigeben oder ablehnen (mit Hinweis bei doppeltem Namen),
 ## Automatisch im Hintergrund
 - **App veröffentlichen:** bei jeder Änderung auf `main`.
 - **Supabase wach halten:** täglich eine kleine Abfrage, damit das Gratis-Projekt nicht pausiert. Hinweis: GitHub schaltet zeitgesteuerte Abläufe nach 60 Tagen ohne Änderungen im Repository ab. Dann unter **Actions → Supabase wach halten → Enable workflow** wieder einschalten.
+
+## Meilenstein 2: Matches (einmalig)
+Im Supabase **SQL Editor** eine neue Query öffnen, den kompletten Inhalt von [`supabase/migrations/003_matches.sql`](../supabase/migrations/003_matches.sql) einfügen und **Run** klicken. Danach funktionieren Matches, Einladungen und die Scorekarte. Die Live-Aktualisierung für Mitspieler wird dabei automatisch eingeschaltet.
