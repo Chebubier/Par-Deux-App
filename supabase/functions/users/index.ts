@@ -130,6 +130,16 @@ async function reject(body: Record<string, unknown>, adminId: string) {
   return reply({ ok: true })
 }
 
+async function deletePlayer(body: Record<string, unknown>, adminId: string) {
+  const id = String(body.user_id)
+  if (id === adminId) return reply({ error: 'Du kannst dich nicht selbst löschen.' }, 400)
+  const { error: dbError } = await admin.rpc('delete_player_data', { p_id: id })
+  if (dbError) return reply({ error: dbError.message || 'Löschen fehlgeschlagen.' }, 500)
+  const { error } = await admin.auth.admin.deleteUser(id)
+  if (error) return reply({ error: 'Spielerdaten gelöscht, Login-Account aber nicht.' }, 500)
+  return reply({ ok: true })
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return reply({ error: 'Nur POST' }, 405)
@@ -149,6 +159,7 @@ Deno.serve(async (req) => {
   switch (body.action) {
     case 'reset_password': return resetPassword(body)
     case 'reject': return reject(body, adminId)
+    case 'delete_player': return deletePlayer(body, adminId)
     default: return reply({ error: 'Unbekannte Aktion' }, 400)
   }
 })

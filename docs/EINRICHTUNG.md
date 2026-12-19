@@ -54,3 +54,8 @@ Im Supabase **SQL Editor** eine neue Query öffnen, den kompletten Inhalt von [`
 - kannst du im Admin-Bereich unter **Matches** jedes Match löschen (z. B. Testmatches). Bei gewerteten Matches werden danach alle LKs komplett neu berechnet, als hätte es das Match nie gegeben,
 - gibt es im Admin-Bereich die **Sandbox**: fiktive Spieler anlegen, Matches simulieren und die Formel-Werte ausprobieren. Mit „Für echte Matches übernehmen“ gelten die Sandbox-Werte für alle künftigen echten Matches.
 
+## Spieler löschen (einmalig)
+Damit du im Admin-Bereich unter **Spieler** einen Account endgültig löschen kannst (samt seiner Matches, danach werden alle LKs neu berechnet):
+1. Im **SQL Editor** den Inhalt von [`supabase/migrations/005_spieler_loeschen.sql`](../supabase/migrations/005_spieler_loeschen.sql) ausführen.
+2. **Edge Function aktualisieren:** Links **Edge Functions** → **users** → Reiter **Code**. Den kompletten Inhalt durch [`supabase/functions/users/index.ts`](../supabase/functions/users/index.ts) ersetzen (Rohtext-Link: https://raw.githubusercontent.com/Chebubier/Par-Deux-App/main/supabase/functions/users/index.ts) und **Deploy** klicken. „Verify JWT“ bleibt aus.
+
