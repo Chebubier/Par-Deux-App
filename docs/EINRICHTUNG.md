@@ -4,7 +4,7 @@ Alles bleibt im Gratis-Plan. Nirgends eine Zahlungsmethode eintragen.
 
 ## 1. Datenbank anlegen (Supabase)
 1. Supabase-Dashboard → Projekt **par-deux** → links **SQL Editor** → **New query**.
-2. Den kompletten Inhalt von [`supabase/migrations/001_spieler.sql`](../supabase/migrations/001_spieler.sql) einfügen.
+2. Den kompletten Inhalt von [`supabase/migrations/001_spieler.sql`](../supabase/migrations/001_spieler.sql) einfügen, danach ebenso [`002_rechte_service_role.sql`](../supabase/migrations/002_rechte_service_role.sql).
 3. **Run** klicken. Es sollte „Success. No rows returned“ erscheinen.
 
 ## 2. Edge Function „users“ anlegen (Supabase)
