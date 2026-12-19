@@ -10,8 +10,8 @@ Alles bleibt im Gratis-Plan. Nirgends eine Zahlungsmethode eintragen.
 ## 2. Edge Function „users“ anlegen (Supabase)
 Die Funktion erledigt die Registrierung ohne E-Mail sowie Passwort-Reset und Ablehnen durch den Admin.
 1. Links **Edge Functions** → **Deploy a new function** → **Via Editor**.
-2. Name: `users` (genau so, klein geschrieben).
-3. Den vorhandenen Beispielcode vollständig löschen und den Inhalt von [`supabase/functions/users/index.ts`](../supabase/functions/users/index.ts) einfügen.
+2. Im Editor den Beispielcode in `index.ts` vollständig löschen (Strg+A, Entf) und den Inhalt von [`supabase/functions/users/index.ts`](../supabase/functions/users/index.ts) einfügen (am einfachsten über die „Raw“-Ansicht auf GitHub: Strg+A, Strg+C).
+3. Unten bei **Function name** den vorgeschlagenen Namen durch `users` ersetzen (genau so, klein geschrieben).
 4. **Deploy function** klicken.
 5. Danach in der Funktion auf **Details** (bzw. Settings) gehen und **„Verify JWT with legacy secret“ / „Enforce JWT verification“ ausschalten** und speichern. Sonst kann sich niemand registrieren. (Die Funktion prüft Admin-Rechte selbst.)
 

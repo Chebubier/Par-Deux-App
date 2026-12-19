@@ -1,6 +1,7 @@
 // Par Deux · Edge Function "users"
 // Registrierung (ohne E-Mail) und Admin-Aktionen, die den geheimen Supabase-Schlüssel brauchen.
-// Der Schlüssel (SUPABASE_SERVICE_ROLE_KEY) wird von Supabase automatisch bereitgestellt
+// Der geheime Schlüssel wird von Supabase automatisch bereitgestellt
+// (SUPABASE_SECRET_KEYS, bei älteren Projekten SUPABASE_SERVICE_ROLE_KEY)
 // und steht NIE im Code oder im Repository.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
@@ -13,9 +14,25 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
+function secretKey(): string {
+  const raw = Deno.env.get('SUPABASE_SECRET_KEYS')
+  if (raw) {
+    try {
+      const keys = JSON.parse(raw) as Record<string, string>
+      const key = keys.default ?? Object.values(keys)[0]
+      if (key) return key
+    } catch {
+      /* weiter mit dem alten Schlüssel */
+    }
+  }
+  const legacy = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  if (!legacy) throw new Error('Kein geheimer Supabase-Schlüssel verfügbar')
+  return legacy
+}
+
 const admin = createClient(
   Deno.env.get('SUPABASE_URL')!,
-  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  secretKey(),
   { auth: { persistSession: false, autoRefreshToken: false } },
 )
 
