@@ -689,11 +689,18 @@ input:focus {
   align-items: center;
   gap: 10px;
   padding: 10px 0;
+}
+
+.result-block {
   border-top: 1px solid var(--border);
 }
 
-.result-row:first-of-type {
+.result-block:first-of-type {
   border-top: none;
+}
+
+.result-block .lk-change {
+  margin: -4px 0 10px 38px;
 }
 
 .place {
@@ -731,4 +738,146 @@ input:focus {
 
 .list-link:first-of-type {
   border-top: none;
+}
+
+/* Meilenstein 3: LK-Veränderung und Sandbox */
+
+.lk-change {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.lk-change strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.lk-change .delta,
+.lk-delta {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lk-change.better .delta,
+.lk-delta.better {
+  color: var(--emerald);
+}
+
+.lk-change.worse .delta,
+.lk-delta.worse {
+  color: #e5675a;
+}
+
+.lk-change.same .delta,
+.lk-delta.same {
+  color: var(--muted);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.setting-row:first-of-type {
+  border-top: none;
+}
+
+.setting-row input {
+  width: 84px;
+  padding: 10px;
+  text-align: right;
+}
+
+.block {
+  display: block;
+}
+
+.live-value {
+  min-width: 40px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.list-row:first-of-type {
+  border-top: none;
+}
+
+.list-row .place {
+  font-size: 1.15rem;
+}
+
+.lk-pill {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(29, 185, 122, 0.14);
+  color: var(--emerald);
+}
+
+.lk-input {
+  width: 84px;
+  padding: 13px 10px;
+}
+
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.sim-order {
+  margin-bottom: 6px;
+}
+
+.tie-toggle {
+  flex-direction: row;
+  text-transform: none;
+  letter-spacing: normal;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tie-toggle input {
+  width: auto;
+}
+
+.sandbox-match {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.sandbox-match:first-of-type {
+  border-top: none;
+}
+
+.sandbox-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.sandbox-result .place {
+  font-size: 1.1rem;
+}
+
+.chip-wrap .chip {
+  padding: 0 12px;
+  font-size: 0.95rem;
 }

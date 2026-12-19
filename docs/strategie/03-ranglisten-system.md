@@ -53,3 +53,10 @@ Im letzten Fall verliert der Favorit etwas, weil von ihm ein Sieg erwartet wurde
 - **Ungewertete Matches** (auch mit Gästen ohne Account) zählen nicht für LK und Statistiken.
 - Runden müssen nicht vollständig sein.
 - **Korrekturen** an abgeschlossenen Matches: offen (siehe 04). Technisch möglich, alle späteren Matches werden dann neu berechnet.
+
+## Umsetzung (Meilenstein 3)
+- Die Formel läuft in der Datenbank (`lk_after_match`), damit niemand sie im Browser manipulieren kann. Echte Matches und Sandbox nutzen dieselbe Funktion.
+- Die Parameter (K, Skala, Mindestgewinn, Lochbonus, Maximalgewicht, Start-LK) stehen in der Tabelle `rating_settings`, je einmal für echte Matches (`live`) und für die Sandbox.
+- Der Admin ändert in der Sandbox nur die Sandbox-Werte. Erst „Für echte Matches übernehmen“ ändert die Werte für echte Matches, und zwar nur für künftige Matches.
+- Jeder Teilnehmer eines gewerteten Matches speichert LK vorher und nachher. Daraus entsteht in Meilenstein 4 der LK-Verlauf.
+

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { callUsersFunction, formatLk, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
+import Sandbox from './Sandbox'
 
 export default function Admin() {
   const [players, setPlayers] = useState<Profile[]>([])
@@ -97,10 +98,7 @@ export default function Admin() {
         ))}
       </section>
 
-      <section className="card soon">
-        <h2>Sandbox</h2>
-        <p className="muted">Kommt mit Meilenstein 3: fiktive Spieler und Matches simulieren.</p>
-      </section>
+      <Sandbox />
     </div>
   )
 }
