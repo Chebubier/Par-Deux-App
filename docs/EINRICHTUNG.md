@@ -46,3 +46,11 @@ Dort: Registrierungen freigeben oder ablehnen (mit Hinweis bei doppeltem Namen),
 
 ## Meilenstein 2: Matches (einmalig)
 Im Supabase **SQL Editor** eine neue Query öffnen, den kompletten Inhalt von [`supabase/migrations/003_matches.sql`](../supabase/migrations/003_matches.sql) einfügen und **Run** klicken. Danach funktionieren Matches, Einladungen und die Scorekarte. Die Live-Aktualisierung für Mitspieler wird dabei automatisch eingeschaltet.
+
+## Meilenstein 3: Leistungsklassen und Sandbox (einmalig)
+Im Supabase **SQL Editor** eine neue Query öffnen, den kompletten Inhalt von [`supabase/migrations/004_lk_und_sandbox.sql`](../supabase/migrations/004_lk_und_sandbox.sql) einfügen und **Run** klicken. Danach:
+- bekommt jedes gewertete Match beim Beenden automatisch neue LKs für alle Spieler,
+- werden alle bisher beendeten gewerteten Matches einmalig in zeitlicher Reihenfolge nachberechnet,
+- kannst du im Admin-Bereich unter **Matches** jedes Match löschen (z. B. Testmatches). Bei gewerteten Matches werden danach alle LKs komplett neu berechnet, als hätte es das Match nie gegeben,
+- gibt es im Admin-Bereich die **Sandbox**: fiktive Spieler anlegen, Matches simulieren und die Formel-Werte ausprobieren. Mit „Für echte Matches übernehmen“ gelten die Sandbox-Werte für alle künftigen echten Matches.
+

@@ -17,6 +17,7 @@ import {
 } from '../lib/matches'
 import { supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
+import LkChange from '../components/LkChange'
 
 export default function MatchPage() {
   const { id = '' } = useParams()
@@ -503,6 +504,7 @@ function Finished({ data, players }: Props) {
     .filter((p) => p.invite_status === 'accepted')
     .sort((a, b) => (a.place ?? 99) - (b.place ?? 99))
   const holes = data.holes.length
+  const showLk = data.match.rated && data.match.rating_applied
   return (
     <>
       <section className="card">
@@ -510,20 +512,26 @@ function Finished({ data, players }: Props) {
         {ranked.map((p: Participant) => {
           const over = (p.total_strokes ?? 0) - PAR * holes
           return (
-            <div key={p.id} className={`result-row ${p.place === 1 ? 'winner' : ''}`}>
-              <span className="place">{p.place}.</span>
-              <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
-              <span className="grow">{participantName(p, players)}</span>
-              <span className="muted small">{p.total_strokes} Schläge</span>
-              <span className="result-over">{formatOverPar(over)}</span>
+            <div key={p.id} className="result-block">
+              <div className={`result-row ${p.place === 1 ? 'winner' : ''}`}>
+                <span className="place">{p.place}.</span>
+                <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
+                <span className="grow">{participantName(p, players)}</span>
+                <span className="muted small">{p.total_strokes} Schläge</span>
+                <span className="result-over">{formatOverPar(over)}</span>
+              </div>
+              {showLk && p.lk_before != null && p.lk_after != null && (
+                <LkChange before={p.lk_before} after={p.lk_after} />
+              )}
             </div>
           )
         })}
       </section>
       {data.match.rated && !data.match.rating_applied && (
-        <p className="muted small center-text">
-          Die Leistungsklassen werden mit Meilenstein 3 berechnet. Dieses Ergebnis wird dann nachträglich gewertet.
-        </p>
+        <p className="muted small center-text">Die Leistungsklassen werden gerade berechnet.</p>
+      )}
+      {!data.match.rated && (
+        <p className="muted small center-text">Freies Match: Die Leistungsklassen bleiben unverändert.</p>
       )}
     </>
   )

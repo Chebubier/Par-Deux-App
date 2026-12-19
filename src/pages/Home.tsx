@@ -4,11 +4,18 @@ import { useAuth } from '../lib/auth'
 import { formatLk, supabase, type Profile } from '../lib/supabase'
 import { loadPlayers, rpc, type Match } from '../lib/matches'
 import Avatar from '../components/Avatar'
+import { LkDelta } from '../components/LkChange'
 
-type MyEntry = { invite_status: string; match: Match }
+type MyEntry = {
+  invite_status: string
+  place: number | null
+  lk_before: number | null
+  lk_after: number | null
+  match: Match
+}
 
 export default function Home() {
-  const { profile, signOut } = useAuth()
+  const { profile, signOut, refreshProfile } = useAuth()
   const [entries, setEntries] = useState<MyEntry[]>([])
   const [players, setPlayers] = useState<Map<string, Profile>>(new Map())
   const [error, setError] = useState<string | null>(null)
@@ -17,10 +24,16 @@ export default function Home() {
     if (!profile) return
     const { data } = await supabase
       .from('match_participants')
-      .select('invite_status, match:matches(*)')
+      .select('invite_status, place, lk_before, lk_after, match:matches(*)')
       .eq('player_id', profile.id)
     setEntries(((data ?? []) as unknown as MyEntry[]).filter((e) => e.match))
   }, [profile])
+
+  // Beim Öffnen die eigene LK frisch laden (kann sich nach einem Match geändert haben)
+  useEffect(() => {
+    void refreshProfile()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     void load()
@@ -125,7 +138,10 @@ export default function Home() {
                 {new Date(e.match.finished_at ?? e.match.created_at).toLocaleDateString('de-DE')} · von{' '}
                 {nameOf(e.match.created_by)}
               </span>
-              <span className="muted small">Ergebnis ›</span>
+              <span className="muted small">
+                {e.place ? `${e.place}. Platz` : 'Ergebnis'}
+                {e.lk_before != null && e.lk_after != null && <LkDelta before={e.lk_before} after={e.lk_after} />} ›
+              </span>
             </Link>
           ))}
         </section>
