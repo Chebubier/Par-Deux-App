@@ -68,8 +68,9 @@
 - Kostenloses Backend, siehe `02-hosting-analyse.md`.
 - Sprache: Deutsch.
 
-## Design
-- Dunkelgrün `#0F3D2E`, tieferes Grün `#0A2A20`, Gold `#C9A44C`, Weiß `#FFFFFF`, gebrochenes Weiß `#F5F1E6`.
-- Serifenschrift für Überschriften (Golfclub-Look), klare Sans-Serif für Zahlen.
-- **Schlicht, aber sehr modern**: viel Weißraum bzw. dunkler Hintergrund, abgerundete Karten, dezente Animationen, klare Icons.
-- Wenige Screens, große Touch-Flächen, gut lesbar in der Sonne.
+## Design: „Clubhouse Night“ (gewählt am 19.12.2026)
+- Hintergrund Grün-Schwarz `#0B1410`, Flächen `#13211A` mit Rand `#1F3329`
+- Smaragd `#1DB97A` (positiv, unter Par), tiefes Grün `#0F5C3E` → `#0B3A28` (LK-Karte)
+- Gold `#F2C14E` (Haupt-Buttons, Akzente), Weiß `#F4F7F5`
+- Schrift: **Barlow Condensed** (Überschriften, Zahlen, Buttons; groß, kursiv, Großbuchstaben wie auf einer Anzeigetafel) + **Inter** (Fließtext)
+- Modern und sportlich: flache Karten, große Zahlen, große Touch-Flächen
