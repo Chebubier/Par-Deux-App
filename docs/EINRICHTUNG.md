@@ -1,0 +1,45 @@
+# Einrichtung Meilenstein 1 (einmalig, ca. 10 Minuten)
+
+Alles bleibt im Gratis-Plan. Nirgends eine Zahlungsmethode eintragen.
+
+## 1. Datenbank anlegen (Supabase)
+1. Supabase-Dashboard → Projekt **par-deux** → links **SQL Editor** → **New query**.
+2. Den kompletten Inhalt von [`supabase/migrations/001_spieler.sql`](../supabase/migrations/001_spieler.sql) einfügen.
+3. **Run** klicken. Es sollte „Success. No rows returned“ erscheinen.
+
+## 2. Edge Function „users“ anlegen (Supabase)
+Die Funktion erledigt die Registrierung ohne E-Mail sowie Passwort-Reset und Ablehnen durch den Admin.
+1. Links **Edge Functions** → **Deploy a new function** → **Via Editor**.
+2. Name: `users` (genau so, klein geschrieben).
+3. Den vorhandenen Beispielcode vollständig löschen und den Inhalt von [`supabase/functions/users/index.ts`](../supabase/functions/users/index.ts) einfügen.
+4. **Deploy function** klicken.
+5. Danach in der Funktion auf **Details** (bzw. Settings) gehen und **„Verify JWT with legacy secret“ / „Enforce JWT verification“ ausschalten** und speichern. Sonst kann sich niemand registrieren. (Die Funktion prüft Admin-Rechte selbst.)
+
+Der geheime Schlüssel wird von Supabase automatisch an die Funktion übergeben. Du musst nichts eintragen.
+
+## 3. Veröffentlichung einschalten (GitHub)
+1. Repository **Par-Deux-App** → **Settings** → **Pages**.
+2. Bei **Source** „**GitHub Actions**“ auswählen. Mehr ist nicht nötig.
+3. Nach dem Merge des Pull Requests baut GitHub die App automatisch. Unter **Actions** siehst du den Fortschritt (1–2 Minuten).
+4. Die App ist dann erreichbar unter: **https://chebubier.github.io/Par-Deux-App/**
+
+## 4. Dich selbst als Admin eintragen
+1. Die App öffnen, **Registrieren** wählen, deinen Vor- und Nachnamen und ein Passwort eingeben.
+2. Im Supabase **SQL Editor** ausführen (deinen Namen so eintragen, wie du ihn bei der Registrierung geschrieben hast):
+   ```sql
+   update public.profiles
+      set status = 'approved', role = 'admin', approved_at = now()
+    where requested_name = 'Vorname Nachname';
+   ```
+3. In der App anmelden.
+
+## 5. Auf dem iPhone installieren
+Safari → App-Adresse öffnen → Teilen-Symbol → **Zum Home-Bildschirm**.
+
+## Versteckter Admin-Bereich
+Nicht verlinkt. Erreichbar unter **https://chebubier.github.io/Par-Deux-App/#/admin** (nur mit Admin-Account; die Rechte prüft der Server).
+Dort: Registrierungen freigeben oder ablehnen (mit Hinweis bei doppeltem Namen), Passwörter zurücksetzen, Spieler deaktivieren.
+
+## Automatisch im Hintergrund
+- **App veröffentlichen:** bei jeder Änderung auf `main`.
+- **Supabase wach halten:** täglich eine kleine Abfrage, damit das Gratis-Projekt nicht pausiert. Hinweis: GitHub schaltet zeitgesteuerte Abläufe nach 60 Tagen ohne Änderungen im Repository ab. Dann unter **Actions → Supabase wach halten → Enable workflow** wieder einschalten.
