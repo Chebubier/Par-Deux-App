@@ -87,6 +87,12 @@ export default function Admin() {
                 `Neues Passwort für ${p.display_name} gesetzt.`,
               )
             }
+            onDelete={() =>
+              run(
+                () => callUsersFunction({ action: 'delete_player', user_id: p.id }),
+                `${p.display_name} wurde endgültig gelöscht.`,
+              )
+            }
             onToggle={() =>
               run(async () => {
                 const next = p.status === 'approved' ? 'deactivated' : 'approved'
@@ -98,7 +104,7 @@ export default function Admin() {
         ))}
       </section>
 
-      <MatchesCard players={players} />
+      <MatchesCard key={players.length} players={players} />
 
       <Sandbox />
     </div>
@@ -166,12 +172,15 @@ function PlayerRow({
   player,
   onReset,
   onToggle,
+  onDelete,
 }: {
   player: Profile
   onReset: (password: string) => void
   onToggle: () => void
+  onDelete: () => void
 }) {
   const [resetOpen, setResetOpen] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState(false)
   const [pw, setPw] = useState('')
   return (
     <div className="row-block">
@@ -209,15 +218,41 @@ function PlayerRow({
             Abbrechen
           </button>
         </div>
+      ) : confirmDelete ? (
+        <>
+          <p className="warning small">
+            Löscht {player.display_name} endgültig, samt aller Matches, an denen der Account teilgenommen hat. Die
+            Leistungsklassen aller anderen werden danach neu berechnet.
+          </p>
+          <div className="row actions">
+            <button
+              className="btn danger small"
+              onClick={() => {
+                setConfirmDelete(false)
+                onDelete()
+              }}
+            >
+              Endgültig löschen
+            </button>
+            <button className="btn ghost small" onClick={() => setConfirmDelete(false)}>
+              Abbrechen
+            </button>
+          </div>
+        </>
       ) : (
         <div className="row actions">
           <button className="btn ghost small" onClick={() => setResetOpen(true)}>
             Passwort zurücksetzen
           </button>
           {player.role !== 'admin' && (
-            <button className="btn ghost small" onClick={onToggle}>
-              {player.status === 'approved' ? 'Deaktivieren' : 'Aktivieren'}
-            </button>
+            <>
+              <button className="btn ghost small" onClick={onToggle}>
+                {player.status === 'approved' ? 'Deaktivieren' : 'Aktivieren'}
+              </button>
+              <button className="btn ghost small" onClick={() => setConfirmDelete(true)}>
+                Löschen
+              </button>
+            </>
           )}
         </div>
       )}
