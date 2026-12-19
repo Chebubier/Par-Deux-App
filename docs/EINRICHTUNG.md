@@ -59,3 +59,6 @@ Damit du im Admin-Bereich unter **Spieler** einen Account endgültig löschen ka
 1. Im **SQL Editor** den Inhalt von [`supabase/migrations/005_spieler_loeschen.sql`](../supabase/migrations/005_spieler_loeschen.sql) ausführen.
 2. **Edge Function aktualisieren:** Links **Edge Functions** → **users** → Reiter **Code**. Den kompletten Inhalt durch [`supabase/functions/users/index.ts`](../supabase/functions/users/index.ts) ersetzen (Rohtext-Link: https://raw.githubusercontent.com/Chebubier/Par-Deux-App/main/supabase/functions/users/index.ts) und **Deploy** klicken. „Verify JWT“ bleibt aus.
 
+
+## Meilenstein 4: Statistiken und Profilbilder (einmalig)
+Im **SQL Editor** den Inhalt von [`supabase/migrations/006_statistik_und_profilbild.sql`](../supabase/migrations/006_statistik_und_profilbild.sql) ausführen. Das legt die Funktionen für LK-Verlauf und Head-to-Head an und den Speicher-Bucket `avatars` für Profilbilder (kostenlos im Free-Plan enthalten, Bilder werden in der App auf 256 × 256 Pixel verkleinert, also nur wenige KB pro Spieler).
