@@ -9,11 +9,11 @@ export default function Logo({ size = 96 }: { size?: number }) {
       </defs>
       <line x1="100" y1="42" x2="100" y2="8" stroke="#F4F7F5" strokeWidth="6" strokeLinecap="round"/>
       <path d="M103 9 Q125 3 148 11 L148 37 Q125 30 103 36 Z" fill="#F2C14E"/>
-      <path d="M100 40 C130 40 150 60 151 94 L150 128 L142 158 L120 180 L100 188 L80 180 L58 158 L50 128 L49 94 C50 60 70 40 100 40 Z" fill="url(#sa)"/>
-      <path d="M50 128 L88 136 L92 182 L80 180 L58 158 Z" fill="url(#ca)"/>
-      <path d="M150 128 L112 136 L108 182 L120 180 L142 158 Z" fill="url(#ca)"/>
+      <path d="M100 40 C130 40 150 60 151 94 L150 130 L160 176 L134 184 L112 172 L88 172 L66 184 L40 176 L50 130 L49 94 C50 60 70 40 100 40 Z" fill="url(#sa)"/>
+      <path d="M50 130 L86 138 L88 172 L66 184 L40 176 Z" fill="url(#ca)"/>
+      <path d="M150 130 L114 138 L112 172 L134 184 L160 176 Z" fill="url(#ca)"/>
       <path d="M66 56 C78 46 90 43 100 43 L100 84 C86 84 70 86 56 90 C56 74 60 64 66 56 Z" fill="url(#ha)"/>
-      <path d="M53 96 L100 105 L147 96 L147 104 L139 116 L107 116 L105 172 L95 172 L93 116 L61 116 L53 104 Z" fill="#0B1410"/>
+      <path d="M53 96 L100 105 L147 96 L147 104 L139 116 L107 116 L106 170 L94 170 L93 116 L61 116 L53 104 Z" fill="#0B1410"/>
       <path d="M52 89 L100 98 L148 89" fill="none" stroke="#F2C14E" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   )
