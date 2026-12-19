@@ -111,39 +111,60 @@ export function queueScore(holeId: string, participantId: string, strokes: numbe
   writeQueue(q)
 }
 
-let flushing = false
+let flushing: Promise<number> | null = null
+let again = false
 
-/** Versucht alle gepufferten Schläge zu senden. Gibt die Zahl der noch offenen zurück. */
-export async function flushScores(): Promise<number> {
-  if (flushing) return Object.keys(readQueue()).length
-  flushing = true
-  try {
-    const q = readQueue()
-    for (const [key, strokes] of Object.entries(q)) {
-      const [holeId, participantId] = key.split('|')
-      const { error } = await supabase.rpc('set_score', {
-        p_hole: holeId,
-        p_participant: participantId,
-        p_strokes: strokes,
-      })
-      if (!error) {
-        const current = readQueue()
-        // Nur entfernen, wenn sich der Wert inzwischen nicht geändert hat
-        if (current[key] === strokes) {
-          delete current[key]
-          writeQueue(current)
-        }
-      } else if (navigator.onLine && !/fetch|network/i.test(error.message)) {
-        // Server lehnt ab (z. B. Match beendet oder Loch gelöscht): verwerfen
-        const current = readQueue()
+async function sendQueue(): Promise<boolean> {
+  // true = alles gesendet, false = Netzproblem (Rest bleibt gepuffert)
+  const q = readQueue()
+  for (const [key, strokes] of Object.entries(q)) {
+    const [holeId, participantId] = key.split('|')
+    const { error } = await supabase.rpc('set_score', {
+      p_hole: holeId,
+      p_participant: participantId,
+      p_strokes: strokes,
+    })
+    if (!error) {
+      const current = readQueue()
+      // Nur entfernen, wenn sich der Wert inzwischen nicht geändert hat
+      if (current[key] === strokes) {
         delete current[key]
         writeQueue(current)
       }
+    } else if (navigator.onLine && !/fetch|network/i.test(error.message)) {
+      // Server lehnt ab (z. B. Match beendet oder Loch gelöscht): verwerfen
+      const current = readQueue()
+      delete current[key]
+      writeQueue(current)
+    } else {
+      return false
     }
-  } finally {
-    flushing = false
   }
-  return Object.keys(readQueue()).length
+  return true
+}
+
+/**
+ * Sendet alle gepufferten Schläge. Läuft schon ein Versand, wird danach automatisch
+ * noch einmal gesendet, damit schnelle Klicks nicht liegen bleiben.
+ * Gibt die Zahl der noch offenen Eingaben zurück.
+ */
+export function flushScores(): Promise<number> {
+  if (flushing) {
+    again = true
+    return flushing
+  }
+  flushing = (async () => {
+    try {
+      do {
+        again = false
+        if (!(await sendQueue())) break
+      } while (again || Object.keys(readQueue()).length > 0)
+    } finally {
+      flushing = null
+    }
+    return Object.keys(readQueue()).length
+  })()
+  return flushing
 }
 
 export function overPar(strokes: number, holes: number): number {
