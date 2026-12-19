@@ -59,4 +59,4 @@ Im letzten Fall verliert der Favorit etwas, weil von ihm ein Sieg erwartet wurde
 - Die Parameter (K, Skala, Mindestgewinn, Lochbonus, Maximalgewicht, Start-LK) stehen in der Tabelle `rating_settings`, je einmal für echte Matches (`live`) und für die Sandbox.
 - Der Admin ändert in der Sandbox nur die Sandbox-Werte. Erst „Für echte Matches übernehmen“ ändert die Werte für echte Matches, und zwar nur für künftige Matches.
 - Jeder Teilnehmer eines gewerteten Matches speichert LK vorher und nachher. Daraus entsteht in Meilenstein 4 der LK-Verlauf.
-
+- Der Admin kann Matches löschen. Danach startet jeder Spieler wieder bei seiner eigenen Start-LK und alle verbleibenden gewerteten Matches werden in zeitlicher Reihenfolge neu gewertet (mit den aktuellen Formel-Werten).

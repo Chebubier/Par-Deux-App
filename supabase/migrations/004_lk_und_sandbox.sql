@@ -220,6 +220,12 @@ begin
 end;
 $$;
 
+-- Start-LK je Spieler merken (für komplette Neuberechnung nach dem Löschen eines Matches)
+alter table public.profiles add column if not exists start_lk numeric(6,3);
+update public.profiles set start_lk = 15 where start_lk is null;
+alter table public.profiles alter column start_lk set default 15;
+alter table public.profiles alter column start_lk set not null;
+
 -- Neue Spieler starten mit der Start-LK aus den Einstellungen
 create or replace function public.set_start_lk()
 returns trigger
@@ -230,6 +236,7 @@ begin
   select start_lk into v from public.rating_settings where id = 'live';
   new.lk := coalesce(v, 15);
   new.best_lk := new.lk;
+  new.start_lk := new.lk;
   return new;
 end;
 $$;
@@ -355,6 +362,40 @@ grant execute on function public.admin_adopt_sandbox_settings() to authenticated
 grant execute on function public.sandbox_add_player(text, numeric) to authenticated;
 grant execute on function public.sandbox_play(uuid[], integer[], integer) to authenticated;
 grant execute on function public.sandbox_reset(boolean) to authenticated;
+
+-- Admin: Match löschen und alle LKs neu berechnen --------------------------------------------------
+
+-- Setzt alle Spieler auf ihre Start-LK zurück und wertet alle gewerteten Matches neu in zeitlicher Reihenfolge
+create or replace function public.recalculate_all_ratings()
+returns integer
+language plpgsql security definer set search_path = public
+as $$
+begin
+  update public.profiles set lk = start_lk, best_lk = start_lk, matches_played = 0, wins = 0 where true;
+  update public.match_participants set lk_before = null, lk_after = null where true;
+  update public.matches set rating_applied = false where status = 'finished' and rated;
+  return public.apply_pending_ratings();
+end;
+$$;
+
+create or replace function public.admin_delete_match(p_match uuid)
+returns void
+language plpgsql security definer set search_path = public
+as $$
+declare v_rated boolean;
+begin
+  if not public.is_admin() then raise exception 'Nur für Admins'; end if;
+  select rated and rating_applied into v_rated from public.matches where id = p_match;
+  if not found then raise exception 'Match nicht gefunden'; end if;
+  update public.holes set chosen_by = null where match_id = p_match;
+  delete from public.matches where id = p_match;
+  if v_rated then perform public.recalculate_all_ratings(); end if;
+end;
+$$;
+
+revoke all on function public.recalculate_all_ratings() from public;
+revoke all on function public.admin_delete_match(uuid) from public;
+grant execute on function public.admin_delete_match(uuid) to authenticated;
 
 -- Bisher beendete gewertete Matches nachträglich werten -------------------------------------------
 select public.apply_pending_ratings();

@@ -98,6 +98,8 @@ export default function Admin() {
         ))}
       </section>
 
+      <MatchesCard players={players} />
+
       <Sandbox />
     </div>
   )
@@ -220,5 +222,105 @@ function PlayerRow({
         </div>
       )}
     </div>
+  )
+}
+
+type AdminMatch = {
+  id: string
+  rated: boolean
+  status: 'inviting' | 'running' | 'finished' | 'aborted'
+  created_at: string
+  match_participants: { player_id: string | null; guest_name: string | null; place: number | null; invite_status: string }[]
+}
+
+const STATUS_LABEL: Record<AdminMatch['status'], string> = {
+  inviting: 'Einladung',
+  running: 'läuft',
+  finished: 'beendet',
+  aborted: 'abgebrochen',
+}
+
+function MatchesCard({ players }: { players: Profile[] }) {
+  const [matches, setMatches] = useState<AdminMatch[]>([])
+  const [confirm, setConfirm] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+
+  const load = useCallback(async () => {
+    const { data, error } = await supabase
+      .from('matches')
+      .select('id, rated, status, created_at, match_participants(player_id, guest_name, place, invite_status)')
+      .order('created_at', { ascending: false })
+      .limit(50)
+    if (error) setError('Matches konnten nicht geladen werden.')
+    else setMatches(data as AdminMatch[])
+  }, [])
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const nameOf = (p: AdminMatch['match_participants'][number]) =>
+    p.guest_name ?? players.find((x) => x.id === p.player_id)?.display_name ?? '?'
+
+  const remove = async (m: AdminMatch) => {
+    setError(null)
+    setNotice(null)
+    setConfirm(null)
+    const { error } = await supabase.rpc('admin_delete_match', { p_match: m.id })
+    if (error) setError(error.message)
+    else {
+      setNotice(
+        m.rated && m.status === 'finished'
+          ? 'Match gelöscht. Alle Leistungsklassen wurden neu berechnet.'
+          : 'Match gelöscht.',
+      )
+      await load()
+    }
+  }
+
+  return (
+    <section className="card">
+      <h2>Matches</h2>
+      <p className="muted small">
+        Testmatches oder Fehleingaben löschen. Bei gewerteten Matches werden danach alle Leistungsklassen neu
+        berechnet, als hätte es das Match nie gegeben.
+      </p>
+      {error && <p className="error small">{error}</p>}
+      {notice && <p className="notice small">{notice}</p>}
+      {matches.length === 0 && <p className="muted small">Noch keine Matches.</p>}
+      {matches.map((m) => {
+        const people = m.match_participants
+          .filter((p) => p.invite_status === 'accepted' || m.status === 'inviting')
+          .sort((a, b) => (a.place ?? 99) - (b.place ?? 99))
+        return (
+          <div key={m.id} className="row-block">
+            <div className="row">
+              <div className="grow">
+                <div className="name">{people.map(nameOf).join(', ')}</div>
+                <div className="muted small">
+                  {new Date(m.created_at).toLocaleDateString('de-DE')} · {STATUS_LABEL[m.status]} ·{' '}
+                  {m.rated ? 'gewertet' : 'ungewertet'}
+                </div>
+              </div>
+              {confirm === m.id ? (
+                <>
+                  <button className="btn danger small" onClick={() => remove(m)}>
+                    Löschen
+                  </button>
+                  <button className="btn ghost small" onClick={() => setConfirm(null)}>
+                    Nein
+                  </button>
+                </>
+              ) : (
+                <button className="btn ghost small" onClick={() => setConfirm(m.id)}>
+                  Löschen
+                </button>
+              )}
+            </div>
+          </div>
+        )
+      })}
+    </section>
   )
 }
