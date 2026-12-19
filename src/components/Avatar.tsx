@@ -1,6 +1,6 @@
 type Props = { name: string; url?: string | null; size?: number }
 
-/** Profilbild oder, falls keins vorhanden, Initialen in Gold auf Dunkelgrün. */
+/** Profilbild oder, falls keins vorhanden, Initialen in Limette auf Dunkelgrün. */
 export default function Avatar({ name, url, size = 44 }: Props) {
   const initials = name
     .split(' ')

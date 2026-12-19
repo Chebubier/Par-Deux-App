@@ -7,7 +7,7 @@
   --emerald: #1db97a;
   --emerald-deep: #0f5c3e;
   --emerald-darker: #0b3a28;
-  --gold: #f2c14e;
+  --accent: #c8f53c;
   --white: #f4f7f5;
   --muted: rgba(244, 247, 245, 0.6);
   --danger: #e5675a;
@@ -40,7 +40,7 @@ body {
 }
 
 a {
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -97,7 +97,7 @@ h2 {
 
 .tagline {
   margin: 0;
-  color: var(--gold);
+  color: var(--accent);
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -176,7 +176,7 @@ input:focus {
 }
 
 .btn.primary {
-  background: var(--gold);
+  background: var(--accent);
   color: var(--bg);
 }
 
@@ -221,8 +221,8 @@ input:focus {
 }
 
 .warning {
-  color: var(--gold);
-  background: rgba(242, 193, 78, 0.1);
+  color: var(--accent);
+  background: rgba(200, 245, 60, 0.1);
   border-radius: 10px;
   padding: 8px 10px;
   margin: 0;
@@ -263,7 +263,7 @@ input:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold);
+  background: var(--accent);
   color: var(--bg);
   font-weight: 700;
 }
@@ -367,7 +367,7 @@ input:focus {
   height: 32px;
   border-radius: 50%;
   border: 3px solid var(--border);
-  border-top-color: var(--gold);
+  border-top-color: var(--accent);
   animation: spin 0.8s linear infinite;
 }
 
@@ -409,8 +409,8 @@ input:focus {
 }
 
 .highlight {
-  border-color: var(--gold);
-  background: linear-gradient(160deg, rgba(242, 193, 78, 0.12), var(--surface));
+  border-color: var(--accent);
+  background: linear-gradient(160deg, rgba(200, 245, 60, 0.12), var(--surface));
 }
 
 .segmented {
@@ -529,7 +529,7 @@ input:focus {
   font-weight: 800;
   font-style: italic;
   font-size: 1.6rem;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .hole-head {
@@ -637,13 +637,13 @@ input:focus {
 }
 
 .chip.open {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .chip.active {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--bg);
 }
 
@@ -713,7 +713,7 @@ input:focus {
 }
 
 .result-row.winner .place {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .result-over {
@@ -914,7 +914,7 @@ a.who {
 }
 
 .rank-row.top-1 .rank {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .rank-row.top-2 .rank {
@@ -1019,7 +1019,7 @@ a.who {
 }
 
 .lk-chart .dot.active {
-  fill: var(--gold);
+  fill: var(--accent);
 }
 
 .lk-chart .cross {
@@ -1123,6 +1123,6 @@ a.who {
 }
 
 .howto strong {
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 600;
 }

@@ -24,7 +24,7 @@ Eine neue Golf-Variante für einen kleinen Freundeskreis:
 - **Null Kosten**, bei Entwicklung und Betrieb. Keine Kreditkarte hinterlegen, die belastet werden könnte.
 - **Kein Kauf von Claude-Tokens.** Ist das Kontingent leer, pausiert die Entwicklung. → Arbeit in kleinen, abgeschlossenen Schritten; Kontext immer in diesen Markdowns festhalten.
 - Nicht kommerziell, kleiner Freundeskreis.
-- Design: **schlicht und stilvoll**, Farben **Dunkelgrün, Gold, Weiß**.
+- Design: **schlicht und stilvoll**, Farben **Dunkelgrün, Neon-Limette, Weiß** (ursprünglich Gold, am 19.12. ersetzt).
 
 ## Dateien in diesem Ordner
 | Datei | Inhalt |

@@ -13,7 +13,7 @@
 - Technischer Hinweis: Supabase und Firebase verlangen intern eine E-Mail. Wir erzeugen daraus unsichtbar eine Platzhalter-Adresse (z. B. `max.mustermann@pardeux.invalid`) und schalten die E-Mail-Bestätigung ab. Der Nutzer sieht davon nichts.
 
 ### Profil
-- Profilbild hochladen (wird im Browser auf ca. 256×256 px verkleinert und komprimiert). Ohne Bild: Icon-Avatar (z. B. Initialen in Gold auf Dunkelgrün).
+- Profilbild hochladen (wird im Browser auf ca. 256×256 px verkleinert und komprimiert). Ohne Bild: Icon-Avatar (z. B. Initialen in Limette auf Dunkelgrün).
 
 ### 2. Match anlegen
 1. Spieler A tippt „Neues Match“ und wählt Mitspieler aus der Liste der freigegebenen Spieler.
@@ -71,6 +71,6 @@
 ## Design: „Clubhouse Night“ (gewählt am 19.12.2026)
 - Hintergrund Grün-Schwarz `#0B1410`, Flächen `#13211A` mit Rand `#1F3329`
 - Smaragd `#1DB97A` (positiv, unter Par), tiefes Grün `#0F5C3E` → `#0B3A28` (LK-Karte)
-- Gold `#F2C14E` (Haupt-Buttons, Akzente), Weiß `#F4F7F5`
+- Neon-Limette `#C8F53C` (Haupt-Buttons, Akzente; ersetzt Gold), Weiß `#F4F7F5`
 - Schrift: **Barlow Condensed** (Überschriften, Zahlen, Buttons; groß, kursiv, Großbuchstaben wie auf einer Anzeigetafel) + **Inter** (Fließtext)
 - Modern und sportlich: flache Karten, große Zahlen, große Touch-Flächen
