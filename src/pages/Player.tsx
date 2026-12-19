@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { formatLk, type Profile } from '../lib/supabase'
 import { loadPlayers } from '../lib/matches'
@@ -16,8 +16,10 @@ import Avatar from '../components/Avatar'
 import LkChart from '../components/LkChart'
 
 export default function Player() {
-  const { id = '' } = useParams()
-  const { profile: me, refreshProfile } = useAuth()
+  const { profile: me, refreshProfile, signOut } = useAuth()
+  const params = useParams()
+  const id = params.id ?? me?.id ?? ''
+  const navigate = useNavigate()
   const [players, setPlayers] = useState<Profile[]>([])
   const [history, setHistory] = useState<HistoryEntry[] | null>(null)
   const [h2h, setH2h] = useState<HeadToHead[]>([])
@@ -39,10 +41,16 @@ export default function Player() {
   return (
     <div className="screen">
       <header className="topbar">
-        <h1 className="page-title">{own ? 'Mein Profil' : 'Spieler'}</h1>
-        <Link className="btn ghost small" to="/rangliste">
-          Rangliste
-        </Link>
+        <h1 className="page-title">{own ? 'Profil' : 'Spieler'}</h1>
+        {own ? (
+          <button className="btn ghost small" onClick={signOut}>
+            Abmelden
+          </button>
+        ) : (
+          <button className="btn ghost small" onClick={() => navigate(-1)}>
+            Zurück
+          </button>
+        )}
       </header>
 
       {error && <p className="error card">{error}</p>}

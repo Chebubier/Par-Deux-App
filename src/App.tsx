@@ -1,4 +1,7 @@
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { supabase } from './lib/supabase'
+import TabBar from './components/TabBar'
 import { AuthProvider, useAuth } from './lib/auth'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -28,17 +31,51 @@ function Routed() {
     )
   }
   return (
-    <Routes>
+    <>
+      <LoggedIn profileId={profile.id} isAdmin={profile.role === 'admin'} />
+    </>
+  )
+}
+
+/** Offene Einladungen für das Abzeichen in der Leiste, alle 20 Sekunden aktualisiert. */
+function useInviteCount(profileId: string): number {
+  const [count, setCount] = useState(0)
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const load = async () => {
+      const { data } = await supabase
+        .from('match_participants')
+        .select('match:matches(status)')
+        .eq('player_id', profileId)
+        .eq('invite_status', 'invited')
+      const rows = (data ?? []) as unknown as { match: { status: string } | null }[]
+      setCount(rows.filter((r) => r.match?.status === 'inviting').length)
+    }
+    void load()
+    const timer = setInterval(() => void load(), 20000)
+    return () => clearInterval(timer)
+  }, [profileId, pathname])
+  return count
+}
+
+function LoggedIn({ profileId, isAdmin }: { profileId: string; isAdmin: boolean }) {
+  const inviteCount = useInviteCount(profileId)
+  return (
+    <div className="with-tabbar">
+      <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/profil" element={<Player />} />
       <Route path="/match/neu" element={<NewMatch />} />
       <Route path="/match/:id" element={<MatchPage />} />
       <Route path="/rangliste" element={<Ranking />} />
       <Route path="/spieler/:id" element={<Player />} />
       <Route path="/anleitung" element={<HowTo />} />
       {/* Versteckter Admin-Bereich: nicht verlinkt, Rechte prüft der Server */}
-      <Route path="/admin" element={profile.role === 'admin' ? <Admin /> : <Navigate to="/" />} />
+      <Route path="/admin" element={isAdmin ? <Admin /> : <Navigate to="/" />} />
       <Route path="*" element={<Navigate to="/" />} />
-    </Routes>
+      </Routes>
+      <TabBar inviteCount={inviteCount} />
+    </div>
   )
 }
 

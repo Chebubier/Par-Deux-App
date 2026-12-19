@@ -21,9 +21,6 @@ export default function Ranking() {
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">Rangliste</h1>
-        <Link className="btn ghost small" to="/">
-          Zurück
-        </Link>
       </header>
 
       {players === null && <div className="spinner" aria-label="Lädt" />}
@@ -51,7 +48,7 @@ export default function Ranking() {
 
 function RankRow({ player, rank, me }: { player: Profile; rank?: number; me: boolean }) {
   return (
-    <Link className={`rank-row ${me ? 'me' : ''} ${rank && rank <= 3 ? `top top-${rank}` : ''}`} to={`/spieler/${player.id}`}>
+    <Link className={`rank-row ${me ? 'me' : ''} ${rank && rank <= 3 ? `top top-${rank}` : ''}`} to={me ? '/profil' : `/spieler/${player.id}`}>
       <span className="rank">{rank ?? '–'}</span>
       <Avatar name={player.display_name} url={player.avatar_url} size={40} />
       <span className="grow">
