@@ -5,6 +5,7 @@ import { formatLk, supabase, type Profile } from '../lib/supabase'
 import { loadPlayers, rpc, type Match } from '../lib/matches'
 import Avatar from '../components/Avatar'
 import { LkDelta } from '../components/LkChange'
+import { rankPlayers } from '../lib/stats'
 
 type MyEntry = {
   invite_status: string
@@ -52,6 +53,7 @@ export default function Home() {
     .filter((e) => e.invite_status === 'accepted' && e.match.status === 'finished')
     .sort((a, b) => (b.match.finished_at ?? '').localeCompare(a.match.finished_at ?? ''))
     .slice(0, 5)
+  const top = rankPlayers([...players.values()].filter((p) => p.matches_played > 0)).slice(0, 5)
   const nameOf = (id: string) => players.get(id)?.display_name ?? 'Jemand'
 
   const respond = async (matchId: string, accept: boolean) => {
@@ -67,13 +69,13 @@ export default function Home() {
   return (
     <div className="screen">
       <header className="topbar">
-        <div className="who">
+        <Link className="who" to={`/spieler/${profile.id}`}>
           <Avatar name={profile.display_name} url={profile.avatar_url} />
           <div>
             <div className="muted small">Willkommen zurück</div>
             <div className="name">{profile.display_name}</div>
           </div>
-        </div>
+        </Link>
         <button className="btn ghost small" onClick={signOut}>
           Abmelden
         </button>
@@ -147,10 +149,25 @@ export default function Home() {
         </section>
       )}
 
-      <section className="card soon">
+      <section className="card">
         <h2>Rangliste</h2>
-        <p className="muted">Kommt mit Meilenstein 4.</p>
+        {top.length === 0 && <p className="muted small">Noch keine gewerteten Matches.</p>}
+        {top.map((p, i) => (
+          <Link key={p.id} className={`rank-row ${p.id === profile.id ? 'me' : ''} ${i < 3 ? `top top-${i + 1}` : ''}`} to={`/spieler/${p.id}`}>
+            <span className="rank">{i + 1}</span>
+            <Avatar name={p.display_name} url={p.avatar_url} size={32} />
+            <span className="grow name">{p.display_name}</span>
+            <span className="lk-pill">{formatLk(p.lk)}</span>
+          </Link>
+        ))}
+        <Link className="btn ghost small full" to="/rangliste">
+          Ganze Rangliste
+        </Link>
       </section>
+
+      <Link className="howto-link muted small" to="/anleitung">
+        Wie funktioniert Par Deux? Spiel, App und LK erklärt ›
+      </Link>
     </div>
   )
 }
