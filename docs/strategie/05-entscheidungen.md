@@ -15,6 +15,7 @@
 | 19.12.2026 | Versteckter Admin-Bereich: Freigabe (mit Hinweis bei doppeltem Namen), Passwort-Reset, Sandbox. | Max |
 | 19.12.2026 | Profilbild oder Icon-Avatar; How-to-Seite; Design schlicht und sehr modern. | Max |
 | 19.12.2026 | Design „Clubhouse Night“ (Grün-Schwarz, Smaragd, Gold, Barlow Condensed + Inter). | Erstes Design wirkte zu altbacken |
+| 19.12.2026 | Akzentfarbe Gold durch Neon-Limette `#C8F53C` ersetzt (auch im Logo). | Gold wirkte nicht sportlich genug |
 | 19.12.2026 | **Backend: Supabase Free.** | Alles im Gratis-Plan möglich |
 | 19.12.2026 | **Frontend-Hosting: GitHub Pages** (kein Cloudflare). Accounts: nur GitHub + Supabase. | Ein Account weniger |
 | 19.12.2026 | **Ein öffentliches Repository** (für GitHub Pages im Gratis-Plan). Keine Geheimnisse (service_role key) im Repo. | Einfachste Einrichtung |
