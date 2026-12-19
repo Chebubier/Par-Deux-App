@@ -11,7 +11,7 @@ export default function Home() {
         <div className="who">
           <Avatar name={profile.display_name} url={profile.avatar_url} />
           <div>
-            <div className="muted small">Willkommen</div>
+            <div className="muted small">Willkommen zurück</div>
             <div className="name">{profile.display_name}</div>
           </div>
         </div>
