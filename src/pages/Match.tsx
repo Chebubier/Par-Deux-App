@@ -1,0 +1,530 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useAuth } from '../lib/auth'
+import {
+  MIN_RATED_HOLES,
+  PAR,
+  flushScores,
+  formatOverPar,
+  loadMatch,
+  loadPlayers,
+  participantName,
+  pendingScores,
+  queueScore,
+  rpc,
+  type MatchData,
+  type Participant,
+} from '../lib/matches'
+import { supabase, type Profile } from '../lib/supabase'
+import Avatar from '../components/Avatar'
+
+export default function MatchPage() {
+  const { id = '' } = useParams()
+  const { profile } = useAuth()
+  const [data, setData] = useState<MatchData | null>(null)
+  const [players, setPlayers] = useState<Map<string, Profile>>(new Map())
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(pendingScores())
+
+  const reload = useCallback(async () => {
+    try {
+      setData(await loadMatch(id))
+      setPending(pendingScores())
+    } catch (err) {
+      setError((err as Error).message)
+    }
+  }, [id])
+
+  useEffect(() => {
+    void reload()
+    loadPlayers().then((list) => setPlayers(new Map(list.map((p) => [p.id, p]))))
+
+    // Live-Aktualisierung für alle Teilnehmer
+    const channel = supabase
+      .channel(`match-${id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'scores', filter: `match_id=eq.${id}` }, () => void reload())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'holes', filter: `match_id=eq.${id}` }, () => void reload())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'match_participants', filter: `match_id=eq.${id}` }, () => void reload())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'matches', filter: `id=eq.${id}` }, () => void reload())
+      .subscribe()
+
+    // Rückfall, falls die Live-Verbindung abreißt; außerdem offene Eingaben senden
+    const timer = setInterval(async () => {
+      if (Object.keys(pendingScores()).length > 0) {
+        await flushScores()
+        setPending(pendingScores())
+      }
+      void reload()
+    }, 15000)
+    const online = async () => {
+      await flushScores()
+      void reload()
+    }
+    window.addEventListener('online', online)
+    return () => {
+      void supabase.removeChannel(channel)
+      clearInterval(timer)
+      window.removeEventListener('online', online)
+    }
+  }, [id, reload])
+
+  if (error) {
+    return (
+      <div className="screen">
+        <p className="error card">{error}</p>
+        <Link className="btn ghost" to="/">
+          Zur Startseite
+        </Link>
+      </div>
+    )
+  }
+  if (!data || !profile) {
+    return (
+      <div className="screen center">
+        <div className="spinner" />
+      </div>
+    )
+  }
+
+  const isScorekeeper = data.match.created_by === profile.id
+  const props = { data, players, isScorekeeper, myId: profile.id, reload, pending, setPending }
+
+  return (
+    <div className="screen">
+      <header className="topbar">
+        <div>
+          <div className="muted small upper">{data.match.rated ? 'Gewertetes Match' : 'Ungewertetes Match'}</div>
+          <h1 className="page-title">{titleFor(data)}</h1>
+        </div>
+        <Link className="btn ghost small" to="/">
+          Start
+        </Link>
+      </header>
+      {data.match.status === 'inviting' && <Inviting {...props} />}
+      {data.match.status === 'running' && <Running {...props} />}
+      {data.match.status === 'finished' && <Finished {...props} />}
+      {data.match.status === 'aborted' && (
+        <section className="card">
+          <h2>Abgebrochen</h2>
+          <p className="muted">Dieses Match wurde ohne Wertung abgebrochen.</p>
+        </section>
+      )}
+    </div>
+  )
+}
+
+function titleFor(d: MatchData) {
+  switch (d.match.status) {
+    case 'inviting':
+      return 'Einladung'
+    case 'running':
+      return d.holes.length === 0 ? 'Los geht’s' : `Loch ${d.holes.length}`
+    case 'finished':
+      return 'Ergebnis'
+    default:
+      return 'Match'
+  }
+}
+
+type Props = {
+  data: MatchData
+  players: Map<string, Profile>
+  isScorekeeper: boolean
+  myId: string
+  reload: () => Promise<void>
+  pending: Record<string, number | null>
+  setPending: (p: Record<string, number | null>) => void
+}
+
+function useAction(reload: () => Promise<void>) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const run = async (fn: () => Promise<unknown>) => {
+    setBusy(true)
+    setError(null)
+    try {
+      await fn()
+      await reload()
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return { busy, error, run }
+}
+
+// ---------------------------------------------------------------------------
+// Einladungsphase
+// ---------------------------------------------------------------------------
+
+function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
+  const { busy, error, run } = useAction(reload)
+  const [confirmAbort, setConfirmAbort] = useState(false)
+  const me = data.participants.find((p) => p.player_id === myId)
+  const accepted = data.participants.filter((p) => p.invite_status === 'accepted')
+  const labels: Record<string, string> = {
+    invited: 'wartet',
+    accepted: 'dabei',
+    declined: 'abgelehnt',
+    expired: 'abgelaufen',
+  }
+  const creator = players.get(data.match.created_by)?.display_name ?? 'Jemand'
+
+  return (
+    <>
+      {me?.invite_status === 'invited' && (
+        <section className="card highlight">
+          <h2>{creator} lädt dich ein</h2>
+          <p className="muted small hint">
+            {data.match.rated ? 'Gewertetes Match, zählt für deine LK.' : 'Ungewertetes Match.'}
+          </p>
+          <div className="row actions">
+            <button className="btn primary grow" disabled={busy} onClick={() => run(() => rpc('respond_invite', { p_match: data.match.id, p_accept: true }))}>
+              Beitreten
+            </button>
+            <button className="btn ghost" disabled={busy} onClick={() => run(() => rpc('respond_invite', { p_match: data.match.id, p_accept: false }))}>
+              Ablehnen
+            </button>
+          </div>
+        </section>
+      )}
+
+      <section className="card">
+        <h2>Spieler</h2>
+        {data.participants.map((p) => (
+          <div key={p.id} className="row player-row">
+            <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
+            <span className="grow">{participantName(p, players)}</span>
+            <span className={`status-pill ${p.invite_status}`}>{labels[p.invite_status]}</span>
+          </div>
+        ))}
+      </section>
+
+      {error && <p className="error card">{error}</p>}
+
+      {isScorekeeper && (
+        <>
+          <button
+            className="btn primary big"
+            disabled={busy || accepted.length < 2}
+            onClick={() => run(() => rpc('start_match', { p_match: data.match.id }))}
+          >
+            {accepted.length < 2 ? 'Warte auf Zustimmung …' : `Match starten (${accepted.length} Spieler)`}
+          </button>
+          <p className="muted small center-text">
+            Gestartet wird mit allen, die zugestimmt haben. Offene Einladungen verfallen.
+          </p>
+          <AbortButton confirm={confirmAbort} setConfirm={setConfirmAbort} busy={busy} onAbort={() => run(() => rpc('abort_match', { p_match: data.match.id }))} />
+        </>
+      )}
+    </>
+  )
+}
+
+function AbortButton({
+  confirm,
+  setConfirm,
+  busy,
+  onAbort,
+}: {
+  confirm: boolean
+  setConfirm: (v: boolean) => void
+  busy: boolean
+  onAbort: () => void
+}) {
+  return confirm ? (
+    <div className="row actions">
+      <button className="btn danger grow" disabled={busy} onClick={onAbort}>
+        Wirklich abbrechen
+      </button>
+      <button className="btn ghost" onClick={() => setConfirm(false)}>
+        Nein
+      </button>
+    </div>
+  ) : (
+    <button className="btn ghost" onClick={() => setConfirm(true)}>
+      Abbrechen (ohne Wertung)
+    </button>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Laufendes Match: Scorekarte
+// ---------------------------------------------------------------------------
+
+function Running({ data, players, isScorekeeper, reload, pending, setPending }: Props) {
+  const { busy, error, run } = useAction(reload)
+  const [selectedHole, setSelectedHole] = useState<string | null>(null)
+  const [confirmAbort, setConfirmAbort] = useState(false)
+  const [confirmRemove, setConfirmRemove] = useState(false)
+  const navigate = useNavigate()
+
+  const team = useMemo(
+    () =>
+      data.participants
+        .filter((p) => p.invite_status === 'accepted')
+        .sort((a, b) => (a.turn_order ?? 0) - (b.turn_order ?? 0)),
+    [data.participants],
+  )
+
+  // Server-Werte mit lokal gepufferten Eingaben überlagern
+  const scoreOf = useCallback(
+    (holeId: string, pid: string): number | null => {
+      const key = `${holeId}|${pid}`
+      if (key in pending) return pending[key]
+      return data.scores.find((s) => s.hole_id === holeId && s.participant_id === pid)?.strokes ?? null
+    },
+    [data.scores, pending],
+  )
+
+  const holes = data.holes
+  const current = holes.find((h) => h.id === selectedHole) ?? holes[holes.length - 1]
+  const nextChooser = team.length ? team[holes.length % team.length] : undefined
+  const pendingCount = Object.keys(pending).length
+
+  const setScore = async (holeId: string, pid: string, strokes: number | null) => {
+    queueScore(holeId, pid, strokes)
+    setPending(pendingScores())
+    await flushScores()
+    setPending(pendingScores())
+  }
+
+  const standings = team
+    .map((p) => {
+      let total = 0
+      let played = 0
+      for (const h of holes) {
+        const s = scoreOf(h.id, p.id)
+        if (s != null) {
+          total += s
+          played += 1
+        }
+      }
+      return { p, total, over: total - PAR * played }
+    })
+    .sort((a, b) => a.over - b.over)
+
+  const complete = holes.every((h) => team.every((p) => scoreOf(h.id, p.id) != null))
+  const canFinish = holes.length > 0 && complete && (!data.match.rated || holes.length >= MIN_RATED_HOLES)
+  const finishHint = !holes.length
+    ? 'Noch kein Loch gespielt.'
+    : !complete
+      ? 'Es fehlen noch Schläge.'
+      : data.match.rated && holes.length < MIN_RATED_HOLES
+        ? `Gewertet erst ab ${MIN_RATED_HOLES} Löchern (noch ${MIN_RATED_HOLES - holes.length}).`
+        : ''
+
+  const addHole = () =>
+    run(async () => {
+      const id = await rpc<string>('add_hole', { p_match: data.match.id })
+      setSelectedHole(id)
+    })
+
+  return (
+    <>
+      {nextChooser && (
+        <section className="card chooser">
+          <div className="muted small upper">Nächstes Loch wählt</div>
+          <div className="chooser-name">{participantName(nextChooser, players)}</div>
+        </section>
+      )}
+
+      {current && (
+        <section className="card">
+          <div className="hole-head">
+            <h2>Loch {current.number}</h2>
+            <span className="muted small">
+              Par {PAR} · gewählt von{' '}
+              {participantName(team.find((p) => p.id === current.chosen_by) ?? team[0], players)}
+            </span>
+          </div>
+          {team.map((p) => (
+            <ScoreRow
+              key={p.id}
+              name={participantName(p, players)}
+              value={scoreOf(current.id, p.id)}
+              editable={isScorekeeper}
+              onChange={(v) => setScore(current.id, p.id, v)}
+            />
+          ))}
+          {holes.length > 1 && (
+            <div className="hole-chips">
+              {holes.map((h) => (
+                <button
+                  key={h.id}
+                  className={`chip ${h.id === current.id ? 'active' : ''} ${team.every((p) => scoreOf(h.id, p.id) != null) ? '' : 'open'}`}
+                  onClick={() => setSelectedHole(h.id)}
+                >
+                  {h.number}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {isScorekeeper && (
+        <button className="btn primary big" disabled={busy} onClick={addHole}>
+          + Loch {holes.length + 1}
+        </button>
+      )}
+
+      {pendingCount > 0 && (
+        <p className="warning small">
+          {pendingCount} Eingabe{pendingCount > 1 ? 'n' : ''} noch nicht gespeichert. Wird automatisch gesendet, sobald
+          wieder Netz da ist.
+        </p>
+      )}
+      {error && <p className="error card">{error}</p>}
+
+      <section className="card">
+        <h2>Zwischenstand</h2>
+        <table className="standings">
+          <thead>
+            <tr>
+              <th>Spieler</th>
+              <th>Schläge</th>
+              <th>+/– Par</th>
+            </tr>
+          </thead>
+          <tbody>
+            {standings.map(({ p, total, over }) => (
+              <tr key={p.id}>
+                <td>{participantName(p, players)}</td>
+                <td>{total}</td>
+                <td className={over <= 0 ? 'under' : ''}>{formatOverPar(over)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!isScorekeeper && <p className="muted small hint">Die Scorekarte führt der Ersteller. Sie aktualisiert sich live.</p>}
+      </section>
+
+      {isScorekeeper && (
+        <section className="card">
+          <h2>Match</h2>
+          <button
+            className="btn primary"
+            disabled={busy || !canFinish}
+            onClick={() => run(() => rpc('finish_match', { p_match: data.match.id }))}
+          >
+            Match beenden
+          </button>
+          {finishHint && <p className="muted small hint">{finishHint}</p>}
+          <div className="stack">
+            {holes.length > 0 &&
+              (confirmRemove ? (
+                <div className="row actions">
+                  <button
+                    className="btn danger grow"
+                    disabled={busy}
+                    onClick={() =>
+                      run(async () => {
+                        await rpc('remove_last_hole', { p_match: data.match.id })
+                        setSelectedHole(null)
+                        setConfirmRemove(false)
+                      })
+                    }
+                  >
+                    Loch {holes.length} entfernen
+                  </button>
+                  <button className="btn ghost" onClick={() => setConfirmRemove(false)}>
+                    Nein
+                  </button>
+                </div>
+              ) : (
+                <button className="btn ghost" onClick={() => setConfirmRemove(true)}>
+                  Letztes Loch entfernen
+                </button>
+              ))}
+            <AbortButton
+              confirm={confirmAbort}
+              setConfirm={setConfirmAbort}
+              busy={busy}
+              onAbort={() =>
+                run(async () => {
+                  await rpc('abort_match', { p_match: data.match.id })
+                  navigate('/')
+                })
+              }
+            />
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
+
+function ScoreRow({
+  name,
+  value,
+  editable,
+  onChange,
+}: {
+  name: string
+  value: number | null
+  editable: boolean
+  onChange: (v: number | null) => void
+}) {
+  const shown = value ?? PAR
+  const cls = value == null ? 'empty' : value < PAR ? 'under' : value === PAR ? 'par' : value <= PAR + 2 ? 'over' : 'bad'
+  return (
+    <div className="score-row">
+      <span className="grow score-name">{name}</span>
+      {editable && (
+        <button className="step" aria-label="weniger" onClick={() => onChange(value == null ? PAR - 1 : Math.max(1, value - 1))}>
+          −
+        </button>
+      )}
+      <button
+        className={`score-value ${cls}`}
+        disabled={!editable}
+        onClick={() => editable && value == null && onChange(PAR)}
+        aria-label={value == null ? 'Par eintragen' : `${value} Schläge`}
+      >
+        {value == null ? (editable ? shown : '–') : value}
+      </button>
+      {editable && (
+        <button className="step" aria-label="mehr" onClick={() => onChange(value == null ? PAR + 1 : Math.min(99, value + 1))}>
+          +
+        </button>
+      )}
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Ergebnis
+// ---------------------------------------------------------------------------
+
+function Finished({ data, players }: Props) {
+  const ranked = data.participants
+    .filter((p) => p.invite_status === 'accepted')
+    .sort((a, b) => (a.place ?? 99) - (b.place ?? 99))
+  const holes = data.holes.length
+  return (
+    <>
+      <section className="card">
+        <h2>{holes} Löcher gespielt</h2>
+        {ranked.map((p: Participant) => {
+          const over = (p.total_strokes ?? 0) - PAR * holes
+          return (
+            <div key={p.id} className={`result-row ${p.place === 1 ? 'winner' : ''}`}>
+              <span className="place">{p.place}.</span>
+              <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
+              <span className="grow">{participantName(p, players)}</span>
+              <span className="muted small">{p.total_strokes} Schläge</span>
+              <span className="result-over">{formatOverPar(over)}</span>
+            </div>
+          )
+        })}
+      </section>
+      {data.match.rated && !data.match.rating_applied && (
+        <p className="muted small center-text">
+          Die Leistungsklassen werden mit Meilenstein 3 berechnet. Dieses Ergebnis wird dann nachträglich gewertet.
+        </p>
+      )}
+    </>
+  )
+}
