@@ -282,14 +282,20 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
   const holes = data.holes
   const current = holes.find((h) => h.id === selectedHole) ?? holes[holes.length - 1]
   const nextChooser = team.length ? team[holes.length % team.length] : undefined
-  const pendingCount = Object.keys(pending).length
+  const [unsent, setUnsent] = useState(0)
 
   const setScore = async (holeId: string, pid: string, strokes: number | null) => {
+    // Sofort lokal anzeigen, im Hintergrund speichern
     queueScore(holeId, pid, strokes)
     setPending(pendingScores())
-    await flushScores()
-    setPending(pendingScores())
+    const left = await flushScores()
+    setUnsent(left)
+    // Erst frische Daten laden, dann den Puffer leeren, damit nichts kurz zurückspringt
+    if (left === 0) await reload()
   }
+
+  // Hinweis nur zeigen, wenn wirklich etwas hängen geblieben ist (kein Netz)
+  const pendingCount = unsent > 0 ? Object.keys(pending).length : 0
 
   const standings = team
     .map((p) => {
