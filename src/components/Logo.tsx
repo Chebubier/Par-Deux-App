@@ -1,20 +1,8 @@
-/** Logo: Gladiatorenhelm mit T-Visier und Golffahne */
+/** Logo: P² im schrägen Wappen (P und 2 als Pfade aus Barlow Condensed 800, 12° geneigt) */
 export default function Logo({ size = 96 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
-      <defs>
-      <linearGradient id="sa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF"/><stop offset=".5" stopColor="#D5DBD7"/><stop offset="1" stopColor="#8F9A94"/></linearGradient>
-      <linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7F8A84" stopOpacity=".0"/><stop offset="1" stopColor="#7F8A84" stopOpacity=".55"/></linearGradient>
-      <linearGradient id="ha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#FFFFFF" stopOpacity="0"/><stop offset=".4" stopColor="#FFFFFF" stopOpacity=".7"/><stop offset=".7" stopColor="#FFFFFF" stopOpacity="0"/></linearGradient>
-      </defs>
-      <line x1="100" y1="42" x2="100" y2="8" stroke="#F4F7F5" strokeWidth="6" strokeLinecap="round"/>
-      <path d="M103 9 Q125 3 148 11 L148 37 Q125 30 103 36 Z" fill="#C8F53C"/>
-      <path d="M100 40 C130 40 150 60 151 94 L150 130 L160 176 L134 184 L112 172 L88 172 L66 184 L40 176 L50 130 L49 94 C50 60 70 40 100 40 Z" fill="url(#sa)"/>
-      <path d="M50 130 L86 138 L88 172 L66 184 L40 176 Z" fill="url(#ca)"/>
-      <path d="M150 130 L114 138 L112 172 L134 184 L160 176 Z" fill="url(#ca)"/>
-      <path d="M66 56 C78 46 90 43 100 43 L100 84 C86 84 70 86 56 90 C56 74 60 64 66 56 Z" fill="url(#ha)"/>
-      <path d="M53 96 L100 105 L147 96 L147 104 L139 116 L107 116 L106 170 L94 170 L93 116 L61 116 L53 104 Z" fill="#0B1410"/>
-      <path d="M52 89 L100 98 L148 89" fill="none" stroke="#C8F53C" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+      <g transform="translate(100 105) skewX(-12) translate(-100 -105)">\n      <path d="M30 24 H170 V92 C170 142 136 170 100 186 C64 170 30 142 30 92 Z" fill="none" stroke="#C8F53C" strokeWidth="8" strokeLinejoin="round"/>\n      <path transform="translate(60 148) scale(0.118 -0.118)" d="M458 481Q458 418 434.5 370.5Q411 323 368.0 297.0Q325 271 269 271H204Q199 271 199 266V12Q199 7 195.5 3.5Q192 0 187 0H45Q40 0 36.5 3.5Q33 7 33 12V688Q33 693 36.5 696.5Q40 700 45 700H261Q319 700 363.5 672.5Q408 645 433.0 595.0Q458 545 458 481ZM292 477Q292 516 275.5 537.0Q259 558 232 558H204Q199 558 199 553V404Q199 399 204 399H232Q259 399 275.5 419.5Q292 440 292 477Z" fill="#F4F7F6"/>\n      <path transform="translate(105 113) scale(0.092 -0.092)" d="M226 142H426Q431 142 434.5 138.5Q438 135 438 130V12Q438 7 434.5 3.5Q431 0 426 0H34Q29 0 25.5 3.5Q22 7 22 12V134Q22 141 27 149Q24 145 79 210Q117 255 153.0 299.5Q189 344 212 378Q262 455 262 510Q262 538 251.5 552.0Q241 566 224 566Q207 566 196.5 552.0Q186 538 187 516V473Q187 468 183.5 464.5Q180 461 175 461H31Q26 461 22.5 464.5Q19 468 19 473V523Q24 606 83.0 657.0Q142 708 232 708Q290 708 335.0 683.0Q380 658 405.0 613.0Q430 568 430 509Q430 456 413.5 410.5Q397 365 360 313Q330 270 263 195L223 148Q221 146 222.0 144.0Q223 142 226 142Z" fill="#C8F53C" stroke="#0B1414" strokeWidth="54.3" strokeLinejoin="round" paintOrder="stroke"/>\n      </g>
     </svg>
   )
 }
