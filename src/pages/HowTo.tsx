@@ -46,7 +46,7 @@ export default function HowTo() {
       <section className="card howto">
         <h2>Das Rating</h2>
         <ul>
-          <li>Das Rating geht von 0 bis 20, kleiner ist besser. Alle starten mit 15.</li>
+          <li>Das Rating geht von 0 bis 20, kleiner ist besser. Alle starten mit 10.</li>
           <li>Nur die Platzierung zählt, nicht wie viele Schläge Vorsprung du hattest.</li>
           <li>
             Jedes Match wird als Duelle gegen jeden Mitspieler gerechnet. Schlägst du einen Stärkeren, gewinnst du

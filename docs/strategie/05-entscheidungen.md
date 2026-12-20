@@ -20,6 +20,7 @@
 | 20.12.2026 | Wertung heißt **Par Deux Rating (PDR)** statt Leistungsklasse (LK). Nur Texte, Datenbank-Felder bleiben `lk`. | Max |
 | 20.12.2026 | Formel bleibt wie sie ist. Spätere Formeländerungen gelten nur ab dann, alte Matches werden nie mit neuen Werten nachgerechnet (jedes Match speichert seine Werte). Gelöschte Spieler: Matches bleiben, Ratings der anderen unverändert. | Max |
 | 20.12.2026 | Statt „Par Deux Rating/PDR“ nur **Rating**, ohne Abkürzung. Im Profil das Wort deutlich kleiner als die Zahl. | Max |
+| 20.12.2026 | Start-Rating 10,0 statt 15,0. Bestehende Ratings einmalig um 5,0 verschoben (Abstände bleiben, keine Neuberechnung). | Max |
 | 19.12.2026 | **Backend: Supabase Free.** | Alles im Gratis-Plan möglich |
 | 19.12.2026 | **Frontend-Hosting: GitHub Pages** (kein Cloudflare). Accounts: nur GitHub + Supabase. | Ein Account weniger |
 | 19.12.2026 | **Ein öffentliches Repository** (für GitHub Pages im Gratis-Plan). Keine Geheimnisse (service_role key) im Repo. | Einfachste Einrichtung |

@@ -4,7 +4,7 @@
 
 ## Vorgaben von Max (19.12.2026)
 - **Nur die Platzierung zählt** (Gesamtschläge des Matches), nicht der Abstand. Grund: Glückslöcher.
-- **LK-Bereich 0,0 bis 20,0**, kleiner = besser. **Start-LK 15,0.**
+- **LK-Bereich 0,0 bis 20,0**, kleiner = besser. **Start-Rating 10,0** (bis 20.12.2026: 15,0; bestehende Ratings wurden einmalig um 5,0 verschoben).
 - Veränderungen sollen **spürbar** sein: nicht nur 0,1, aber auch nie 5,0.
 - **Ein Sieg bringt immer etwas**, auch gegen einen viel schwächeren Gegner (z. B. LK 1,0 schlägt LK 19,0 → etwa +0,2). Der Verlierer verliert dann ebenso leicht.
 - **Gleichstand = halber Sieg.**
@@ -37,13 +37,13 @@ Der Gewinner verbessert sich um x, der Verlierer verschlechtert sich um x. Das i
 ## Simulierte Beispiele (mit den Startparametern)
 | Situation | LK vorher | LK nachher |
 |---|---|---|
-| 2 gleich starke Spieler, 10 Löcher | 15,0 / 15,0 | **14,0** / 16,0 |
+| 2 gleich starke Spieler, 10 Löcher | 10,0 / 10,0 | **9,0** / 11,0 |
 | Favorit (1,0) schlägt Außenseiter (19,0) | 1,0 / 19,0 | **0,8** / 19,2 |
 | Außenseiter (19,0) schlägt Favorit (1,0) | 19,0 / 1,0 | **17,0** / 3,0 |
 | 12,0 schlägt 16,0 | 12,0 / 16,0 | **11,5** / 16,5 |
 | 16,0 schlägt 12,0 | 16,0 / 12,0 | **14,5** / 13,5 |
-| 4 gleich starke, 10 Löcher (Platz 1–4) | je 15,0 | 14,0 / 14,7 / 15,3 / 16,0 |
-| 4 gleich starke, 25 Löcher (Platz 1–4) | je 15,0 | 13,7 / 14,6 / 15,4 / 16,3 |
+| 4 gleich starke, 10 Löcher (Platz 1–4) | je 10,0 | 9,0 / 9,7 / 10,3 / 11,0 |
+| 4 gleich starke, 25 Löcher (Platz 1–4) | je 10,0 | 8,7 / 9,6 / 10,4 / 11,3 |
 | Gleichstand 10,0 gegen 14,0 | 10,0 / 14,0 | 10,5 / 13,5 |
 
 Im letzten Fall verliert der Favorit etwas, weil von ihm ein Sieg erwartet wurde.

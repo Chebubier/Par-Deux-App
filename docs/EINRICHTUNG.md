@@ -70,3 +70,6 @@ Gelöschte Spieler bleiben in ihren gespielten Matches als Name stehen, mit dem 
 
 ## Formeländerungen nur ab jetzt (einmalig)
 Im **SQL Editor** den Inhalt von [`supabase/migrations/008_formel_nur_ab_jetzt.sql`](../supabase/migrations/008_formel_nur_ab_jetzt.sql) ausführen. Danach merkt sich jedes gewertete Match die Formelwerte, mit denen es gerechnet wurde. Neue Werte aus der Sandbox gelten nur für spätere Matches, auch wenn nach dem Löschen eines Matches alles neu berechnet wird.
+
+## Start-Rating 10,0 (einmalig)
+Im **SQL Editor** den Inhalt von [`supabase/migrations/009_startrating_10.sql`](../supabase/migrations/009_startrating_10.sql) ausführen. Neue Spieler starten dann mit 10,0, alle bestehenden Ratings werden einmalig um 5,0 nach unten verschoben.
