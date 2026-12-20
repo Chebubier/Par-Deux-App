@@ -1298,15 +1298,10 @@ input.search {
   letter-spacing: 0.08em;
 }
 
-/* Wort „Rating“ über der Zahl, deutlich kleiner */
+/* Wort „RATING“ neben der Zahl: gleiche Schrift und Farbe, deutlich kleiner */
 .lk-label {
-  display: block;
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: 0.4em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 2px;
+  margin-right: 0.25em;
 }
