@@ -7,6 +7,7 @@ export default function Register() {
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
+  const [privacy, setPrivacy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
@@ -18,9 +19,13 @@ export default function Register() {
       setError('Die Passwörter stimmen nicht überein.')
       return
     }
+    if (!privacy) {
+      setError('Bitte bestätige die Datenschutzerklärung.')
+      return
+    }
     setBusy(true)
     try {
-      await callUsersFunction({ action: 'register', name, password })
+      await callUsersFunction({ action: 'register', name, password, privacy_accepted: true })
       setDone(true)
     } catch (err) {
       setError((err as Error).message)
@@ -89,6 +94,12 @@ export default function Register() {
             minLength={8}
             required
           />
+        </label>
+        <label className="check">
+          <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} required />
+          <span>
+            Ich habe die <Link to="/datenschutz">Datenschutzerklärung</Link> gelesen und bin einverstanden.
+          </span>
         </label>
         {error && <p className="error">{error}</p>}
         <button className="btn primary" disabled={busy}>

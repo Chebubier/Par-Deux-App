@@ -12,6 +12,8 @@ import MatchPage from './pages/Match'
 import Ranking from './pages/Ranking'
 import Player from './pages/Player'
 import HowTo from './pages/HowTo'
+import Privacy from './pages/Privacy'
+import PrivacyConsent from './pages/PrivacyConsent'
 
 function Routed() {
   const { loading, profile } = useAuth()
@@ -26,7 +28,17 @@ function Routed() {
     return (
       <Routes>
         <Route path="/registrieren" element={<Register />} />
+        <Route path="/datenschutz" element={<Privacy />} />
         <Route path="*" element={<Login />} />
+      </Routes>
+    )
+  }
+  // Bestehende Spieler ohne Zustimmung: einmalig bestätigen lassen
+  if (profile.privacy_accepted_at === null) {
+    return (
+      <Routes>
+        <Route path="/datenschutz" element={<Privacy />} />
+        <Route path="*" element={<PrivacyConsent />} />
       </Routes>
     )
   }
@@ -77,6 +89,7 @@ function LoggedIn({ profileId, isAdmin }: { profileId: string; isAdmin: boolean 
       <Route path="/rangliste" element={<Ranking />} />
       <Route path="/spieler/:id" element={<Player />} />
       <Route path="/anleitung" element={<HowTo />} />
+      <Route path="/datenschutz" element={<Privacy loggedIn />} />
       {/* Versteckter Admin-Bereich: nicht verlinkt, Rechte prüft der Server */}
       <Route path="/admin" element={isAdmin ? <Admin /> : <Navigate to="/" />} />
       <Route path="*" element={<Navigate to="/" />} />

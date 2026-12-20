@@ -80,6 +80,11 @@ Im **SQL Editor** den Inhalt von [`supabase/migrations/010_asse_serien_abzeichen
 ## Weitere Abzeichen (einmalig)
 Im **SQL Editor** den Inhalt von [`supabase/migrations/012_weitere_abzeichen.sql`](../supabase/migrations/012_weitere_abzeichen.sql) ausführen. Legt nur eine Lese-Funktion an (Hattrick, Ass-König, Marathon, Stammgast, Platzarchitekt, Comeback), es werden keine Daten verändert.
 
+## Datenschutzerklärung (einmalig)
+1. Im **SQL Editor** den Inhalt von [`supabase/migrations/013_datenschutz.sql`](../supabase/migrations/013_datenschutz.sql) ausführen (speichert, wann jemand zugestimmt hat; bestehende Spieler bestätigen einmalig beim nächsten Öffnen der App).
+2. **Danach** die Edge Function `users` mit der neuen `index.ts` neu deployen. Ohne Häkchen ist keine Registrierung mehr möglich.
+3. Verantwortlicher, Kontakt und Supabase-Region stehen in `src/lib/privacy.ts`.
+
 ## Push-Mitteilungen bei Einladungen (einmalig, kostenlos)
 Web-Push über Apple/Browser kostet nichts und braucht keinen Apple-Developer-Account. Gesendet wird über die bestehende Edge Function `users` (Free-Plan: 500.000 Aufrufe pro Monat).
 1. Im **SQL Editor** den Inhalt von [`supabase/migrations/011_push_mitteilungen.sql`](../supabase/migrations/011_push_mitteilungen.sql) ausführen.
