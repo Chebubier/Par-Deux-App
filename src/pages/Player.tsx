@@ -12,6 +12,7 @@ import {
   type HeadToHead,
   type HistoryEntry,
 } from '../lib/stats'
+import RatingShield from '../components/RatingShield'
 import Avatar from '../components/Avatar'
 import LkChart from '../components/LkChart'
 
@@ -64,7 +65,7 @@ export default function Player() {
               <div className="name big-name">{player.display_name}</div>
               <div className="lk-value">
                 <span className="lk-label">Rating</span>
-                {formatLk(player.lk)}
+                <RatingShield lk={player.lk} />
               </div>
               <div className="muted small">{rank > 0 ? `Platz ${rank} der Rangliste` : 'Noch ohne Wertung'}</div>
             </div>

@@ -1305,3 +1305,32 @@ input.search {
   text-transform: uppercase;
   margin-right: 0.25em;
 }
+
+/* Rating-Zahl im Wappen (Profil) */
+.profile-head .lk-value {
+  display: flex;
+  align-items: center;
+}
+.rating-shield {
+  position: relative;
+  display: inline-block;
+  width: 1.9em;
+  height: 1.9em;
+  flex: none;
+}
+.rating-shield svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rating-shield-value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 41%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 0.7em;
+  padding-left: 5%;
+}
