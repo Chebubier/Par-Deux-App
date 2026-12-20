@@ -61,4 +61,4 @@ Damit du im Admin-Bereich unter **Spieler** einen Account endgültig löschen ka
 
 
 ## Meilenstein 4: Statistiken und Profilbilder (einmalig)
-Im **SQL Editor** den Inhalt von [`supabase/migrations/006_statistik_und_profilbild.sql`](../supabase/migrations/006_statistik_und_profilbild.sql) ausführen. Das legt die Funktionen für LK-Verlauf und Head-to-Head an und den Speicher-Bucket `avatars` für Profilbilder (kostenlos im Free-Plan enthalten, Bilder werden in der App auf 256 × 256 Pixel verkleinert, also nur wenige KB pro Spieler).
+Im **SQL Editor** den Inhalt von [`supabase/migrations/006_statistik_und_profilbild.sql`](../supabase/migrations/006_statistik_und_profilbild.sql) ausführen. Das legt die Funktionen für PDR-Verlauf und Head-to-Head an und den Speicher-Bucket `avatars` für Profilbilder (kostenlos im Free-Plan enthalten, Bilder werden in der App auf 256 × 256 Pixel verkleinert, also nur wenige KB pro Spieler).

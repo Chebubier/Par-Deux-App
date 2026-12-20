@@ -44,9 +44,9 @@ export default function HowTo() {
       </section>
 
       <section className="card howto">
-        <h2>Die Leistungsklasse (LK)</h2>
+        <h2>Das Par Deux Rating (PDR)</h2>
         <ul>
-          <li>Wie im Tennis: Die LK geht von 0 bis 20, kleiner ist besser. Alle starten mit LK 15.</li>
+          <li>Das PDR geht von 0 bis 20, kleiner ist besser. Alle starten mit PDR 15.</li>
           <li>Nur die Platzierung zählt, nicht wie viele Schläge Vorsprung du hattest.</li>
           <li>
             Jedes Match wird als Duelle gegen jeden Mitspieler gerechnet. Schlägst du einen Stärkeren, gewinnst du
@@ -54,7 +54,7 @@ export default function HowTo() {
           </li>
           <li>Verlierst du gegen einen Schwächeren, verlierst du viel. Gleichauf zählt als halber Sieg.</li>
           <li>Bis 10 Löcher zählt jedes Match gleich, längere Matches etwas mehr.</li>
-          <li>Nur gewertete Matches zählen für LK, Rangliste und Statistik.</li>
+          <li>Nur gewertete Matches zählen für PDR, Rangliste und Statistik.</li>
         </ul>
       </section>
     </div>

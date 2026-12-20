@@ -83,8 +83,8 @@ export default function NewMatch() {
         </div>
         <p className="muted small hint">
           {rated
-            ? 'Zählt für die Leistungsklasse. Mindestens 5 Löcher, nur Spieler mit Account.'
-            : 'Zählt nicht für die Leistungsklasse. Gäste ohne Account sind erlaubt.'}
+            ? 'Zählt für das Par Deux Rating. Mindestens 5 Löcher, nur Spieler mit Account.'
+            : 'Zählt nicht für das Par Deux Rating. Gäste ohne Account sind erlaubt.'}
         </p>
       </section>
 
@@ -216,7 +216,7 @@ function PickList({
         <button key={p.id} className={`pick ${selected.has(p.id) ? 'picked' : ''}`} onClick={() => onToggle(p.id)}>
           <Avatar name={p.display_name} url={p.avatar_url} size={36} />
           <span className="grow left">{p.display_name}</span>
-          <span className="muted small">LK {formatLk(p.lk)}</span>
+          <span className="muted small">PDR {formatLk(p.lk)}</span>
           <span className="check">{selected.has(p.id) ? '✓' : ''}</span>
         </button>
       ))}

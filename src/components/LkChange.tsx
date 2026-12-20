@@ -7,7 +7,7 @@ export default function LkChange({ before, after }: { before: number; after: num
   const cls = Math.abs(diff) < 0.05 ? 'same' : better ? 'better' : 'worse'
   return (
     <div className={`lk-change ${cls}`}>
-      <span>LK {formatLk(before)}</span>
+      <span>PDR {formatLk(before)}</span>
       <span className="arrow">→</span>
       <strong>{formatLk(after)}</strong>
       <span className="delta">

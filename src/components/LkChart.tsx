@@ -35,14 +35,14 @@ export default function LkChart({ history }: { history: HistoryEntry[] }) {
   return (
     <div className="lk-chart">
       <div className="lk-chart-info">
-        <strong>LK {formatLk(a.lk)}</strong>
+        <strong>PDR {formatLk(a.lk)}</strong>
         <span className="muted small">
           {a.entry
             ? `${a.label} · ${a.entry.place}. von ${a.entry.players} · ${a.entry.holes} Löcher`
             : 'vor dem ersten Match'}
         </span>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="LK-Verlauf">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="PDR-Verlauf">
         {ticks.map((t) => (
           <g key={t}>
             <line className="grid" x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} />
