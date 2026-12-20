@@ -73,3 +73,6 @@ Im **SQL Editor** den Inhalt von [`supabase/migrations/008_formel_nur_ab_jetzt.s
 
 ## Start-Rating 10,0 (einmalig)
 Im **SQL Editor** den Inhalt von [`supabase/migrations/009_startrating_10.sql`](../supabase/migrations/009_startrating_10.sql) ausführen. Neue Spieler starten dann mit 10,0, alle bestehenden Ratings werden einmalig um 5,0 nach unten verschoben.
+
+## Asse, Serien und Abzeichen (einmalig)
+Im **SQL Editor** den Inhalt von [`supabase/migrations/010_asse_serien_abzeichen.sql`](../supabase/migrations/010_asse_serien_abzeichen.sql) ausführen. Legt nur eine Lese-Funktion an, es werden keine Daten verändert.
