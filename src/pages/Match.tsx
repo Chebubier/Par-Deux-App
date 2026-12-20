@@ -19,6 +19,7 @@ import { supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
 import LkChange from '../components/LkChange'
 import TopLogo from '../components/TopLogo'
+import { resultImageFile, shareFile } from '../lib/shareImage'
 
 export default function MatchPage() {
   const { id = '' } = useParams()
@@ -510,6 +511,26 @@ function Finished({ data, players }: Props) {
     .sort((a, b) => (a.place ?? 99) - (b.place ?? 99))
   const holes = data.holes.length
   const showLk = data.match.rated && data.match.rating_applied
+  const [file, setFile] = useState<File | null>(null)
+  const [shareError, setShareError] = useState<string | null>(null)
+
+  // Bild schon vorbereiten, damit das Teilen-Menü sofort beim Antippen aufgeht
+  useEffect(() => {
+    let alive = true
+    resultImageFile(data, players)
+      .then((f) => alive && setFile(f))
+      .catch(() => alive && setShareError('Das Bild konnte nicht erstellt werden.'))
+    return () => {
+      alive = false
+    }
+  }, [data, players])
+
+  const share = () => {
+    if (!file) return
+    setShareError(null)
+    shareFile(file).catch(() => setShareError('Teilen hat nicht geklappt.'))
+  }
+
   return (
     <>
       <section className="card">
@@ -538,6 +559,10 @@ function Finished({ data, players }: Props) {
       {!data.match.rated && (
         <p className="muted small center-text">Freies Match: Die Ratings bleiben unverändert.</p>
       )}
+      <button className="btn primary" onClick={share} disabled={!file}>
+        {file ? 'Ergebnis teilen' : 'Bild wird erstellt …'}
+      </button>
+      {shareError && <p className="error">{shareError}</p>}
     </>
   )
 }
