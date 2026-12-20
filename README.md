@@ -1,6 +1,6 @@
 # Par Deux
 
-Web-App (PWA) für **Par Deux**, eine Golf-Variante für Freunde: Reihum denkt sich jeder ein Loch aus, jedes Loch ist ein Par 2, gespielt wird Zählspiel. Die App hält Matches fest und pflegt eine Rangliste mit dem **Par Deux Rating (PDR)**.
+Web-App (PWA) für **Par Deux**, eine Golf-Variante für Freunde: Reihum denkt sich jeder ein Loch aus, jedes Loch ist ein Par 2, gespielt wird Zählspiel. Die App hält Matches fest und pflegt eine Rangliste mit einem **Rating**.
 
 - App: https://chebubier.github.io/Par-Deux-App/
 - Technik: React + Vite, Supabase (Free) als Backend, GitHub Pages als Hosting. Null Kosten.

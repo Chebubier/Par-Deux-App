@@ -26,12 +26,12 @@ type SandboxResult = { player_id: string; name: string; place: number; lk_before
 type SandboxMatch = { id: string; holes: number; results: SandboxResult[]; created_at: string }
 
 const FIELDS: { key: keyof Omit<Settings, 'id'>; label: string; hint: string; step: string }[] = [
-  { key: 'k', label: 'Stärke (K)', hint: 'Wie stark sich das PDR pro Duell bewegt', step: '0.1' },
-  { key: 'scale', label: 'Skala', hint: 'PDR-Abstand, ab dem ein Sieg klar erwartet wird', step: '0.5' },
+  { key: 'k', label: 'Stärke (K)', hint: 'Wie stark sich das Rating pro Duell bewegt', step: '0.1' },
+  { key: 'scale', label: 'Skala', hint: 'Rating-Abstand, ab dem ein Sieg klar erwartet wird', step: '0.5' },
   { key: 'min_gain', label: 'Mindestgewinn', hint: 'So viel bringt jeder Sieg mindestens', step: '0.05' },
   { key: 'hole_step', label: 'Bonus pro Loch über 10', hint: 'Mehr Gewicht für lange Matches', step: '0.01' },
   { key: 'hole_max', label: 'Maximales Gewicht', hint: 'Obergrenze für lange Matches', step: '0.05' },
-  { key: 'start_lk', label: 'Start-PDR', hint: 'PDR für neue Spieler', step: '0.5' },
+  { key: 'start_lk', label: 'Start-Rating', hint: 'Rating für neue Spieler', step: '0.5' },
 ]
 
 async function call(fn: string, args: Record<string, unknown>) {
@@ -85,7 +85,7 @@ export default function Sandbox() {
       <section className="card">
         <h2>Sandbox</h2>
         <p className="muted small">
-          Fiktive Spieler und Matches, komplett getrennt von den echten Daten. Hier kannst du die PDR-Formel
+          Fiktive Spieler und Matches, komplett getrennt von den echten Daten. Hier kannst du die Rating-Formel
           ausprobieren und anpassen.
         </p>
         {error && <p className="error small">{error}</p>}
@@ -162,7 +162,7 @@ export default function Sandbox() {
         onReset={(all) =>
           run(
             () => call('sandbox_reset', { p_delete_players: all }),
-            all ? 'Sandbox geleert.' : 'Alle Sandbox-Spieler stehen wieder auf ihrem Start-PDR.',
+            all ? 'Sandbox geleert.' : 'Alle Sandbox-Spieler stehen wieder auf ihrem Start-Rating.',
           )
         }
       />
@@ -288,7 +288,7 @@ function PlayersCard({
           placeholder={formatLk(startLk)}
           value={lk}
           onChange={(e) => setLk(e.target.value)}
-          aria-label="PDR"
+          aria-label="Rating"
         />
         <button
           className="btn primary small"
@@ -438,7 +438,7 @@ function ResetCard({ onReset }: { onReset: (deleteAll: boolean) => void }) {
       ) : (
         <div className="row actions">
           <button className="btn ghost small" onClick={() => setConfirm('lk')}>
-            Auf Start-PDR zurück
+            Auf Start-Rating zurück
           </button>
           <button className="btn ghost small" onClick={() => setConfirm('all')}>
             Alles löschen

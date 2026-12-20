@@ -24,7 +24,7 @@ export type Participant = {
   place: number | null
   lk_before: number | null
   lk_after: number | null
-  /** PDR eines gelöschten Spielers, mit dem er in diesem Match weiter zählt */
+  /** Rating eines gelöschten Spielers, mit dem er in diesem Match weiter zählt */
   frozen_lk: number | null
 }
 
