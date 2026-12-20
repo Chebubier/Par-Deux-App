@@ -1176,6 +1176,10 @@ a.who {
   border-top: 1px solid var(--border);
 }
 
+.vp-short .tabbar {
+  padding-bottom: 8px;
+}
+
 .tabbar a {
   display: flex;
   flex-direction: column;

@@ -8,6 +8,9 @@ import '@fontsource/barlow-condensed/800-italic.css'
 import '@fontsource/barlow-condensed/800.css'
 import './styles.css'
 import App from './App'
+import { watchViewport } from './lib/viewport'
+
+watchViewport()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
