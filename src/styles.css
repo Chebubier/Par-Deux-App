@@ -1336,3 +1336,46 @@ input.search {
   font-size: 0.7em;
   padding-left: 5%;
 }
+
+/* Rechenbeispiel auf „So geht’s“ */
+.howto h3 {
+  margin: 22px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.howto p {
+  margin: 8px 0;
+  line-height: 1.45;
+}
+.howto-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+.howto-table th,
+.howto-table td {
+  padding: 7px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+.howto-table th:first-child,
+.howto-table td:first-child {
+  text-align: left;
+}
+.howto-table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.howto-table td.better {
+  color: var(--emerald);
+  font-weight: 600;
+}
+.howto-table td.worse {
+  color: var(--danger);
+  font-weight: 600;
+}

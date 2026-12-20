@@ -56,6 +56,82 @@ export default function HowTo() {
           <li>Bis 10 Löcher zählt jedes Match gleich, längere Matches etwas mehr.</li>
           <li>Nur gewertete Matches zählen für Rating, Rangliste und Statistik.</li>
         </ul>
+
+        <h3>Rechenbeispiel</h3>
+        <p>Drei Spieler spielen ein gewertetes Match über 15 Löcher.</p>
+        <table className="howto-table">
+          <thead>
+            <tr>
+              <th>Spieler</th>
+              <th>Rating</th>
+              <th>Schläge</th>
+              <th>Platz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bibi Birdie</td>
+              <td>9,8</td>
+              <td>34</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Elon Eagle</td>
+              <td>4,7</td>
+              <td>37</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Bob Bogey</td>
+              <td>17,2</td>
+              <td>42</td>
+              <td>3</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Daraus werden drei Duelle. Wegen der 15 Löcher zählt jedes Duell 1,1-fach, geteilt durch 2 Gegner. Minus heißt besser:</p>
+        <ul>
+          <li>
+            <strong>Bibi schlägt Elon:</strong> eine Überraschung, Bibi hatte nur 19 % Siegchance. Großer Sprung:
+            Bibi −0,89, Elon +0,89.
+          </li>
+          <li>
+            <strong>Elon schlägt Bob:</strong> erwartet (97 %). Es gibt nur den Mindestgewinn: Elon −0,11, Bob +0,11.
+          </li>
+          <li>
+            <strong>Bibi schlägt Bob:</strong> auch erwartet (89 %). Bibi −0,12, Bob +0,12.
+          </li>
+        </ul>
+        <table className="howto-table">
+          <thead>
+            <tr>
+              <th>Spieler</th>
+              <th>Vorher</th>
+              <th>Nachher</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bibi Birdie</td>
+              <td>9,8</td>
+              <td className="better">8,8</td>
+            </tr>
+            <tr>
+              <td>Elon Eagle</td>
+              <td>4,7</td>
+              <td className="worse">5,5</td>
+            </tr>
+            <tr>
+              <td>Bob Bogey</td>
+              <td>17,2</td>
+              <td className="worse">17,4</td>
+            </tr>
+          </tbody>
+        </table>
+        <p className="muted small">
+          Kleiner ist besser: Bibi verbessert sich um 1,0, Elon verliert 0,8, Bob 0,2. Was die einen gewinnen,
+          verlieren die anderen.
+        </p>
       </section>
     </div>
   )
