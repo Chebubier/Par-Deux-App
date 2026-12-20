@@ -1329,7 +1329,9 @@ input.search {
   left: 0;
   right: 0;
   top: 41%;
-  transform: translateY(-50%);
+  /* Aufrechte Ziffern, um 12° geneigt wie die Flanken des Wappens (wie P und 2 im Logo) */
+  font-style: normal;
+  transform: translateY(-50%) skewX(-12deg);
   text-align: center;
   font-size: 0.7em;
   padding-left: 5%;
