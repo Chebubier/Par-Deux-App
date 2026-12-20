@@ -122,7 +122,7 @@ export default function Sandbox() {
 
       <PlayersCard
         players={players}
-        startLk={sandbox?.start_lk ?? 15}
+        startLk={sandbox?.start_lk ?? 10}
         onAdd={(name, lk) => run(() => call('sandbox_add_player', { p_name: name, p_lk: lk }), `${name} angelegt.`)}
       />
 
