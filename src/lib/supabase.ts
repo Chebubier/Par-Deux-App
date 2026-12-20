@@ -16,6 +16,8 @@ export type Profile = {
   wins: number
   avatar_url: string | null
   created_at: string
+  /** Fehlt, solange Migration 013 nicht ausgeführt ist. */
+  privacy_accepted_at?: string | null
 }
 
 /** Ruft die Edge Function "users" auf und liefert eine verständliche Fehlermeldung. */

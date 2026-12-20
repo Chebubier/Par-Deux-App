@@ -13,6 +13,7 @@ import Ranking from './pages/Ranking'
 import Player from './pages/Player'
 import HowTo from './pages/HowTo'
 import Privacy from './pages/Privacy'
+import PrivacyConsent from './pages/PrivacyConsent'
 
 function Routed() {
   const { loading, profile } = useAuth()
@@ -29,6 +30,15 @@ function Routed() {
         <Route path="/registrieren" element={<Register />} />
         <Route path="/datenschutz" element={<Privacy />} />
         <Route path="*" element={<Login />} />
+      </Routes>
+    )
+  }
+  // Bestehende Spieler ohne Zustimmung: einmalig bestätigen lassen
+  if (profile.privacy_accepted_at === null) {
+    return (
+      <Routes>
+        <Route path="/datenschutz" element={<Privacy />} />
+        <Route path="*" element={<PrivacyConsent />} />
       </Routes>
     )
   }
