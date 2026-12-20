@@ -221,8 +221,8 @@ function PlayerRow({
       ) : confirmDelete ? (
         <>
           <p className="warning small">
-            Löscht {player.display_name} endgültig, samt aller Matches, an denen der Account teilgenommen hat. Die
-            Ratings aller anderen werden danach neu berechnet.
+            Löscht den Account von {player.display_name} endgültig. Gespielte Matches bleiben erhalten, dort steht
+            nur noch der Name. Die Ratings aller anderen ändern sich nicht.
           </p>
           <div className="row actions">
             <button

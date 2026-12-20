@@ -4,7 +4,7 @@ export type MatchStatus = 'inviting' | 'running' | 'finished' | 'aborted'
 
 export type Match = {
   id: string
-  created_by: string
+  created_by: string | null
   rated: boolean
   status: MatchStatus
   rating_applied: boolean
@@ -24,6 +24,8 @@ export type Participant = {
   place: number | null
   lk_before: number | null
   lk_after: number | null
+  /** PDR eines gelöschten Spielers, mit dem er in diesem Match weiter zählt */
+  frozen_lk: number | null
 }
 
 export type Hole = { id: string; match_id: string; number: number; chosen_by: string | null }
@@ -67,7 +69,7 @@ export async function loadPlayers(): Promise<Profile[]> {
 }
 
 export function participantName(p: Participant, players: Map<string, Profile>): string {
-  if (p.guest_name) return `${p.guest_name} (Gast)`
+  if (p.guest_name) return p.frozen_lk != null ? p.guest_name : `${p.guest_name} (Gast)`
   return players.get(p.player_id ?? '')?.display_name ?? 'Unbekannt'
 }
 

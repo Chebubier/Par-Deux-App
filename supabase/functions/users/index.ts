@@ -135,6 +135,8 @@ async function deletePlayer(body: Record<string, unknown>, adminId: string) {
   if (id === adminId) return reply({ error: 'Du kannst dich nicht selbst löschen.' }, 400)
   const { error: dbError } = await admin.rpc('delete_player_data', { p_id: id })
   if (dbError) return reply({ error: dbError.message || 'Löschen fehlgeschlagen.' }, 500)
+  // Profilbild entfernen (falls vorhanden, Fehler egal)
+  await admin.storage.from('avatars').remove([`${id}.jpg`])
   const { error } = await admin.auth.admin.deleteUser(id)
   if (error) return reply({ error: 'Spielerdaten gelöscht, Login-Account aber nicht.' }, 500)
   return reply({ ok: true })

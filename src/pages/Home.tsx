@@ -51,7 +51,7 @@ export default function Home() {
     .filter((e) => e.invite_status === 'accepted' && e.match.status === 'finished')
     .sort((a, b) => (b.match.finished_at ?? '').localeCompare(a.match.finished_at ?? ''))
     .slice(0, 5)
-  const nameOf = (id: string) => players.get(id)?.display_name ?? 'Jemand'
+  const nameOf = (id: string | null) => (id && players.get(id)?.display_name) || 'Jemand'
 
   const respond = async (matchId: string, accept: boolean) => {
     setError(null)

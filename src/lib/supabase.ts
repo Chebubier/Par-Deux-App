@@ -27,6 +27,10 @@ export async function callUsersFunction(body: Record<string, unknown>): Promise<
       const ctx = (error as { context?: Response }).context
       const json = ctx ? await ctx.json() : null
       if (json?.error) message = json.error
+      // Alte Version der Edge Function kennt neue Aktionen noch nicht
+      if (message === 'Unbekannte Aktion') {
+        message = 'Die Edge Function „users“ ist noch nicht auf dem neuesten Stand. Bitte im Supabase-Dashboard neu deployen.'
+      }
     } catch {
       /* Standardmeldung behalten */
     }
