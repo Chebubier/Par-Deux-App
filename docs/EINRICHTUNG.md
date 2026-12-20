@@ -76,3 +76,11 @@ Im **SQL Editor** den Inhalt von [`supabase/migrations/009_startrating_10.sql`](
 
 ## Asse, Serien und Abzeichen (einmalig)
 Im **SQL Editor** den Inhalt von [`supabase/migrations/010_asse_serien_abzeichen.sql`](../supabase/migrations/010_asse_serien_abzeichen.sql) ausführen. Legt nur eine Lese-Funktion an, es werden keine Daten verändert.
+
+## Push-Mitteilungen bei Einladungen (einmalig, kostenlos)
+Web-Push über Apple/Browser kostet nichts und braucht keinen Apple-Developer-Account. Gesendet wird über die bestehende Edge Function `users` (Free-Plan: 500.000 Aufrufe pro Monat).
+1. Im **SQL Editor** den Inhalt von [`supabase/migrations/011_push_mitteilungen.sql`](../supabase/migrations/011_push_mitteilungen.sql) ausführen.
+2. **Edge Function aktualisieren:** Edge Functions → **users** → Code komplett durch [`supabase/functions/users/index.ts`](../supabase/functions/users/index.ts) ersetzen (Rohtext: https://raw.githubusercontent.com/Chebubier/Par-Deux-App/main/supabase/functions/users/index.ts) und **Deploy**.
+3. In der App unter `#/admin` bei **Push einrichten** auf **Schlüssel erzeugen** tippen.
+4. In Supabase: **Edge Functions → Secrets** (bzw. Project Settings → Edge Functions) zwei Secrets anlegen: `VAPID_PUBLIC_KEY` und `VAPID_PRIVATE_KEY` mit den beiden Werten. Der private Schlüssel gehört nur dorthin, nie ins Repo oder in einen Chat. Schlüssel danach nicht neu erzeugen.
+5. Jeder Spieler: Par Deux über das Symbol auf dem Home-Bildschirm öffnen → **Profil** → **Mitteilungen aktivieren** → erlauben. (iPhone ab iOS 16.4, nur als App vom Home-Bildschirm.)

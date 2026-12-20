@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { notifyInvites } from '../lib/push'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { loadPlayers, rpc } from '../lib/matches'
@@ -53,6 +54,7 @@ export default function NewMatch() {
         p_player_ids: [...selected],
         p_guest_names: rated ? [] : guests,
       })
+      if (selected.size > 0) notifyInvites(id)
       navigate(`/match/${id}`)
     } catch (err) {
       setError((err as Error).message)

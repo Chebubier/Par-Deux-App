@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import PushSetupCard from '../components/PushSetupCard'
 import { Link } from 'react-router-dom'
 import { callUsersFunction, formatLk, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
@@ -106,6 +107,7 @@ export default function Admin() {
 
       <MatchesCard key={players.length} players={players} />
 
+      <PushSetupCard />
       <Sandbox />
     </div>
   )

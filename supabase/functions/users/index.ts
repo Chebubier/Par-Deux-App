@@ -4,6 +4,7 @@
 // (SUPABASE_SECRET_KEYS, bei älteren Projekten SUPABASE_SERVICE_ROLE_KEY)
 // und steht NIE im Code oder im Repository.
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { sendNotification } from 'npm:web-push-neo@0.1.2'
 
 // Domain der unsichtbaren Platzhalter-Adressen. An diese Adressen wird nie eine Mail geschickt.
 const LOGIN_EMAIL_DOMAIN = 'chebubier.github.io'
@@ -62,6 +63,76 @@ async function requireAdmin(req: Request): Promise<string | null> {
   const { data: p } = await admin
     .from('profiles').select('role, status').eq('id', data.user.id).single()
   return p?.role === 'admin' && p?.status === 'approved' ? data.user.id : null
+}
+
+// --- Push-Mitteilungen ----------------------------------------------------------------------
+// Schlüssel (VAPID) als Secrets in Supabase: VAPID_PUBLIC_KEY und VAPID_PRIVATE_KEY.
+// Erzeugt werden sie im Admin-Bereich der App. Ohne Secrets passiert einfach nichts.
+const APP_URL = 'https://chebubier.github.io/Par-Deux-App/'
+
+async function currentUser(req: Request): Promise<string | null> {
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '')
+  if (!token) return null
+  const { data, error } = await admin.auth.getUser(token)
+  if (error || !data.user) return null
+  const { data: p } = await admin.from('profiles').select('status').eq('id', data.user.id).single()
+  return p?.status === 'approved' ? data.user.id : null
+}
+
+function vapidPublicKey() {
+  return reply({ key: Deno.env.get('VAPID_PUBLIC_KEY') ?? null })
+}
+
+// Benachrichtigt alle Eingeladenen eines Matches. Nur der Ersteller darf das, und nur einmal pro Match.
+async function notifyInvites(req: Request, body: Record<string, unknown>) {
+  const userId = await currentUser(req)
+  if (!userId) return reply({ error: 'Nicht angemeldet' }, 403)
+  const publicKey = Deno.env.get('VAPID_PUBLIC_KEY')
+  const privateKey = Deno.env.get('VAPID_PRIVATE_KEY')
+  if (!publicKey || !privateKey) return reply({ ok: true, sent: 0, note: 'Push nicht eingerichtet' })
+
+  const matchId = String(body.match_id ?? '')
+  const { data: match } = await admin
+    .from('matches').select('id, created_by, invites_notified_at').eq('id', matchId).single()
+  if (!match || match.created_by !== userId) return reply({ error: 'Kein Zugriff' }, 403)
+  if (match.invites_notified_at) return reply({ ok: true, sent: 0 })
+  await admin.from('matches').update({ invites_notified_at: new Date().toISOString() }).eq('id', matchId)
+
+  const { data: invited } = await admin
+    .from('match_participants').select('player_id').eq('match_id', matchId).eq('invite_status', 'invited')
+  const ids = (invited ?? []).map((r) => r.player_id).filter(Boolean)
+  if (ids.length === 0) return reply({ ok: true, sent: 0 })
+
+  const { data: creator } = await admin.from('profiles').select('display_name').eq('id', userId).single()
+  const { data: subs } = await admin
+    .from('push_subscriptions').select('endpoint, p256dh, auth').in('user_id', ids)
+
+  const payload = JSON.stringify({
+    title: 'Par Deux',
+    body: `${creator?.display_name ?? 'Jemand'} fordert dich zu einem Match heraus.`,
+    url: APP_URL,
+  })
+  let sent = 0
+  for (const s of subs ?? []) {
+    let status = 0
+    try {
+      const res = (await sendNotification(
+        { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+        payload,
+        { vapidDetails: { subject: APP_URL, publicKey, privateKey }, TTL: 6 * 3600 },
+      )) as { status?: number; statusCode?: number } | undefined
+      status = res?.status ?? res?.statusCode ?? 201
+    } catch (e) {
+      const err = e as { status?: number; statusCode?: number }
+      status = err?.status ?? err?.statusCode ?? 0
+    }
+    if (status >= 200 && status < 300) sent++
+    // Gerät gibt es nicht mehr: Adresse löschen
+    if (status === 404 || status === 410) {
+      await admin.from('push_subscriptions').delete().eq('endpoint', s.endpoint)
+    }
+  }
+  return reply({ ok: true, sent })
 }
 
 async function register(body: Record<string, unknown>) {
@@ -154,6 +225,8 @@ Deno.serve(async (req) => {
   }
 
   if (body.action === 'register') return register(body)
+  if (body.action === 'vapid_public_key') return vapidPublicKey()
+  if (body.action === 'notify_invites') return notifyInvites(req, body)
 
   const adminId = await requireAdmin(req)
   if (!adminId) return reply({ error: 'Nur für Admins' }, 403)

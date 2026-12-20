@@ -15,6 +15,8 @@ import {
   type Extras,
 } from '../lib/stats'
 import RatingShield from '../components/RatingShield'
+import PushCard from '../components/PushCard'
+import { disablePush } from '../lib/push'
 import Badges from '../components/Badges'
 import Avatar from '../components/Avatar'
 import LkChart from '../components/LkChart'
@@ -50,7 +52,7 @@ export default function Player() {
       <header className="topbar">
         <h1 className="page-title">{own ? 'Profil' : 'Spieler'}</h1>
         {own ? (
-          <button className="btn ghost small" onClick={signOut}>
+          <button className="btn ghost small" onClick={() => disablePush().catch(() => {}).finally(signOut)}>
             Abmelden
           </button>
         ) : (
@@ -78,6 +80,7 @@ export default function Player() {
           </section>
 
           {own && <AvatarEditor me={me} onChanged={refreshProfile} />}
+          {own && <PushCard />}
 
           <section className="card">
             <div className="stats four">
