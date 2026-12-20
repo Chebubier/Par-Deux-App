@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { loadPlayers, rpc } from '../lib/matches'
-import { formatLk, type Profile } from '../lib/supabase'
+import { formatLk, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
 
 export default function NewMatch() {
@@ -15,10 +15,20 @@ export default function NewMatch() {
   const [guestInput, setGuestInput] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [query, setQuery] = useState('')
+  const [recentIds, setRecentIds] = useState<string[]>([])
 
   useEffect(() => {
     loadPlayers().then((list) => setPlayers(list.filter((p) => p.id !== profile?.id)))
+    if (profile) loadRecentOpponents(profile.id).then(setRecentIds)
   }, [profile?.id])
+
+  const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players])
+  const recent = recentIds.map((id) => byId.get(id)).filter((p): p is Profile => !!p).slice(0, RECENT_COUNT)
+  const q = normalize(query.trim())
+  const results = q ? players.filter((p) => normalize(p.display_name).includes(q)).slice(0, 30) : []
+  // Bei wenigen Spielern einfach alle zeigen, sonst nur Zuletzt + Suche
+  const showAll = !q && players.length <= SHOW_ALL_UP_TO
 
   const toggle = (id: string) => {
     const next = new Set(selected)
@@ -82,20 +92,52 @@ export default function NewMatch() {
         <h2>Mitspieler einladen</h2>
         <p className="muted small hint">Eingeladene müssen in der App zustimmen, bevor sie dabei sind.</p>
         {players.length === 0 && <p className="muted">Noch keine anderen Spieler freigegeben.</p>}
-        <div className="pick-list">
-          {players.map((p) => (
-            <button
-              key={p.id}
-              className={`pick ${selected.has(p.id) ? 'picked' : ''}`}
-              onClick={() => toggle(p.id)}
-            >
-              <Avatar name={p.display_name} url={p.avatar_url} size={36} />
-              <span className="grow left">{p.display_name}</span>
-              <span className="muted small">LK {formatLk(p.lk)}</span>
-              <span className="check">{selected.has(p.id) ? '✓' : ''}</span>
-            </button>
-          ))}
-        </div>
+
+        {selected.size > 0 && (
+          <div className="chosen">
+            {[...selected].map((id) => {
+              const p = byId.get(id)
+              if (!p) return null
+              return (
+                <button key={id} className="chosen-chip" onClick={() => toggle(id)} aria-label={`${p.display_name} entfernen`}>
+                  <Avatar name={p.display_name} url={p.avatar_url} size={24} />
+                  <span>{p.display_name}</span>
+                  <span className="x">×</span>
+                </button>
+              )
+            })}
+          </div>
+        )}
+
+        {players.length > 0 && (
+          <input
+            className="search"
+            type="search"
+            placeholder="Spieler suchen"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            autoComplete="off"
+            autoCorrect="off"
+            enterKeyHint="search"
+          />
+        )}
+
+        {q && (
+          <PickList players={results} selected={selected} onToggle={toggle}>
+            {results.length === 0 && <p className="muted small">Niemand mit „{query.trim()}“ gefunden.</p>}
+          </PickList>
+        )}
+
+        {showAll && <PickList players={players} selected={selected} onToggle={toggle} />}
+
+        {!q && !showAll && (
+          <>
+            <div className="muted small upper sub-label">Zuletzt gespielt</div>
+            <PickList players={recent} selected={selected} onToggle={toggle}>
+              {recent.length === 0 && <p className="muted small">Noch keine Matches. Nutze die Suche.</p>}
+            </PickList>
+          </>
+        )}
       </section>
 
       {!rated && (
@@ -128,6 +170,56 @@ export default function NewMatch() {
       <button className="btn primary big" disabled={busy || count === 0} onClick={create}>
         {busy ? 'Wird angelegt …' : count === 0 ? 'Mitspieler auswählen' : `Match anlegen (${count + 1} Spieler)`}
       </button>
+    </div>
+  )
+}
+
+const RECENT_COUNT = 6
+const SHOW_ALL_UP_TO = 8
+
+/** Kleinschreibung, ohne Akzente, damit „Müller“ auch mit „muller“ gefunden wird. */
+function normalize(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+}
+
+/** Mitspieler aus den eigenen Matches, neueste zuerst, ohne Doppelte. */
+async function loadRecentOpponents(myId: string): Promise<string[]> {
+  const { data } = await supabase
+    .from('match_participants')
+    .select('player_id, invite_status, match:matches(created_at)')
+    .not('player_id', 'is', null)
+    .neq('player_id', myId)
+    .limit(300)
+  const rows = (data ?? []) as unknown as { player_id: string; match: { created_at: string } | null }[]
+  rows.sort((a, b) => (b.match?.created_at ?? '').localeCompare(a.match?.created_at ?? ''))
+  return [...new Set(rows.map((r) => r.player_id))]
+}
+
+function PickList({
+  players,
+  selected,
+  onToggle,
+  children,
+}: {
+  players: Profile[]
+  selected: Set<string>
+  onToggle: (id: string) => void
+  children?: React.ReactNode
+}) {
+  return (
+    <div className="pick-list">
+      {children}
+      {players.map((p) => (
+        <button key={p.id} className={`pick ${selected.has(p.id) ? 'picked' : ''}`} onClick={() => onToggle(p.id)}>
+          <Avatar name={p.display_name} url={p.avatar_url} size={36} />
+          <span className="grow left">{p.display_name}</span>
+          <span className="muted small">LK {formatLk(p.lk)}</span>
+          <span className="check">{selected.has(p.id) ? '✓' : ''}</span>
+        </button>
+      ))}
     </div>
   )
 }
