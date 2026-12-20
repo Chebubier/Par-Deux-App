@@ -60,6 +60,9 @@ export default function Login() {
         Neu dabei? <Link to="/registrieren">Registrieren</Link>
       </p>
       <p className="muted small center-text">Passwort vergessen? Wende dich an den Admin.</p>
+      <p className="muted small center-text">
+        <Link to="/datenschutz">Datenschutz</Link>
+      </p>
     </div>
   )
 }

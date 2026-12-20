@@ -142,6 +142,9 @@ async function register(body: Record<string, unknown>) {
   }
   const pwError = checkPassword(body.password)
   if (pwError) return reply({ error: pwError }, 400)
+  if (body.privacy_accepted !== true) {
+    return reply({ error: 'Bitte bestätige die Datenschutzerklärung.' }, 400)
+  }
 
   // Gibt es den Namen schon (freigegeben oder wartend)? Dann bekommt der Admin einen Hinweis.
   // Wenige Spieler: einfach alle Namen laden und vergleichen.
@@ -170,6 +173,7 @@ async function register(body: Record<string, unknown>) {
     requested_name: name,
     name_conflict: conflict,
     status: 'pending',
+    privacy_accepted_at: new Date().toISOString(),
   })
   if (insertError) {
     console.error('insert profile', insertError)

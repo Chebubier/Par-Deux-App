@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export default function HowTo() {
   return (
     <div className="screen">
@@ -133,6 +135,10 @@ export default function HowTo() {
           verlieren die anderen.
         </p>
       </section>
+
+      <p className="muted small center-text">
+        <Link to="/datenschutz">Datenschutzerklärung</Link>
+      </p>
     </div>
   )
 }
