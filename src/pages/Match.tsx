@@ -170,7 +170,7 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
     declined: 'abgelehnt',
     expired: 'abgelaufen',
   }
-  const creator = players.get(data.match.created_by)?.display_name ?? 'Jemand'
+  const creator = (data.match.created_by && players.get(data.match.created_by)?.display_name) || 'Jemand'
 
   return (
     <>
