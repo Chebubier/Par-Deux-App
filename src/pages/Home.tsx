@@ -4,6 +4,7 @@ import { useAuth } from '../lib/auth'
 import { formatLk, supabase, type Profile } from '../lib/supabase'
 import { loadPlayers, rpc, type Match } from '../lib/matches'
 import { LkDelta } from '../components/LkChange'
+import TopLogo from '../components/TopLogo'
 
 type MyEntry = {
   invite_status: string
@@ -67,9 +68,7 @@ export default function Home() {
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">Match</h1>
-        <Link className="lk-pill" to="/profil">
-          Rating {formatLk(profile.lk)}
-        </Link>
+        <TopLogo />
       </header>
 
       {invites.map((e) => (
@@ -87,6 +86,11 @@ export default function Home() {
         </section>
       ))}
       {error && <p className="error card">{error}</p>}
+
+      <Link className="rating-row" to="/profil">
+        <span className="muted small upper">Dein Rating</span>
+        <span className="lk-pill">{formatLk(profile.lk)}</span>
+      </Link>
 
       <Link className="btn primary big" to="/match/neu">
         Neues Match

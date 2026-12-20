@@ -18,6 +18,7 @@ import {
 import { supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
 import LkChange from '../components/LkChange'
+import TopLogo from '../components/TopLogo'
 
 export default function MatchPage() {
   const { id = '' } = useParams()
@@ -97,9 +98,7 @@ export default function MatchPage() {
           <div className="muted small upper">{data.match.rated ? 'Gewertetes Match' : 'Ungewertetes Match'}</div>
           <h1 className="page-title">{titleFor(data)}</h1>
         </div>
-        <Link className="btn ghost small" to="/">
-          Start
-        </Link>
+        <TopLogo />
       </header>
       {data.match.status === 'inviting' && <Inviting {...props} />}
       {data.match.status === 'running' && <Running {...props} />}

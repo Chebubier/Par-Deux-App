@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import PushSetupCard from '../components/PushSetupCard'
-import { Link } from 'react-router-dom'
 import { callUsersFunction, formatLk, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
 import Sandbox from './Sandbox'
+import TopLogo from '../components/TopLogo'
 
 export default function Admin() {
   const [players, setPlayers] = useState<Profile[]>([])
@@ -42,9 +42,7 @@ export default function Admin() {
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">Admin</h1>
-        <Link className="btn ghost small" to="/">
-          Zurück
-        </Link>
+        <TopLogo />
       </header>
 
       {error && <p className="error card">{error}</p>}

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { notifyInvites } from '../lib/push'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { loadPlayers, rpc } from '../lib/matches'
 import { formatLk, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
+import TopLogo from '../components/TopLogo'
 
 export default function NewMatch() {
   const { profile } = useAuth()
@@ -68,9 +69,7 @@ export default function NewMatch() {
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">Neues Match</h1>
-        <Link className="btn ghost small" to="/">
-          Zurück
-        </Link>
+        <TopLogo />
       </header>
 
       <section className="card">
