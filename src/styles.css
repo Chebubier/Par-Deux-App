@@ -1379,3 +1379,28 @@ input.search {
   color: var(--danger);
   font-weight: 600;
 }
+
+/* Admin: Push-Schlüssel */
+.push-keys {
+  display: grid;
+  gap: 6px;
+}
+.push-keys label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.push-keys code {
+  word-break: break-all;
+  font-size: 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+.push-keys .btn {
+  justify-self: start;
+}
