@@ -46,6 +46,22 @@ export async function loadExtras(playerId: string): Promise<Extras | null> {
   return ((data as Extras[])[0] ?? null) as Extras | null
 }
 
+export type BadgeDates = {
+  hattrick_at: string | null
+  ace_king_at: string | null
+  marathon_at: string | null
+  regular_at: string | null
+  architect_at: string | null
+  comeback_at: string | null
+}
+
+/** Zeitpunkte der weiteren Abzeichen. Ohne Migration 012 einfach null. */
+export async function loadBadgeDates(playerId: string): Promise<BadgeDates | null> {
+  const { data, error } = await supabase.rpc('player_badges', { p_id: playerId })
+  if (error || !data) return null
+  return ((data as BadgeDates[])[0] ?? null) as BadgeDates | null
+}
+
 /** Bild quadratisch zuschneiden und auf 256 px als JPEG verkleinern. */
 async function compress(file: File): Promise<Blob> {
   const bitmap = await createImageBitmap(file)
