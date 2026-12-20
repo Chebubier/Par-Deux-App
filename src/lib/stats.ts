@@ -29,6 +29,23 @@ export async function loadHeadToHead(playerId: string): Promise<HeadToHead[]> {
   return (data ?? []) as HeadToHead[]
 }
 
+export type Extras = {
+  aces: number
+  longest_streak: number
+  current_streak: number
+  underdog_wins: number
+  first_ace_at: string | null
+  tenth_match_at: string | null
+  first_underdog_at: string | null
+}
+
+/** Asse, Siegesserien und Zeitpunkte für Abzeichen. Ohne Migration 010 einfach null. */
+export async function loadExtras(playerId: string): Promise<Extras | null> {
+  const { data, error } = await supabase.rpc('player_extras', { p_id: playerId })
+  if (error || !data) return null
+  return ((data as Extras[])[0] ?? null) as Extras | null
+}
+
 /** Bild quadratisch zuschneiden und auf 256 px als JPEG verkleinern. */
 async function compress(file: File): Promise<Blob> {
   const bitmap = await createImageBitmap(file)
