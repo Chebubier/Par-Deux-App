@@ -1127,26 +1127,40 @@ a.who {
   font-weight: 600;
 }
 
-/* Navigationsleiste unten */
+/* Navigationsleiste unten
+   App-Gerüst: volle Bildschirmhöhe, nur der Inhalt scrollt, die Leiste ist das letzte
+   Element im Gerüst. So sitzt sie immer ganz unten, egal wie voll die Seite ist
+   (position: fixed rutscht in iOS-Web-Apps je nach Seitenhöhe manchmal nach oben). */
+
+.with-tabbar {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
 
 .with-tabbar .screen {
-  padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
+  padding-bottom: 24px;
 }
 
 .tabbar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  flex: 0 0 auto;
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  max-width: 520px;
-  margin: 0 auto;
-  padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px);
-  background: rgba(11, 20, 16, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  width: 100%;
+  padding: 8px max(8px, calc((100% - 520px) / 2)) calc(env(safe-area-inset-bottom) + 8px);
+  background: rgba(11, 20, 16, 0.96);
   border-top: 1px solid var(--border);
 }
 
