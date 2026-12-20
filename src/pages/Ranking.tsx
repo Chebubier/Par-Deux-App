@@ -5,6 +5,7 @@ import { formatLk, type Profile } from '../lib/supabase'
 import { loadPlayers } from '../lib/matches'
 import Avatar from '../components/Avatar'
 import { rankPlayers } from '../lib/stats'
+import TopLogo from '../components/TopLogo'
 
 export default function Ranking() {
   const { profile } = useAuth()
@@ -21,6 +22,7 @@ export default function Ranking() {
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">Rangliste</h1>
+        <TopLogo />
       </header>
 
       {players === null && <div className="spinner" aria-label="Lädt" />}

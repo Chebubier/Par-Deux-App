@@ -1521,3 +1521,20 @@ input.search {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* P²-Wappen oben rechts in der Titelzeile */
+.topbar {
+  align-items: flex-start;
+}
+.top-logo {
+  flex: none;
+  display: flex;
+  margin-top: -2px;
+}
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  margin-bottom: -2px;
+}

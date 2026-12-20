@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
+import TopLogo from '../components/TopLogo'
 
 export default function HowTo() {
   return (
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">So geht’s</h1>
+        <TopLogo />
       </header>
 
       <section className="card howto">

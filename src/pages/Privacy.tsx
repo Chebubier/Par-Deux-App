@@ -1,20 +1,15 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { PRIVACY } from '../lib/privacy'
+import TopLogo from '../components/TopLogo'
 
 /** Datenschutzerklärung. Erreichbar mit und ohne Anmeldung unter #/datenschutz. */
 export default function Privacy({ loggedIn = false }: { loggedIn?: boolean }) {
-  const navigate = useNavigate()
-  const back = () => (window.history.length > 1 ? navigate(-1) : navigate('/'))
 
   return (
     <div className="screen">
       <header className="topbar">
         <h1 className="page-title">Datenschutz</h1>
-        {!loggedIn && (
-          <button className="btn ghost small" onClick={back}>
-            Zurück
-          </button>
-        )}
+        <TopLogo />
       </header>
 
       <section className="card howto">
