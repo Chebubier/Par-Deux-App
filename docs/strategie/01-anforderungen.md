@@ -69,8 +69,8 @@
 - Sprache: Deutsch.
 
 ## Design: „Clubhouse Night“ (gewählt am 19.12.2026)
-- Hintergrund Grün-Schwarz `#0B1410`, Flächen `#13211A` mit Rand `#1F3329`
-- Smaragd `#1DB97A` (positiv, unter Par), tiefes Grün `#0F5C3E` → `#0B3A28` (LK-Karte)
+- Hintergrund Teal-Schwarz `#0B1414`, Flächen `#132120` mit Rand `#1F3331` (seit 20.12., vorher grüner)
+- Teal `#1DB9B8` (positiv, unter Par), tiefes Teal `#0F5B5C` → `#0B393A`
 - Neon-Limette `#C8F53C` (Haupt-Buttons, Akzente; ersetzt Gold), Weiß `#F4F7F5`
 - Schrift: **Barlow Condensed** (Überschriften, Zahlen, Buttons; groß, kursiv, Großbuchstaben wie auf einer Anzeigetafel) + **Inter** (Fließtext)
 - Modern und sportlich: flache Karten, große Zahlen, große Touch-Flächen

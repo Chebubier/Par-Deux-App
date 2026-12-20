@@ -1,15 +1,15 @@
-/* Design „Clubhouse Night“: Grün-Schwarz, Smaragd, Gold · Barlow Condensed + Inter */
+/* Design „Clubhouse Night“ in Teal: Teal-Schwarz, Teal, Neon-Limette · Barlow Condensed + Inter */
 :root {
-  --bg: #0b1410;
-  --surface: #13211a;
-  --surface-2: #0f1a15;
-  --border: #1f3329;
-  --emerald: #1db97a;
-  --emerald-deep: #0f5c3e;
-  --emerald-darker: #0b3a28;
+  --bg: #0b1414;
+  --surface: #132120;
+  --surface-2: #0f1a19;
+  --border: #1f3331;
+  --emerald: #1db9b8;
+  --emerald-deep: #0f5b5c;
+  --emerald-darker: #0b393a;
   --accent: #c8f53c;
-  --white: #f4f7f5;
-  --muted: rgba(244, 247, 245, 0.6);
+  --white: #f4f7f6;
+  --muted: rgba(244, 247, 246, 0.6);
   --danger: #e5675a;
   --danger-bg: #7a2e2e;
   --radius: 20px;
@@ -34,7 +34,7 @@ body {
 }
 
 body {
-  background: radial-gradient(90% 50% at 50% -10%, rgba(29, 185, 122, 0.14), transparent 70%) var(--bg)
+  background: radial-gradient(90% 50% at 50% -10%, rgba(29, 185, 184, 0.14), transparent 70%) var(--bg)
     no-repeat;
   background-attachment: fixed;
 }
@@ -138,7 +138,7 @@ input {
   text-transform: none;
   color: var(--white);
   background: var(--surface-2);
-  border: 1px solid #22362c;
+  border: 1px solid #223634;
   border-radius: 12px;
   padding: 13px 14px;
   outline: none;
@@ -148,7 +148,7 @@ input {
 
 input:focus {
   border-color: var(--emerald);
-  box-shadow: 0 0 0 3px rgba(29, 185, 122, 0.18);
+  box-shadow: 0 0 0 3px rgba(29, 185, 184, 0.18);
 }
 
 .btn {
@@ -465,7 +465,7 @@ input:focus {
 
 .pick.picked {
   border-color: var(--emerald);
-  background: rgba(29, 185, 122, 0.12);
+  background: rgba(29, 185, 184, 0.12);
 }
 
 .pick .check {
@@ -605,7 +605,7 @@ input:focus {
 }
 
 .score-value.par {
-  background: #2a3a32;
+  background: #2a3a38;
 }
 
 .score-value.over {
@@ -824,7 +824,7 @@ input:focus {
   font-size: 1.05rem;
   padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(29, 185, 122, 0.14);
+  background: rgba(29, 185, 184, 0.14);
   color: var(--emerald);
 }
 
@@ -918,7 +918,7 @@ a.who {
 }
 
 .rank-row.top-2 .rank {
-  color: #c9d3cf;
+  color: #c9d3d3;
 }
 
 .rank-row.top-3 .rank {
@@ -930,7 +930,7 @@ a.who {
   padding-left: 10px;
   padding-right: 10px;
   border-radius: 12px;
-  background: rgba(29, 185, 122, 0.08);
+  background: rgba(29, 185, 184, 0.08);
 }
 
 .btn.full {
@@ -1160,7 +1160,7 @@ a.who {
   grid-template-columns: repeat(4, 1fr);
   width: 100%;
   padding: 8px max(8px, calc((100% - 520px) / 2)) calc(env(safe-area-inset-bottom) + 8px);
-  background: rgba(11, 20, 16, 0.96);
+  background: rgba(11, 20, 20, 0.96);
   border-top: 1px solid var(--border);
 }
 
@@ -1220,4 +1220,40 @@ a.who {
 
 a.lk-pill {
   text-decoration: none;
+}
+
+/* Limetten-Akzente (bewusst sparsam) */
+
+.page-title::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: skewX(-12deg);
+}
+
+.profile-head .lk-value {
+  color: var(--accent);
+}
+
+.rank-row.me {
+  background: rgba(200, 245, 60, 0.07);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.rank-row.me .lk-pill,
+a.lk-pill {
+  background: rgba(200, 245, 60, 0.12);
+  color: var(--accent);
+}
+
+.lk-chart-info strong {
+  color: var(--accent);
+}
+
+.stats.four div:last-child span {
+  color: var(--accent);
 }
