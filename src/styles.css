@@ -1004,6 +1004,18 @@ a.who {
   font-family: var(--font-sans);
 }
 
+.lk-chart .area {
+  fill: url(#lk-fill);
+}
+.lk-chart .fill-top {
+  stop-color: var(--emerald);
+  stop-opacity: 0.35;
+}
+.lk-chart .fill-bottom {
+  stop-color: var(--emerald);
+  stop-opacity: 0;
+}
+
 .lk-chart .line {
   fill: none;
   stroke: var(--emerald);

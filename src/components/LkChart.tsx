@@ -29,6 +29,8 @@ export default function LkChart({ history }: { history: HistoryEntry[] }) {
   const x = (i: number) => PAD.left + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW)
   const y = (lk: number) => PAD.top + ((lk - lo) / (hi - lo || 1)) * plotH
   const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(p.lk).toFixed(1)}`).join(' ')
+  const bottom = PAD.top + plotH
+  const area = `${path} L${x(points.length - 1).toFixed(1)},${bottom} L${x(0).toFixed(1)},${bottom} Z`
   const ticks = [lo, (lo + hi) / 2, hi]
   const a = points[active]
 
@@ -59,6 +61,13 @@ export default function LkChart({ history }: { history: HistoryEntry[] }) {
             {points[points.length - 1].label}
           </text>
         )}
+        <defs>
+          <linearGradient id="lk-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" className="fill-top" />
+            <stop offset="1" className="fill-bottom" />
+          </linearGradient>
+        </defs>
+        {points.length > 1 && <path className="area" d={area} />}
         <path className="line" d={path} />
         {points.map((p, i) => (
           <g key={i} onClick={() => setActive(i)} className="hit">
