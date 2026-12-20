@@ -67,3 +67,6 @@ Im **SQL Editor** den Inhalt von [`supabase/migrations/006_statistik_und_profilb
 Gelöschte Spieler bleiben in ihren gespielten Matches als Name stehen, mit dem PDR, das sie damals hatten. Die Ratings der anderen ändern sich dadurch nicht.
 1. Im **SQL Editor** den Inhalt von [`supabase/migrations/007_spieler_loeschen_ohne_neuberechnung.sql`](../supabase/migrations/007_spieler_loeschen_ohne_neuberechnung.sql) ausführen.
 2. **Edge Function aktualisieren:** Links **Edge Functions** → **users** → Reiter **Code**. Den kompletten Inhalt durch [`supabase/functions/users/index.ts`](../supabase/functions/users/index.ts) ersetzen (Rohtext-Link: https://raw.githubusercontent.com/Chebubier/Par-Deux-App/main/supabase/functions/users/index.ts) und **Deploy** klicken. „Verify JWT“ bleibt aus.
+
+## Formeländerungen nur ab jetzt (einmalig)
+Im **SQL Editor** den Inhalt von [`supabase/migrations/008_formel_nur_ab_jetzt.sql`](../supabase/migrations/008_formel_nur_ab_jetzt.sql) ausführen. Danach merkt sich jedes gewertete Match die Formelwerte, mit denen es gerechnet wurde. Neue Werte aus der Sandbox gelten nur für spätere Matches, auch wenn nach dem Löschen eines Matches alles neu berechnet wird.
