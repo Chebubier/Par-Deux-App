@@ -1221,3 +1221,39 @@ a.who {
 a.lk-pill {
   text-decoration: none;
 }
+
+/* Limetten-Akzente (bewusst sparsam) */
+
+.page-title::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: skewX(-12deg);
+}
+
+.profile-head .lk-value {
+  color: var(--accent);
+}
+
+.rank-row.me {
+  background: rgba(200, 245, 60, 0.07);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.rank-row.me .lk-pill,
+a.lk-pill {
+  background: rgba(200, 245, 60, 0.12);
+  color: var(--accent);
+}
+
+.lk-chart-info strong {
+  color: var(--accent);
+}
+
+.stats.four div:last-child span {
+  color: var(--accent);
+}
