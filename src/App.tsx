@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import TabBar from './components/TabBar'
@@ -60,8 +60,15 @@ function useInviteCount(profileId: string): number {
 
 function LoggedIn({ profileId, isAdmin }: { profileId: string; isAdmin: boolean }) {
   const inviteCount = useInviteCount(profileId)
+  const { pathname } = useLocation()
+  const scroller = useRef<HTMLElement>(null)
+  // Neue Seite beginnt oben
+  useEffect(() => {
+    scroller.current?.scrollTo(0, 0)
+  }, [pathname])
   return (
     <div className="with-tabbar">
+      <main className="app-scroll" ref={scroller}>
       <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/profil" element={<Player />} />
@@ -74,6 +81,7 @@ function LoggedIn({ profileId, isAdmin }: { profileId: string; isAdmin: boolean 
       <Route path="/admin" element={isAdmin ? <Admin /> : <Navigate to="/" />} />
       <Route path="*" element={<Navigate to="/" />} />
       </Routes>
+      </main>
       <TabBar inviteCount={inviteCount} />
     </div>
   )
