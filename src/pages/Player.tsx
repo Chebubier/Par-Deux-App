@@ -11,7 +11,9 @@ import {
   uploadAvatar,
   type HeadToHead,
   type HistoryEntry,
+  loadBadgeDates,
   loadExtras,
+  type BadgeDates,
   type Extras,
 } from '../lib/stats'
 import RatingShield from '../components/RatingShield'
@@ -30,6 +32,7 @@ export default function Player() {
   const [history, setHistory] = useState<HistoryEntry[] | null>(null)
   const [h2h, setH2h] = useState<HeadToHead[]>([])
   const [extras, setExtras] = useState<Extras | null>(null)
+  const [badgeDates, setBadgeDates] = useState<BadgeDates | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -38,7 +41,9 @@ export default function Player() {
     loadHistory(id).then(setHistory, (e: Error) => setError(e.message))
     loadHeadToHead(id).then(setH2h, () => setH2h([]))
     setExtras(null)
+    setBadgeDates(null)
     loadExtras(id).then(setExtras)
+    loadBadgeDates(id).then(setBadgeDates)
   }, [id])
 
   if (!me) return null
@@ -118,7 +123,7 @@ export default function Player() {
             )}
           </section>
 
-          {extras && <Badges extras={extras} />}
+          {extras && <Badges extras={extras} more={badgeDates} />}
 
           <section className="card">
             <h2>Rating-Verlauf</h2>

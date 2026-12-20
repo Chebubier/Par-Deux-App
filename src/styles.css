@@ -1403,6 +1403,7 @@ input.search {
 }
 .push-keys .btn {
   justify-self: start;
+}
 /* Zweite Statistik-Zeile und Abzeichen (Profil) */
 .stats.second-row {
   margin-top: 14px;
