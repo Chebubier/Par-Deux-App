@@ -18,6 +18,7 @@
 | 19.12.2026 | Akzentfarbe Gold durch Neon-Limette `#C8F53C` ersetzt (auch im Logo). | Gold wirkte nicht sportlich genug |
 | 20.12.2026 | Grundfarbe Teal statt Smaragd (Hue +24°), Logo P² im 12° geneigten Wappen statt Gladiatorhelm, 2 überlappt das P leicht. Dezente Limetten-Akzente (Profil-LK, Titelstrich, eigene Zeile in der Rangliste). | Helm passte nicht zu Par Deux, Grün sollte blauer werden |
 | 20.12.2026 | Wertung heißt **Par Deux Rating (PDR)** statt Leistungsklasse (LK). Nur Texte, Datenbank-Felder bleiben `lk`. | Max |
+| 20.12.2026 | Formel bleibt wie sie ist. Spätere Formeländerungen gelten nur ab dann, alte Matches werden nie mit neuen Werten nachgerechnet (jedes Match speichert seine Werte). Gelöschte Spieler: Matches bleiben, Ratings der anderen unverändert. | Max |
 | 19.12.2026 | **Backend: Supabase Free.** | Alles im Gratis-Plan möglich |
 | 19.12.2026 | **Frontend-Hosting: GitHub Pages** (kein Cloudflare). Accounts: nur GitHub + Supabase. | Ein Account weniger |
 | 19.12.2026 | **Ein öffentliches Repository** (für GitHub Pages im Gratis-Plan). Keine Geheimnisse (service_role key) im Repo. | Einfachste Einrichtung |
