@@ -1,6 +1,6 @@
-# Ranglisten-System: „Par Deux Rating“ (PDR)
+# Ranglisten-System: „Rating“
 
-> Name seit 20.12.2026: **Par Deux Rating**, kurz **PDR** (vorher „Leistungsklasse/LK“). In Code und Datenbank heißen die Felder weiter `lk`; nur die Texte in der App sagen PDR.
+> Name seit 20.12.2026: **Rating**, ohne Abkürzung (vorher „Leistungsklasse/LK“, kurz auch „Par Deux Rating/PDR“). In Code und Datenbank heißen die Felder weiter `lk`; nur die Texte in der App sagen Rating.
 
 ## Vorgaben von Max (19.12.2026)
 - **Nur die Platzierung zählt** (Gesamtschläge des Matches), nicht der Abstand. Grund: Glückslöcher.

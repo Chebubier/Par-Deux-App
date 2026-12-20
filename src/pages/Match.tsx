@@ -178,7 +178,7 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
         <section className="card highlight">
           <h2>{creator} lädt dich ein</h2>
           <p className="muted small hint">
-            {data.match.rated ? 'Gewertetes Match, zählt für dein PDR.' : 'Ungewertetes Match.'}
+            {data.match.rated ? 'Gewertetes Match, zählt für dein Rating.' : 'Ungewertetes Match.'}
           </p>
           <div className="row actions">
             <button className="btn primary grow" disabled={busy} onClick={() => run(() => rpc('respond_invite', { p_match: data.match.id, p_accept: true }))}>

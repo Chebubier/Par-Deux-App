@@ -192,7 +192,7 @@ function PlayerRow({
             {player.role === 'admin' && <span className="badge">Admin</span>}
             {player.status === 'deactivated' && <span className="badge muted-badge">deaktiviert</span>}
           </div>
-          <div className="muted small">PDR {formatLk(player.lk)}</div>
+          <div className="muted small">Rating {formatLk(player.lk)}</div>
         </div>
       </div>
       {resetOpen ? (
