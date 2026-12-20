@@ -11,10 +11,13 @@ import {
   uploadAvatar,
   type HeadToHead,
   type HistoryEntry,
+  loadExtras,
+  type Extras,
 } from '../lib/stats'
 import RatingShield from '../components/RatingShield'
 import PushCard from '../components/PushCard'
 import { disablePush } from '../lib/push'
+import Badges from '../components/Badges'
 import Avatar from '../components/Avatar'
 import LkChart from '../components/LkChart'
 
@@ -26,6 +29,7 @@ export default function Player() {
   const [players, setPlayers] = useState<Profile[]>([])
   const [history, setHistory] = useState<HistoryEntry[] | null>(null)
   const [h2h, setH2h] = useState<HeadToHead[]>([])
+  const [extras, setExtras] = useState<Extras | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -33,6 +37,8 @@ export default function Player() {
     loadPlayers().then(setPlayers)
     loadHistory(id).then(setHistory, (e: Error) => setError(e.message))
     loadHeadToHead(id).then(setH2h, () => setH2h([]))
+    setExtras(null)
+    loadExtras(id).then(setExtras)
   }, [id])
 
   if (!me) return null
@@ -94,7 +100,25 @@ export default function Player() {
                 <span>{formatLk(player.best_lk)}</span>Bestes Rating
               </div>
             </div>
+            {extras && (
+              <div className="stats four second-row">
+                <div>
+                  <span>{extras.aces}</span>Asse
+                </div>
+                <div>
+                  <span>{extras.longest_streak}</span>Rekordserie
+                </div>
+                <div>
+                  <span>{extras.current_streak}</span>Serie jetzt
+                </div>
+                <div>
+                  <span>{extras.underdog_wins}</span>Underdogs
+                </div>
+              </div>
+            )}
           </section>
+
+          {extras && <Badges extras={extras} />}
 
           <section className="card">
             <h2>Rating-Verlauf</h2>
