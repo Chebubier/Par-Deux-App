@@ -192,7 +192,7 @@ function PlayerRow({
             {player.role === 'admin' && <span className="badge">Admin</span>}
             {player.status === 'deactivated' && <span className="badge muted-badge">deaktiviert</span>}
           </div>
-          <div className="muted small">LK {formatLk(player.lk)}</div>
+          <div className="muted small">PDR {formatLk(player.lk)}</div>
         </div>
       </div>
       {resetOpen ? (
@@ -222,7 +222,7 @@ function PlayerRow({
         <>
           <p className="warning small">
             Löscht {player.display_name} endgültig, samt aller Matches, an denen der Account teilgenommen hat. Die
-            Leistungsklassen aller anderen werden danach neu berechnet.
+            Ratings aller anderen werden danach neu berechnet.
           </p>
           <div className="row actions">
             <button
@@ -307,7 +307,7 @@ function MatchesCard({ players }: { players: Profile[] }) {
     else {
       setNotice(
         m.rated && m.status === 'finished'
-          ? 'Match gelöscht. Alle Leistungsklassen wurden neu berechnet.'
+          ? 'Match gelöscht. Alle Ratings wurden neu berechnet.'
           : 'Match gelöscht.',
       )
       await load()
@@ -318,7 +318,7 @@ function MatchesCard({ players }: { players: Profile[] }) {
     <section className="card">
       <h2>Matches</h2>
       <p className="muted small">
-        Testmatches oder Fehleingaben löschen. Bei gewerteten Matches werden danach alle Leistungsklassen neu
+        Testmatches oder Fehleingaben löschen. Bei gewerteten Matches werden danach alle Ratings neu
         berechnet, als hätte es das Match nie gegeben.
       </p>
       {error && <p className="error small">{error}</p>}

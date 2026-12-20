@@ -178,7 +178,7 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
         <section className="card highlight">
           <h2>{creator} lädt dich ein</h2>
           <p className="muted small hint">
-            {data.match.rated ? 'Gewertetes Match, zählt für deine LK.' : 'Ungewertetes Match.'}
+            {data.match.rated ? 'Gewertetes Match, zählt für dein PDR.' : 'Ungewertetes Match.'}
           </p>
           <div className="row actions">
             <button className="btn primary grow" disabled={busy} onClick={() => run(() => rpc('respond_invite', { p_match: data.match.id, p_accept: true }))}>
@@ -534,10 +534,10 @@ function Finished({ data, players }: Props) {
         })}
       </section>
       {data.match.rated && !data.match.rating_applied && (
-        <p className="muted small center-text">Die Leistungsklassen werden gerade berechnet.</p>
+        <p className="muted small center-text">Die Ratings werden gerade berechnet.</p>
       )}
       {!data.match.rated && (
-        <p className="muted small center-text">Freies Match: Die Leistungsklassen bleiben unverändert.</p>
+        <p className="muted small center-text">Freies Match: Die Ratings bleiben unverändert.</p>
       )}
     </>
   )

@@ -68,7 +68,7 @@ export default function Home() {
       <header className="topbar">
         <h1 className="page-title">Match</h1>
         <Link className="lk-pill" to="/profil">
-          LK {formatLk(profile.lk)}
+          PDR {formatLk(profile.lk)}
         </Link>
       </header>
 

@@ -62,7 +62,7 @@ export default function Player() {
             <Avatar name={player.display_name} url={player.avatar_url} size={88} />
             <div className="grow">
               <div className="name big-name">{player.display_name}</div>
-              <div className="lk-value">LK {formatLk(player.lk)}</div>
+              <div className="lk-value">PDR {formatLk(player.lk)}</div>
               <div className="muted small">{rank > 0 ? `Platz ${rank} der Rangliste` : 'Noch ohne Wertung'}</div>
             </div>
           </section>
@@ -84,13 +84,13 @@ export default function Player() {
                 Siegquote
               </div>
               <div>
-                <span>{formatLk(player.best_lk)}</span>Beste LK
+                <span>{formatLk(player.best_lk)}</span>Bestes PDR
               </div>
             </div>
           </section>
 
           <section className="card">
-            <h2>LK-Verlauf</h2>
+            <h2>PDR-Verlauf</h2>
             {history === null && <div className="spinner" aria-label="Lädt" />}
             {history && history.length === 0 && <p className="muted small">Noch keine gewerteten Matches.</p>}
             {history && history.length > 0 && <LkChart history={history} />}
