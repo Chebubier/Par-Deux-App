@@ -1,4 +1,5 @@
 import type { BadgeDates, Extras } from '../lib/stats'
+import { useNewSince } from '../lib/motion'
 
 type Badge = { key: string; title: string; hint: string; glyph: string; at: string | null }
 
@@ -32,9 +33,19 @@ function badgesFor(extras: Extras, more: BadgeDates | null): Badge[] {
 
 const date = (iso: string) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric', year: '2-digit' })
 
-export default function Badges({ extras, more }: { extras: Extras; more: BadgeDates | null }) {
+export default function Badges({
+  extras,
+  more,
+  ownerId,
+}: {
+  extras: Extras
+  more: BadgeDates | null
+  /** Nur im eigenen Profil gesetzt: dann werden neu verdiente Abzeichen einmal groß eingeblendet. */
+  ownerId?: string
+}) {
   const list = badgesFor(extras, more)
   const earned = list.filter((b) => b.at).length
+  const fresh = useNewSince(`badges-${ownerId ?? 'fremd'}`, ownerId && more ? list.filter((b) => b.at).map((b) => b.key) : null)
   return (
     <section className="card">
       <h2>
@@ -42,7 +53,12 @@ export default function Badges({ extras, more }: { extras: Extras; more: BadgeDa
       </h2>
       <div className="badges">
         {list.map((b) => (
-          <div key={b.key} className={b.at ? 'badge-item earned' : 'badge-item'} title={b.hint}>
+          <div
+            key={b.key}
+            className={`badge-item ${b.at ? 'earned' : ''} ${fresh.has(b.key) ? 'unlocked' : ''}`}
+            title={b.hint}
+          >
+            {fresh.has(b.key) && <span className="badge-new">Neu</span>}
             <span className="badge-shield">
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <g transform="translate(100 105) skewX(-12) translate(-100 -105)">

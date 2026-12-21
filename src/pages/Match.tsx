@@ -20,6 +20,7 @@ import Avatar from '../components/Avatar'
 import LkChange from '../components/LkChange'
 import TopLogo from '../components/TopLogo'
 import { resultImageFile, shareFile } from '../lib/shareImage'
+import { useFirstView } from '../lib/motion'
 
 export default function MatchPage() {
   const { id = '' } = useParams()
@@ -311,6 +312,7 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
       return { p, total, over: total - PAR * played }
     })
     .sort((a, b) => a.over - b.over)
+  const overOf = new Map(standings.map((x) => [x.p.id, x.over]))
 
   const complete = holes.every((h) => team.every((p) => scoreOf(h.id, p.id) != null))
   const canFinish = holes.length > 0 && complete && (!data.match.rated || holes.length >= MIN_RATED_HOLES)
@@ -350,6 +352,7 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
             <ScoreRow
               key={p.id}
               name={participantName(p, players)}
+              total={overOf.get(p.id) ?? 0}
               value={scoreOf(current.id, p.id)}
               editable={isScorekeeper}
               onChange={(v) => setScore(current.id, p.id, v)}
@@ -397,7 +400,7 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
           </thead>
           <tbody>
             {standings.map(({ p, total, over }) => (
-              <tr key={p.id}>
+              <tr key={p.id} className={over === standings[0].over ? 'leader' : ''}>
                 <td>{participantName(p, players)}</td>
                 <td>{total}</td>
                 <td className={over <= 0 ? 'under' : ''}>{formatOverPar(over)}</td>
@@ -465,11 +468,13 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
 
 function ScoreRow({
   name,
+  total,
   value,
   editable,
   onChange,
 }: {
   name: string
+  total: number
   value: number | null
   editable: boolean
   onChange: (v: number | null) => void
@@ -478,7 +483,10 @@ function ScoreRow({
   const cls = value == null ? 'empty' : value < PAR ? 'under' : value === PAR ? 'par' : value <= PAR + 2 ? 'over' : 'bad'
   return (
     <div className="score-row">
-      <span className="grow score-name">{name}</span>
+      <span className="grow score-who">
+        <span className="score-name">{name}</span>
+        <span className={`score-total ${total < 0 ? 'under' : ''}`}>{formatOverPar(total)} gesamt</span>
+      </span>
       {editable && (
         <button className="step" aria-label="weniger" onClick={() => onChange(value == null ? PAR - 1 : Math.max(1, value - 1))}>
           −
@@ -490,7 +498,10 @@ function ScoreRow({
         onClick={() => editable && value == null && onChange(PAR)}
         aria-label={value == null ? 'Par eintragen' : `${value} Schläge`}
       >
-        {value == null ? (editable ? shown : '–') : value}
+        {/* key: bei jeder Änderung neu einblenden (kurzes „Pop“) */}
+        <span key={value ?? 'leer'} className={value == null ? '' : 'pop'}>
+          {value == null ? (editable ? shown : '–') : value}
+        </span>
       </button>
       {editable && (
         <button className="step" aria-label="mehr" onClick={() => onChange(value == null ? PAR + 1 : Math.min(99, value + 1))}>
@@ -513,6 +524,9 @@ function Finished({ data, players }: Props) {
   const showLk = data.match.rated && data.match.rating_applied
   const [file, setFile] = useState<File | null>(null)
   const [shareError, setShareError] = useState<string | null>(null)
+  // Ergebnis-Auftritt nur beim ersten Öffnen auf diesem Gerät
+  const reveal = useFirstView(`result-${data.match.id}`)
+  const winners = ranked.filter((p) => p.place === 1)
 
   // Bild schon vorbereiten, damit das Teilen-Menü sofort beim Antippen aufgeht
   useEffect(() => {
@@ -533,12 +547,33 @@ function Finished({ data, players }: Props) {
 
   return (
     <>
+      {winners.length > 0 && (
+        <section className={`card winner-card ${reveal ? 'reveal' : ''}`}>
+          <div className="winner-avatars">
+            {winners.map((p) => (
+              <span key={p.id} className="winner-ring">
+                <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={72} />
+              </span>
+            ))}
+          </div>
+          <div className="upper winner-label">{winners.length > 1 ? 'Geteilter Sieg' : 'Sieg'}</div>
+          <div className="winner-name">{winners.map((p) => participantName(p, players)).join(' & ')}</div>
+          <div className="winner-score">
+            {formatOverPar((winners[0].total_strokes ?? 0) - PAR * holes)} · {winners[0].total_strokes} Schläge
+          </div>
+        </section>
+      )}
+
       <section className="card">
         <h2>{holes} Löcher gespielt</h2>
-        {ranked.map((p: Participant) => {
+        {ranked.map((p: Participant, i) => {
           const over = (p.total_strokes ?? 0) - PAR * holes
           return (
-            <div key={p.id} className="result-block">
+            <div
+              key={p.id}
+              className={`result-block ${reveal ? 'reveal' : ''}`}
+              style={reveal ? { animationDelay: `${300 + i * 140}ms` } : undefined}
+            >
               <div className={`result-row ${p.place === 1 ? 'winner' : ''}`}>
                 <span className="place">{p.place}.</span>
                 <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
@@ -547,7 +582,7 @@ function Finished({ data, players }: Props) {
                 <span className="result-over">{formatOverPar(over)}</span>
               </div>
               {showLk && p.lk_before != null && p.lk_after != null && (
-                <LkChange before={p.lk_before} after={p.lk_after} />
+                <LkChange before={p.lk_before} after={p.lk_after} animate={reveal} delay={700 + i * 140} />
               )}
             </div>
           )

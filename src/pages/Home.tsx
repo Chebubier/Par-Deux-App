@@ -2,9 +2,20 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { formatLk, supabase, type Profile } from '../lib/supabase'
-import { loadPlayers, rpc, type Match } from '../lib/matches'
+import {
+  PAR,
+  formatOverPar,
+  loadMatch,
+  loadPlayers,
+  participantName,
+  rpc,
+  type Match,
+  type MatchData,
+  type Participant,
+} from '../lib/matches'
 import { LkDelta } from '../components/LkChange'
 import TopLogo from '../components/TopLogo'
+import Avatar from '../components/Avatar'
 
 type MyEntry = {
   invite_status: string
@@ -19,6 +30,10 @@ export default function Home() {
   const [entries, setEntries] = useState<MyEntry[]>([])
   const [players, setPlayers] = useState<Map<string, Profile>>(new Map())
   const [error, setError] = useState<string | null>(null)
+  // Details für die große Karte (laufende Matches) und die Liste der letzten Matches
+  const [live, setLive] = useState<Map<string, MatchData>>(new Map())
+  const [mates, setMates] = useState<Map<string, Participant[]>>(new Map())
+  const [holeCounts, setHoleCounts] = useState<Map<string, number>>(new Map())
 
   const load = useCallback(async () => {
     if (!profile) return
@@ -26,7 +41,37 @@ export default function Home() {
       .from('match_participants')
       .select('invite_status, place, lk_before, lk_after, match:matches(*)')
       .eq('player_id', profile.id)
-    setEntries(((data ?? []) as unknown as MyEntry[]).filter((e) => e.match))
+    const list = ((data ?? []) as unknown as MyEntry[]).filter((e) => e.match)
+    setEntries(list)
+
+    const accepted = list.filter((e) => e.invite_status === 'accepted')
+    const running = accepted.filter((e) => e.match.status === 'running').map((e) => e.match.id)
+    const finished = accepted
+      .filter((e) => e.match.status === 'finished')
+      .sort((a, b) => (b.match.finished_at ?? '').localeCompare(a.match.finished_at ?? ''))
+      .slice(0, 5)
+      .map((e) => e.match.id)
+
+    const details = await Promise.all(running.map((id) => loadMatch(id).catch(() => null)))
+    setLive(new Map(details.filter((d): d is MatchData => d !== null).map((d) => [d.match.id, d])))
+
+    if (finished.length) {
+      const [parts, holes] = await Promise.all([
+        supabase.from('match_participants').select('*').in('match_id', finished).eq('invite_status', 'accepted'),
+        supabase.from('holes').select('match_id').in('match_id', finished),
+      ])
+      const byMatch = new Map<string, Participant[]>()
+      for (const p of (parts.data ?? []) as Participant[]) {
+        if (p.player_id === profile.id) continue
+        byMatch.set(p.match_id, [...(byMatch.get(p.match_id) ?? []), p])
+      }
+      setMates(byMatch)
+      const counts = new Map<string, number>()
+      for (const h of (holes.data ?? []) as { match_id: string }[]) {
+        counts.set(h.match_id, (counts.get(h.match_id) ?? 0) + 1)
+      }
+      setHoleCounts(counts)
+    }
   }, [profile])
 
   // Beim Öffnen die eigene LK frisch laden (kann sich nach einem Match geändert haben)
@@ -48,6 +93,8 @@ export default function Home() {
   const active = entries
     .filter((e) => e.invite_status === 'accepted' && ['inviting', 'running'].includes(e.match.status))
     .sort((a, b) => b.match.created_at.localeCompare(a.match.created_at))
+  const liveCards = active.filter((e) => live.has(e.match.id))
+  const waiting = active.filter((e) => !live.has(e.match.id))
   const recent = entries
     .filter((e) => e.invite_status === 'accepted' && e.match.status === 'finished')
     .sort((a, b) => (b.match.finished_at ?? '').localeCompare(a.match.finished_at ?? ''))
@@ -92,14 +139,18 @@ export default function Home() {
         <span className="lk-pill">{formatLk(profile.lk)}</span>
       </Link>
 
-      <Link className="btn primary big" to="/match/neu">
+      {liveCards.map((e) => (
+        <LiveCard key={e.match.id} data={live.get(e.match.id)!} meId={profile.id} players={players} />
+      ))}
+
+      <Link className={`btn big ${liveCards.length ? 'ghost' : 'primary'}`} to="/match/neu">
         Neues Match
       </Link>
 
-      {active.length > 0 && (
+      {waiting.length > 0 && (
         <section className="card">
-          <h2>Laufende Matches</h2>
-          {active.map((e) => (
+          <h2>Offene Matches</h2>
+          {waiting.map((e) => (
             <Link key={e.match.id} className="list-link" to={`/match/${e.match.id}`}>
               <span className="grow">
                 {e.match.status === 'running' ? 'Läuft' : 'Wartet auf Mitspieler'} · von {nameOf(e.match.created_by)}
@@ -119,20 +170,98 @@ export default function Home() {
       {recent.length > 0 && (
         <section className="card">
           <h2>Letzte Matches</h2>
-          {recent.map((e) => (
-            <Link key={e.match.id} className="list-link" to={`/match/${e.match.id}`}>
-              <span className="grow">
-                {new Date(e.match.finished_at ?? e.match.created_at).toLocaleDateString('de-DE')} · von{' '}
-                {nameOf(e.match.created_by)}
-              </span>
-              <span className="muted small">
-                {e.place ? `${e.place}. Platz` : 'Ergebnis'}
-                {e.lk_before != null && e.lk_after != null && <LkDelta before={e.lk_before} after={e.lk_after} />} ›
-              </span>
-            </Link>
-          ))}
+          {recent.map((e) => {
+            const others = mates.get(e.match.id) ?? []
+            const holes = holeCounts.get(e.match.id)
+            return (
+              <Link key={e.match.id} className="recent-row" to={`/match/${e.match.id}`}>
+                <PlaceBadge place={e.place} />
+                <span className="grow recent-main">
+                  <span className="recent-names">
+                    {others.length ? `mit ${others.map((p) => firstName(participantName(p, players))).join(', ')}` : 'Match'}
+                  </span>
+                  <span className="recent-meta">
+                    {new Date(e.match.finished_at ?? e.match.created_at).toLocaleDateString('de-DE', {
+                      day: 'numeric',
+                      month: 'numeric',
+                    })}
+                    {holes ? ` · ${holes} Löcher` : ''} · {e.match.rated ? 'gewertet' : 'frei'}
+                  </span>
+                </span>
+                {e.lk_before != null && e.lk_after != null ? (
+                  <span className="delta-chip">
+                    <LkDelta before={e.lk_before} after={e.lk_after} />
+                  </span>
+                ) : (
+                  <span className="chev">›</span>
+                )}
+              </Link>
+            )
+          })}
         </section>
       )}
     </div>
+  )
+}
+
+const firstName = (name: string) => name.split(' ')[0]
+
+function PlaceBadge({ place }: { place: number | null }) {
+  return <span className={`place-badge p${place ?? 0}`}>{place ? `${place}.` : '–'}</span>
+}
+
+/** Große Karte für ein laufendes Match: Loch, eigener Stand, wer als Nächstes wählt. */
+function LiveCard({ data, meId, players }: { data: MatchData; meId: string; players: Map<string, Profile> }) {
+  const team = data.participants
+    .filter((p) => p.invite_status === 'accepted')
+    .sort((a, b) => (a.turn_order ?? 0) - (b.turn_order ?? 0))
+  const holes = data.holes
+  const standings = team.map((p) => {
+    const mine = data.scores.filter((s) => s.participant_id === p.id)
+    const total = mine.reduce((sum, s) => sum + s.strokes, 0)
+    return { p, over: total - PAR * mine.length }
+  })
+  const me = standings.find((x) => x.p.player_id === meId)
+  const place = me ? standings.filter((x) => x.over < me.over).length + 1 : null
+  const next = team.length ? team[holes.length % team.length] : undefined
+  const current = holes[holes.length - 1]
+
+  return (
+    <Link className="card live-card" to={`/match/${data.match.id}`}>
+      <div className="live-top">
+        <span className="live-dot" aria-hidden="true" />
+        <span className="upper">Läuft · {data.match.rated ? 'gewertet' : 'frei'}</span>
+        <span className="grow" />
+        <span className="avatar-stack" aria-hidden="true">
+          {team.slice(0, 5).map((p) => (
+            <Avatar
+              key={p.id}
+              name={participantName(p, players)}
+              url={players.get(p.player_id ?? '')?.avatar_url}
+              size={26}
+            />
+          ))}
+        </span>
+      </div>
+      <div className="live-main">
+        <div className="grow">
+          <div className="live-hole">{current ? `Loch ${current.number}` : 'Gleich geht’s los'}</div>
+          {me && current && (
+            <div className="live-me">
+              Du <strong className={me.over < 0 ? 'under' : ''}>{formatOverPar(me.over)}</strong> · Platz {place} von{' '}
+              {team.length}
+            </div>
+          )}
+        </div>
+        <span className="live-go" aria-hidden="true">
+          ›
+        </span>
+      </div>
+      {next && (
+        <div className="live-next">
+          Nächstes Loch wählt <strong>{next.player_id === meId ? 'du' : participantName(next, players)}</strong>
+        </div>
+      )}
+    </Link>
   )
 }
