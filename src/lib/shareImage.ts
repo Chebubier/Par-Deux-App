@@ -12,7 +12,7 @@ const C = {
   bg: '#0b1414',
   surface: '#132120',
   border: '#1f3331',
-  teal: '#2ccbca',
+  teal: '#38d3d2',
   lime: '#c8f53c',
   white: '#f4f7f6',
   muted: 'rgba(244,247,246,0.6)',
