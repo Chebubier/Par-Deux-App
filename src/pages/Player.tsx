@@ -115,7 +115,7 @@ export default function Player() {
             )}
           </section>
 
-          {extras && <Badges extras={extras} more={badgeDates} />}
+          {extras && <Badges extras={extras} more={badgeDates} ownerId={own ? me.id : undefined} />}
 
           <section className="card">
             <h2>Rating-Verlauf</h2>

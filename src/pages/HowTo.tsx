@@ -1,5 +1,47 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import TopLogo from '../components/TopLogo'
+
+/** Aufklappbarer Abschnitt: Icon, Titel und ein kurzer Satz, Details erst beim Antippen. */
+function Section({ icon, title, lead, children, open }: { icon: ReactNode; title: string; lead: string; children: ReactNode; open?: boolean }) {
+  return (
+    <details className="card howto-section" open={open}>
+      <summary>
+        <span className="howto-icon" aria-hidden="true">
+          {icon}
+        </span>
+        <span className="grow">
+          <span className="howto-title">{title}</span>
+          <span className="howto-lead">{lead}</span>
+        </span>
+        <span className="howto-toggle" aria-hidden="true" />
+      </summary>
+      <div className="howto">{children}</div>
+    </details>
+  )
+}
+
+const FlagIcon = (
+  <svg viewBox="0 0 24 24">
+    <path d="M6 21V4" />
+    <path d="M6 4l11 4.5L6 13" />
+    <path d="M3 21h8" />
+  </svg>
+)
+
+const PhoneIcon = (
+  <svg viewBox="0 0 24 24">
+    <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+    <path d="M10.5 18.5h3" />
+  </svg>
+)
+
+const ChartIcon = (
+  <svg viewBox="0 0 24 24">
+    <path d="M3 20h18" />
+    <path d="M5 16l5-5 4 3 6-7" />
+  </svg>
+)
 
 export default function HowTo() {
   return (
@@ -9,138 +51,141 @@ export default function HowTo() {
         <TopLogo />
       </header>
 
-      <section className="card howto">
-        <h2>Das Spiel</h2>
+      <Section icon={FlagIcon} title="Das Spiel" lead="Reihum ein Loch festlegen, jedes ist Par 2, wenigste Schläge gewinnen.">
         <ul>
-          <li>2 bis 5 Spieler, gespielt wird Zählspiel: Wer am Ende die wenigsten Schläge hat, gewinnt.</li>
-          <li>
-            Reihum legt ein Spieler das nächste Loch fest: Abschlag und Ziel. Wer anfängt, lost die App aus, danach
-            geht es der Reihe nach.
-          </li>
+          <li>2 bis 5 Spieler, Zählspiel: Wer am Ende die wenigsten Schläge hat, gewinnt.</li>
+          <li>Reihum legt ein Spieler das nächste Loch fest, Abschlag und Ziel. Wer anfängt, lost die App aus.</li>
           <li>Jedes Loch ist ein Par 2, egal wie lang. Ein Loch darf auch 30 Schläge dauern.</li>
-          <li>Die Zahl der Löcher ist offen. Ihr spielt, solange ihr Lust habt, und hängt einfach Löcher an.</li>
+          <li>Die Zahl der Löcher ist offen. Ihr spielt, solange ihr Lust habt.</li>
         </ul>
-      </section>
+      </Section>
 
-      <section className="card howto">
-        <h2>Die App</h2>
+      <Section icon={PhoneIcon} title="Die App" lead="Einer erstellt das Match und führt die Scorekarte, alle sehen live mit.">
         <ul>
           <li>
-            <strong>Neues Match:</strong> Mitspieler auswählen, gewertet oder frei (frei geht auch mit Gästen ohne
-            Account).
+            <strong>Neues Match:</strong> Mitspieler wählen, gewertet oder frei. Frei geht auch mit Gästen ohne
+            Account.
           </li>
           <li>
-            <strong>Einladung:</strong> Mitspieler müssen beitreten. Wer das Match erstellt, startet es, sobald alle
-            da sind.
+            <strong>Einladung:</strong> Mitspieler treten bei, dann startet der Ersteller das Match.
           </li>
           <li>
-            <strong>Scorekarte:</strong> Nur wer das Match erstellt hat, trägt die Schläge ein. Alle anderen sehen den
-            Stand live. Tippen auf ein leeres Feld trägt Par (2) ein, mit − und + korrigierst du.
+            <strong>Scorekarte:</strong> Leeres Feld antippen trägt Par (2) ein, mit − und + korrigierst du.
           </li>
           <li>
-            <strong>Beenden:</strong> Gewertet ab 5 Löchern, alle Schläge müssen eingetragen sein. Abbrechen geht
-            jederzeit, dann ohne Wertung.
+            <strong>Beenden:</strong> Gewertet ab 5 Löchern, alle Schläge müssen drin sein. Abbrechen geht jederzeit,
+            dann ohne Wertung.
           </li>
           <li>
             <strong>Als App:</strong> In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“.
           </li>
         </ul>
-      </section>
+      </Section>
 
-      <section className="card howto">
-        <h2>Das Rating</h2>
+      <Section icon={ChartIcon} title="Das Rating" lead="Von 0 bis 20, kleiner ist besser. Nur die Platzierung zählt.">
         <ul>
-          <li>Das Rating geht von 0 bis 20, kleiner ist besser. Alle starten mit 10.</li>
-          <li>Nur die Platzierung zählt, nicht wie viele Schläge Vorsprung du hattest.</li>
-          <li>
-            Jedes Match wird als Duelle gegen jeden Mitspieler gerechnet. Schlägst du einen Stärkeren, gewinnst du
-            viel. Schlägst du einen Schwächeren, gewinnst du wenig, aber immer etwas.
-          </li>
-          <li>Verlierst du gegen einen Schwächeren, verlierst du viel. Gleichauf zählt als halber Sieg.</li>
+          <li>Alle starten mit 10. Nur gewertete Matches zählen für Rating, Rangliste und Statistik.</li>
+          <li>Jedes Match wird als Duelle gegen jeden Mitspieler gerechnet. Gleichauf zählt als halber Sieg.</li>
+          <li>Schlägst du einen Stärkeren, gewinnst du viel. Gegen einen Schwächeren gibt es wenig, aber immer etwas.</li>
           <li>Bis 10 Löcher zählt jedes Match gleich, längere Matches etwas mehr.</li>
-          <li>Nur gewertete Matches zählen für Rating, Rangliste und Statistik.</li>
         </ul>
-
-        <h3>Rechenbeispiel</h3>
-        <p>Drei Spieler spielen ein gewertetes Match über 15 Löcher.</p>
-        <table className="howto-table">
-          <thead>
-            <tr>
-              <th>Spieler</th>
-              <th>Rating</th>
-              <th>Schläge</th>
-              <th>Platz</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Bibi Birdie</td>
-              <td>9,8</td>
-              <td>34</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>Elon Eagle</td>
-              <td>4,7</td>
-              <td>37</td>
-              <td>2</td>
-            </tr>
-            <tr>
-              <td>Bob Bogey</td>
-              <td>17,2</td>
-              <td>42</td>
-              <td>3</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>Daraus werden drei Duelle. Wegen der 15 Löcher zählt jedes Duell 1,1-fach, geteilt durch 2 Gegner. Minus heißt besser:</p>
-        <ul>
-          <li>
-            <strong>Bibi schlägt Elon:</strong> eine Überraschung, Bibi hatte nur 19 % Siegchance. Großer Sprung:
-            Bibi −0,89, Elon +0,89.
-          </li>
-          <li>
-            <strong>Elon schlägt Bob:</strong> erwartet (97 %). Es gibt nur den Mindestgewinn: Elon −0,11, Bob +0,11.
-          </li>
-          <li>
-            <strong>Bibi schlägt Bob:</strong> auch erwartet (89 %). Bibi −0,12, Bob +0,12.
-          </li>
-        </ul>
-        <table className="howto-table">
-          <thead>
-            <tr>
-              <th>Spieler</th>
-              <th>Vorher</th>
-              <th>Nachher</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Bibi Birdie</td>
-              <td>9,8</td>
-              <td className="better">8,8</td>
-            </tr>
-            <tr>
-              <td>Elon Eagle</td>
-              <td>4,7</td>
-              <td className="worse">5,5</td>
-            </tr>
-            <tr>
-              <td>Bob Bogey</td>
-              <td>17,2</td>
-              <td className="worse">17,4</td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="muted small">
-          Kleiner ist besser: Bibi verbessert sich um 1,0, Elon verliert 0,8, Bob 0,2. Was die einen gewinnen,
-          verlieren die anderen.
-        </p>
-      </section>
+        <RatingExample />
+      </Section>
 
       <p className="muted small center-text">
         <Link to="/datenschutz">Datenschutzerklärung</Link>
       </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Rechenbeispiel als Grafik: Ausgangslage, drei Duelle, Ergebnis auf der Skala
+// ---------------------------------------------------------------------------
+
+const EXAMPLE = [
+  { name: 'Bibi Birdie', before: 9.8, after: 8.8, strokes: 34, place: 1 },
+  { name: 'Elon Eagle', before: 4.7, after: 5.5, strokes: 37, place: 2 },
+  { name: 'Bob Bogey', before: 17.2, after: 17.4, strokes: 42, place: 3 },
+]
+
+const DUELS = [
+  { winner: 'Bibi', loser: 'Elon', chance: 19, delta: '0,89', note: 'Überraschung' },
+  { winner: 'Elon', loser: 'Bob', chance: 97, delta: '0,11', note: 'erwartet' },
+  { winner: 'Bibi', loser: 'Bob', chance: 89, delta: '0,12', note: 'erwartet' },
+]
+
+const de = (n: number) => n.toFixed(1).replace('.', ',')
+const pos = (lk: number) => `${(lk / 20) * 100}%`
+
+function RatingExample() {
+  return (
+    <div className="example">
+      <h3>Rechenbeispiel</h3>
+      <p className="muted small">Drei Spieler, gewertetes Match über 15 Löcher.</p>
+
+      <div className="ex-start">
+        {EXAMPLE.map((p) => (
+          <div key={p.name} className={`ex-player p${p.place}`}>
+            <span className="ex-place">{p.place}.</span>
+            <span className="ex-name">{p.name}</span>
+            <span className="ex-sub">
+              Rating {de(p.before)} · {p.strokes} Schläge
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="ex-label">Drei Duelle</div>
+      <div className="ex-duels">
+        {DUELS.map((d) => (
+          <div key={d.winner + d.loser} className="ex-duel">
+            <div className="ex-duel-head">
+              <span>
+                <strong>{d.winner}</strong> schlägt {d.loser}
+              </span>
+              <span className={`ex-delta ${d.chance < 50 ? 'big' : ''}`}>±{d.delta}</span>
+            </div>
+            <div className="ex-bar" aria-label={`Siegchance ${d.chance} Prozent`}>
+              <span style={{ width: `${d.chance}%` }} />
+            </div>
+            <div className="ex-duel-note">
+              Siegchance {d.chance} % · {d.note}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="muted small">
+        Jedes Duell zählt wegen der 15 Löcher 1,1-fach und wird durch 2 Gegner geteilt.
+      </p>
+
+      <div className="ex-label">Ergebnis</div>
+      <div className="ex-scale">
+        {EXAMPLE.map((p) => {
+          const better = p.after < p.before
+          const left = Math.min(p.before, p.after)
+          const right = Math.max(p.before, p.after)
+          return (
+            <div key={p.name} className={`ex-track ${better ? 'better' : 'worse'}`}>
+              <span className="ex-track-name">{p.name.split(' ')[0]}</span>
+              <span className="ex-line">
+                <span className="ex-move" style={{ left: pos(left), width: `calc(${pos(right)} - ${pos(left)})` }} />
+                <span className="ex-dot before" style={{ left: pos(p.before) }} />
+                <span className="ex-dot after" style={{ left: pos(p.after) }} />
+              </span>
+              <span className="ex-values">
+                {de(p.before)} → <strong>{de(p.after)}</strong>
+              </span>
+            </div>
+          )
+        })}
+        <div className="ex-axis">
+          <span>0 · besser</span>
+          <span>10</span>
+          <span>schlechter · 20</span>
+        </div>
+      </div>
+      <p className="muted small">Was die einen gewinnen, verlieren die anderen.</p>
     </div>
   )
 }
