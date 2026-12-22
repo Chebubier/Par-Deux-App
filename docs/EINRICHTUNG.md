@@ -88,6 +88,18 @@ Im **SQL Editor** den Inhalt von [`supabase/migrations/012_weitere_abzeichen.sql
 ## Inaktive Matches automatisch abbrechen (einmalig, kostenlos)
 Im **SQL Editor** den Inhalt von [`supabase/migrations/014_inaktive_matches_abbrechen.sql`](../supabase/migrations/014_inaktive_matches_abbrechen.sql) ausführen. Danach prüft die Datenbank jede Minute, ob in einem laufenden Match 20 Minuten lang nichts eingetragen wurde, und bricht es ohne Wertung ab. Offene Einladungen sind nicht betroffen. Genutzt wird die Erweiterung `pg_cron`, die im Free-Plan enthalten ist.
 
+## Datenbank automatisch aufräumen (einmalig, kostenlos)
+Im **SQL Editor** den Inhalt von [`supabase/migrations/015_datenbank_aufraeumen.sql`](../supabase/migrations/015_datenbank_aufraeumen.sql) ausführen. Danach räumt die Datenbank täglich um 03:23 UTC auf, das erste Mal sofort beim Ausführen (die Ergebnistabelle zeigt, wie viel gelöscht wurde):
+- abgebrochene Matches und nie gestartete Einladungen nach 7 Tagen,
+- abgelehnte und verfallene Einladungen in beendeten Matches,
+- Sandbox-Matches bis auf die letzten 10,
+- Anmelde-Protokoll nach 7 Tagen, Zeitplan-Protokoll nach 2 Tagen.
+
+Beendete Matches, Scorekarten, Ratings, Statistiken und Spieler werden nie automatisch gelöscht. Aktuelle Größe der Datenbank (Free-Plan: 500 MB) im SQL Editor abfragen:
+```sql
+select pg_size_pretty(pg_database_size(current_database()));
+```
+
 ## Push-Mitteilungen bei Einladungen (einmalig, kostenlos)
 Web-Push über Apple/Browser kostet nichts und braucht keinen Apple-Developer-Account. Gesendet wird über die bestehende Edge Function `users` (Free-Plan: 500.000 Aufrufe pro Monat).
 1. Im **SQL Editor** den Inhalt von [`supabase/migrations/011_push_mitteilungen.sql`](../supabase/migrations/011_push_mitteilungen.sql) ausführen.

@@ -105,6 +105,8 @@ export default function Privacy({ loggedIn = false }: { loggedIn?: boolean }) {
             Ergebnis als Gast-Eintrag stehen, ohne Verbindung zu einem Account.
           </li>
           <li>Abgelehnte Registrierungen werden sofort gelöscht.</li>
+          <li>Abgebrochene Matches und nie gestartete Einladungen werden nach 7 Tagen automatisch gelöscht.</li>
+          <li>Das Anmelde-Protokoll in der Datenbank wird nach 7 Tagen automatisch gelöscht.</li>
         </ul>
       </section>
 
