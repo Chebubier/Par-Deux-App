@@ -27,3 +27,4 @@
 | 19.12.2026 | **Ein öffentliches Repository** (für GitHub Pages im Gratis-Plan). Keine Geheimnisse (service_role key) im Repo. | Einfachste Einrichtung |
 | 19.12.2026 | Meilensteine: 1. Login + Admin-Freigabe, 2. Match + Scorekarte, 3. LK + Sandbox, 4. Rangliste, Statistiken, How-to, Design. | Max |
 | 19.12.2026 | Arbeitsordner Max' lokaler Projektordner. | Max |
+| 22.12.2026 | Gestartete Matches werden nach 20 Minuten ohne Eintrag automatisch ohne Wertung abgebrochen (Prüfung minütlich in der Datenbank per `pg_cron`). | Max |

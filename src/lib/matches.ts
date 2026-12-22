@@ -11,6 +11,10 @@ export type Match = {
   created_at: string
   started_at: string | null
   finished_at: string | null
+  /** Letzte Änderung an Löchern oder Schlägen (fehlt vor Migration 014) */
+  last_activity_at?: string
+  /** Wegen Inaktivität automatisch abgebrochen (fehlt vor Migration 014) */
+  auto_aborted?: boolean
 }
 
 export type Participant = {
@@ -33,6 +37,8 @@ export type Score = { hole_id: string; participant_id: string; strokes: number }
 
 export const PAR = 2
 export const MIN_RATED_HOLES = 5
+/** Nach so vielen Minuten ohne Eintrag bricht die Datenbank das Match ab (Migration 014) */
+export const INACTIVITY_MINUTES = 20
 
 export type MatchData = {
   match: Match
