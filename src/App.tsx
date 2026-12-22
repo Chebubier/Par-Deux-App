@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { supabase } from './lib/supabase'
+import ReflectiveBackground from './components/ReflectiveBackground'
 import TabBar from './components/TabBar'
 import { AuthProvider, useAuth } from './lib/auth'
 import Login from './pages/Login'
@@ -102,10 +103,13 @@ function LoggedIn({ profileId, isAdmin }: { profileId: string; isAdmin: boolean 
 
 export default function App() {
   return (
-    <HashRouter>
-      <AuthProvider>
-        <Routed />
-      </AuthProvider>
-    </HashRouter>
+    <>
+      <ReflectiveBackground />
+      <HashRouter>
+        <AuthProvider>
+          <Routed />
+        </AuthProvider>
+      </HashRouter>
+    </>
   )
 }
