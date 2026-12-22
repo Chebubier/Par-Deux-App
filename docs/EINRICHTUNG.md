@@ -85,6 +85,9 @@ Im **SQL Editor** den Inhalt von [`supabase/migrations/012_weitere_abzeichen.sql
 2. **Danach** die Edge Function `users` mit der neuen `index.ts` neu deployen. Ohne Häkchen ist keine Registrierung mehr möglich.
 3. Verantwortlicher, Kontakt und Supabase-Region stehen in `src/lib/privacy.ts`.
 
+## Inaktive Matches automatisch abbrechen (einmalig, kostenlos)
+Im **SQL Editor** den Inhalt von [`supabase/migrations/014_inaktive_matches_abbrechen.sql`](../supabase/migrations/014_inaktive_matches_abbrechen.sql) ausführen. Danach prüft die Datenbank jede Minute, ob in einem laufenden Match 20 Minuten lang nichts eingetragen wurde, und bricht es ohne Wertung ab. Offene Einladungen sind nicht betroffen. Genutzt wird die Erweiterung `pg_cron`, die im Free-Plan enthalten ist.
+
 ## Push-Mitteilungen bei Einladungen (einmalig, kostenlos)
 Web-Push über Apple/Browser kostet nichts und braucht keinen Apple-Developer-Account. Gesendet wird über die bestehende Edge Function `users` (Free-Plan: 500.000 Aufrufe pro Monat).
 1. Im **SQL Editor** den Inhalt von [`supabase/migrations/011_push_mitteilungen.sql`](../supabase/migrations/011_push_mitteilungen.sql) ausführen.

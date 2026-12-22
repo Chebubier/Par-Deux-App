@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import {
+  INACTIVITY_MINUTES,
   MIN_RATED_HOLES,
   PAR,
   flushScores,
@@ -108,7 +109,11 @@ export default function MatchPage() {
       {data.match.status === 'aborted' && (
         <section className="card">
           <h2>Abgebrochen</h2>
-          <p className="muted">Dieses Match wurde ohne Wertung abgebrochen.</p>
+          <p className="muted">
+            {data.match.auto_aborted
+              ? `${INACTIVITY_MINUTES} Minuten lang wurde nichts eingetragen. Das Match wurde automatisch ohne Wertung abgebrochen.`
+              : 'Dieses Match wurde ohne Wertung abgebrochen.'}
+          </p>
         </section>
       )}
     </div>
@@ -324,6 +329,12 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
         ? `Gewertet erst ab ${MIN_RATED_HOLES} Löchern (noch ${MIN_RATED_HOLES - holes.length}).`
         : ''
 
+  // Kurz vor dem automatischen Abbruch warnen (die Seite lädt alle 15 Sekunden neu)
+  const abortAt = data.match.last_activity_at
+    ? new Date(data.match.last_activity_at).getTime() + INACTIVITY_MINUTES * 60_000
+    : null
+  const abortSoon = abortAt != null && abortAt - Date.now() <= 5 * 60_000
+
   const addHole = () =>
     run(async () => {
       const id = await rpc<string>('add_hole', { p_match: data.match.id })
@@ -378,6 +389,14 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
         <button className="btn primary big" disabled={busy} onClick={addHole}>
           + Loch {holes.length + 1}
         </button>
+      )}
+
+      {abortSoon && (
+        <p className="warning small">
+          Schon länger nichts eingetragen. Ohne neuen Eintrag wird das Match um{' '}
+          {new Date(abortAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr ohne Wertung
+          abgebrochen.
+        </p>
       )}
 
       {pendingCount > 0 && (

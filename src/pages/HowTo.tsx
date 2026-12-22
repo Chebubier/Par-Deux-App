@@ -74,7 +74,7 @@ export default function HowTo() {
           </li>
           <li>
             <strong>Beenden:</strong> Gewertet ab 5 Löchern, alle Schläge müssen drin sein. Abbrechen geht jederzeit,
-            dann ohne Wertung.
+            dann ohne Wertung. Wird 20 Minuten nichts eingetragen, bricht das Match automatisch ohne Wertung ab.
           </li>
           <li>
             <strong>Als App:</strong> In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“.
