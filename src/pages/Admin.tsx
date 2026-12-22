@@ -37,6 +37,7 @@ export default function Admin() {
 
   const pending = players.filter((p) => p.status === 'pending')
   const others = players.filter((p) => p.status !== 'pending')
+  const deactivated = others.filter((p) => p.status === 'deactivated').length
 
   return (
     <div className="screen">
@@ -74,8 +75,15 @@ export default function Admin() {
         ))}
       </section>
 
-      <section className="card">
-        <h2>Spieler</h2>
+      <details className="card fold">
+        <summary>
+          <h2 className="grow">Spieler</h2>
+          <span className="muted small">
+            {others.length}
+            {deactivated > 0 && ` · ${deactivated} deaktiviert`}
+          </span>
+          <span className="howto-toggle" aria-hidden="true" />
+        </summary>
         {others.map((p) => (
           <PlayerRow
             key={p.id}
@@ -101,7 +109,7 @@ export default function Admin() {
             }
           />
         ))}
-      </section>
+      </details>
 
       <MatchesCard key={players.length} players={players} />
 
