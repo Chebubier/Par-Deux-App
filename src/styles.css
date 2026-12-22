@@ -1441,6 +1441,31 @@ input.search {
   font-weight: 600;
 }
 
+/* Admin: ausklappbare Karte */
+.fold {
+  padding: 0 18px;
+}
+.fold[open] {
+  padding-bottom: 18px;
+}
+.fold summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  cursor: pointer;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold summary h2 {
+  margin: 0;
+}
+.fold[open] .howto-toggle {
+  transform: rotate(225deg) translateY(-3px);
+}
+
 /* Admin: Push-Schlüssel */
 .push-keys {
   display: grid;
