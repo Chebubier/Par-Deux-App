@@ -34,12 +34,20 @@ const icons = {
   ),
 }
 
-/** Feste Leiste am unteren Rand: Profil, Rangliste, Match, Shop, So geht's. */
+/** Schwebende Leiste am unteren Rand: Profil, Rangliste, Match, Shop, So geht's. */
 export default function TabBar({ inviteCount }: Props) {
   const { pathname } = useLocation()
   const matchActive = pathname === '/' || pathname.startsWith('/match')
+  const active = [
+    pathname.startsWith('/profil'),
+    pathname.startsWith('/rangliste') || pathname.startsWith('/spieler'),
+    matchActive,
+    pathname.startsWith('/shop'),
+    pathname.startsWith('/anleitung'),
+  ].indexOf(true)
   return (
     <nav className="tabbar">
+      {active >= 0 && <span className="tab-pill" style={{ transform: `translateX(${active * 100}%)` }} />}
       <NavLink to="/profil" className={({ isActive }) => (isActive ? 'active' : '')}>
         {icons.profil}
         <span>Profil</span>

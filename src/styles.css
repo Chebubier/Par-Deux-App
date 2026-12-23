@@ -47,6 +47,15 @@ html {
   background-attachment: fixed;
 }
 
+/* iOS startet Home-Bildschirm-Apps um die Höhe der Statusleiste zu kurz, unten bleibt ein leerer
+   Streifen (WebKit Bug 301108 / 301994). Ist die Seite höher als dieser zu kurze Bereich, gibt iOS
+   ihr den ganzen Bildschirm. min() verhindert, dass die Seite danach scrollbar wird. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html {
+    min-height: min(100lvh, calc(100% + env(safe-area-inset-top)));
+  }
+}
+
 /* Zeichnet denselben Verlauf mit leichter Spiegelung (lib/reflection.ts) über den Hintergrund
    von html. Der bleibt als Ersatz sichtbar, falls das Gerät kein WebGL kann. */
 .reflection {
@@ -1245,61 +1254,101 @@ a.who {
 }
 
 /* Navigationsleiste unten
-   App-Gerüst: volle Bildschirmhöhe, nur der Inhalt scrollt, die Leiste ist das letzte
-   Element im Gerüst. So sitzt sie immer ganz unten, egal wie voll die Seite ist
-   (position: fixed rutscht in iOS-Web-Apps je nach Seitenhöhe manchmal nach oben). */
+   App-Gerüst: volle Bildschirmhöhe, nur der Inhalt scrollt. Die Leiste schwebt als Kapsel
+   darüber, der Inhalt läuft unter ihr durch (wie in aktuellen iOS-Apps). */
 
 .with-tabbar {
+  --tabbar-height: 62px;
+  /* Knapp über dem Home-Balken; ohne Home-Balken (Safari-Tab, ältere iPhones) 10px */
+  --tabbar-bottom: max(10px, calc(env(safe-area-inset-bottom) - 14px));
+  --tabbar-space: calc(var(--tabbar-bottom) + var(--tabbar-height) + 10px);
   position: fixed;
   inset: 0;
   height: 100%;
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
+}
+
+/* Bereich endet schon über dem Home-Balken (siehe lib/viewport.ts) */
+.vp-short .with-tabbar {
+  --tabbar-bottom: 4px;
 }
 
 .app-scroll {
-  flex: 1 1 auto;
-  min-height: 0;
+  height: 100%;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
 
 .with-tabbar .screen {
-  padding-bottom: 24px;
+  padding-bottom: calc(var(--tabbar-space) + 14px);
+}
+
+/* Inhalt läuft hinter der Leiste weich aus */
+.with-tabbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 19;
+  height: calc(var(--tabbar-space) + 14px);
+  background: linear-gradient(to top, rgba(11, 20, 20, 0.9), rgba(11, 20, 20, 0));
+  pointer-events: none;
 }
 
 .tabbar {
-  flex: 0 0 auto;
+  position: absolute;
+  left: 50%;
+  bottom: var(--tabbar-bottom);
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  width: 100%;
-  padding: 8px max(4px, calc((100% - 520px) / 2)) calc(env(safe-area-inset-bottom) + 8px);
-  background: rgba(11, 20, 20, 0.96);
-  border-top: 1px solid var(--border);
+  width: min(calc(100% - 32px), 440px);
+  height: var(--tabbar-height);
+  padding: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)) rgba(19, 33, 32, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-.vp-short .tabbar {
-  padding-bottom: 8px;
+/* Kapsel hinter dem aktiven Bereich, gleitet beim Wechsel */
+.tab-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: transform 0.32s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-pill {
+    transition: none;
+  }
 }
 
 .tabbar a {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 3px;
-  padding: 6px 0;
-  border-radius: 12px;
-  color: var(--muted);
+  min-width: 0;
+  border-radius: 999px;
+  color: var(--white);
   text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 0.65rem;
+  line-height: 1.2;
   white-space: nowrap;
-  text-transform: uppercase;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1999,7 +2048,7 @@ input.search {
 .rank-list .rank-row.me {
   position: sticky;
   top: 0;
-  bottom: 0;
+  bottom: var(--tabbar-space, 0px);
   z-index: 2;
   background: #1c2c1f;
   background: linear-gradient(90deg, rgba(200, 245, 60, 0.12), rgba(200, 245, 60, 0.05)), var(--surface);
