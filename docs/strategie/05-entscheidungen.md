@@ -29,3 +29,4 @@
 | 19.12.2026 | Arbeitsordner Max' lokaler Projektordner. | Max |
 | 22.12.2026 | Gestartete Matches werden nach 20 Minuten ohne Eintrag automatisch ohne Wertung abgebrochen (Prüfung minütlich in der Datenbank per `pg_cron`). | Max |
 | 22.12.2026 | Datenbank bleibt so schlank wie möglich und räumt täglich auf. Abgebrochene Matches und nie gestartete Einladungen werden nach 7 Tagen gelöscht, beendete Matches nie. | Max |
+| 23.12.2026 | Alle Profilbilder tragen über die Feiertage eine Weihnachtsmütze, die ab 7. Januar 2027 von selbst verschwindet. | Max |
