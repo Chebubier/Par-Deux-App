@@ -21,8 +21,6 @@ import PushCard from '../components/PushCard'
 import { disablePush } from '../lib/push'
 import Badges from '../components/Badges'
 import Avatar from '../components/Avatar'
-import CoinAmount from '../components/CoinAmount'
-import { loadWallet, type Wallet } from '../lib/shop'
 import LkChart from '../components/LkChart'
 import TopLogo from '../components/TopLogo'
 import { PlayerName } from '../components/ProBadge'
@@ -36,7 +34,6 @@ export default function Player() {
   const [h2h, setH2h] = useState<HeadToHead[]>([])
   const [extras, setExtras] = useState<Extras | null>(null)
   const [badgeDates, setBadgeDates] = useState<BadgeDates | null>(null)
-  const [wallet, setWallet] = useState<Wallet | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -49,10 +46,6 @@ export default function Player() {
     loadExtras(id).then(setExtras)
     loadBadgeDates(id).then(setBadgeDates)
   }, [id])
-
-  useEffect(() => {
-    void loadWallet().then(setWallet)
-  }, [])
 
   if (!me) return null
   const own = id === me.id
@@ -85,16 +78,6 @@ export default function Player() {
               <div className="muted small">{rank > 0 ? `Platz ${rank} der Rangliste` : 'Noch ohne Wertung'}</div>
             </div>
           </section>
-
-          {own && wallet && (
-            <Link className="card coin-row" to="/shop">
-              <CoinAmount value={wallet.balance} />
-              <span className="grow">P2 Coins</span>
-              <span className="coin-shop">Zum Shop ›</span>
-            </Link>
-          )}
-          {own && <AvatarEditor me={me} onChanged={refreshProfile} />}
-          {own && <PushCard />}
 
           <section className="card">
             <div className="stats four">
@@ -150,6 +133,8 @@ export default function Player() {
           )}
 
           {own && <OpponentList records={h2h} players={players} />}
+          {own && <PushCard />}
+          {own && <AvatarEditor me={me} onChanged={refreshProfile} />}
 
           {own && (
             <button className="btn ghost" onClick={() => disablePush().catch(() => {}).finally(signOut)}>
