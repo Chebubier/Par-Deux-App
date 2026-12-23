@@ -21,6 +21,8 @@ import PushCard from '../components/PushCard'
 import { disablePush } from '../lib/push'
 import Badges from '../components/Badges'
 import Avatar from '../components/Avatar'
+import CoinAmount from '../components/CoinAmount'
+import { loadWallet, type Wallet } from '../lib/shop'
 import LkChart from '../components/LkChart'
 import TopLogo from '../components/TopLogo'
 
@@ -33,6 +35,7 @@ export default function Player() {
   const [h2h, setH2h] = useState<HeadToHead[]>([])
   const [extras, setExtras] = useState<Extras | null>(null)
   const [badgeDates, setBadgeDates] = useState<BadgeDates | null>(null)
+  const [wallet, setWallet] = useState<Wallet | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -45,6 +48,10 @@ export default function Player() {
     loadExtras(id).then(setExtras)
     loadBadgeDates(id).then(setBadgeDates)
   }, [id])
+
+  useEffect(() => {
+    void loadWallet().then(setWallet)
+  }, [])
 
   if (!me) return null
   const own = id === me.id
@@ -65,7 +72,7 @@ export default function Player() {
       {player && (
         <>
           <section className="card profile-head">
-            <Avatar name={player.display_name} url={player.avatar_url} size={88} />
+            <Avatar name={player.display_name} url={player.avatar_url} look={player} size={88} />
             <div className="grow">
               <div className="name big-name">{player.display_name}</div>
               <div className="lk-value">
@@ -76,6 +83,13 @@ export default function Player() {
             </div>
           </section>
 
+          {own && wallet && (
+            <Link className="card coin-row" to="/shop">
+              <CoinAmount value={wallet.balance} />
+              <span className="grow">P2 Coins</span>
+              <span className="coin-shop">Zum Shop ›</span>
+            </Link>
+          )}
           {own && <AvatarEditor me={me} onChanged={refreshProfile} />}
           {own && <PushCard />}
 
@@ -195,7 +209,7 @@ function H2hSide({
   return (
     <div className={`h2h-side ${state}`}>
       <div className="h2h-avatar">
-        <Avatar name={player.display_name} url={player.avatar_url} size={size} />
+        <Avatar name={player.display_name} url={player.avatar_url} look={player} size={size} />
         {state !== 'even' && <span className="h2h-arrow">{state === 'up' ? '▲' : '▼'}</span>}
       </div>
       <div className="h2h-wins">{wins}</div>
@@ -217,7 +231,7 @@ function OpponentList({ records, players }: { records: HeadToHead[]; players: Pr
         const state = r.wins === r.losses ? 'even' : r.wins > r.losses ? 'up' : 'down'
         return (
           <Link key={r.opponent} className="list-link" to={`/spieler/${r.opponent}`}>
-            <Avatar name={r.player!.display_name} url={r.player!.avatar_url} size={32} />
+            <Avatar name={r.player!.display_name} url={r.player!.avatar_url} look={r.player} size={32} />
             <span className="grow">{r.player!.display_name}</span>
             <span className={`h2h-score ${state}`}>
               {state === 'up' ? '▲ ' : state === 'down' ? '▼ ' : ''}

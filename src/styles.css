@@ -290,6 +290,35 @@ input:focus {
   pointer-events: none;
 }
 
+/* In Listen etwas kleiner, damit der Rahmen nicht an den Namen stößt */
+.avatar-wrap.framed-small {
+  transform: scale(0.88);
+}
+
+/* Artikel aus dem Shop: ragen über das Bild hinaus, die Bildmitte ist die Mitte des Profilbilds */
+.worn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.worn-frame {
+  z-index: 1;
+  width: 160%;
+  height: 160%;
+}
+.worn-hat {
+  z-index: 2;
+  width: 190%;
+  height: 190%;
+}
+.worn-hat.with-frame {
+  width: 203%;
+  height: 203%;
+}
+
 .avatar {
   border-radius: 50%;
   object-fit: cover;
@@ -2367,5 +2396,177 @@ input.search {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* P2 Coins und Shop */
+.coin-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.coin-amount img {
+  width: 1.15em;
+  height: 1.15em;
+}
+.coin-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+}
+.coin-shop {
+  color: var(--accent);
+}
+.wallet,
+.shop-news {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.wallet > img {
+  width: 84px;
+  height: 84px;
+}
+.wallet-balance {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.wallet-balance span {
+  font-size: 0.45em;
+  text-transform: uppercase;
+}
+.shop-news {
+  align-items: flex-start;
+}
+.shop-news > img {
+  width: 60px;
+  height: 60px;
+  flex: none;
+}
+.shop-news h2 {
+  margin: 0;
+}
+.shop-news p {
+  margin: 6px 0 12px;
+}
+.shop-news p a {
+  color: var(--accent);
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.shop-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px 12px;
+  font: inherit;
+  color: var(--white);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.shop-tile.worn-now {
+  border-color: var(--accent);
+}
+.shop-tile-preview {
+  display: grid;
+  place-items: center;
+  height: 100px;
+}
+/* Kopfbedeckungen ragen nur nach oben heraus */
+.shop-tile-preview.hat {
+  padding-top: 22px;
+}
+.shop-tile-name {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.shop-tile-state {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.shop-tile .coin-amount {
+  font-size: 1.2rem;
+}
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(4, 10, 10, 0.7);
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  padding: 24px 18px calc(env(safe-area-inset-bottom) + 20px);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  animation: sheet-in 0.22s ease-out;
+}
+.sheet p {
+  margin: 0;
+}
+.sheet-preview {
+  display: grid;
+  place-items: center;
+  height: 220px;
+  padding-top: 26px;
+}
+.sheet-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+}
+.sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
   }
 }

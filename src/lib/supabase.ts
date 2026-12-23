@@ -18,6 +18,9 @@ export type Profile = {
   created_at: string
   /** Fehlt, solange Migration 013 nicht ausgeführt ist. */
   privacy_accepted_at?: string | null
+  /** Getragene Artikel aus dem Shop. Fehlen, solange Migration 016 nicht ausgeführt ist. */
+  worn_hat?: string | null
+  worn_frame?: string | null
 }
 
 /** Ruft die Edge Function "users" auf und liefert eine verständliche Fehlermeldung. */

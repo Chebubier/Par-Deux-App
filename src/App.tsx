@@ -13,6 +13,7 @@ import MatchPage from './pages/Match'
 import Ranking from './pages/Ranking'
 import Player from './pages/Player'
 import HowTo from './pages/HowTo'
+import Shop from './pages/Shop'
 import Privacy from './pages/Privacy'
 import PrivacyConsent from './pages/PrivacyConsent'
 
@@ -89,6 +90,7 @@ function LoggedIn({ profileId, isAdmin }: { profileId: string; isAdmin: boolean 
       <Route path="/match/:id" element={<MatchPage />} />
       <Route path="/rangliste" element={<Ranking />} />
       <Route path="/spieler/:id" element={<Player />} />
+      <Route path="/shop" element={<Shop />} />
       <Route path="/anleitung" element={<HowTo />} />
       <Route path="/datenschutz" element={<Privacy loggedIn />} />
       {/* Versteckter Admin-Bereich: nicht verlinkt, Rechte prüft der Server */}

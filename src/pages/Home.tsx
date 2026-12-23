@@ -16,6 +16,7 @@ import {
 import { LkDelta } from '../components/LkChange'
 import TopLogo from '../components/TopLogo'
 import Avatar from '../components/Avatar'
+import ShopNews from '../components/ShopNews'
 
 type MyEntry = {
   invite_status: string
@@ -134,6 +135,9 @@ export default function Home() {
       ))}
       {error && <p className="error card">{error}</p>}
 
+      {/* Erst zeigen, wenn Migration 016 ausgeführt ist */}
+      {profile.worn_hat !== undefined && <ShopNews />}
+
       <Link className="rating-row" to="/profil">
         <span className="muted small upper">Dein Rating</span>
         <span className="lk-pill">{formatLk(profile.lk)}</span>
@@ -238,6 +242,7 @@ function LiveCard({ data, meId, players }: { data: MatchData; meId: string; play
               key={p.id}
               name={participantName(p, players)}
               url={players.get(p.player_id ?? '')?.avatar_url}
+              look={players.get(p.player_id ?? '')}
               size={26}
             />
           ))}

@@ -34,7 +34,7 @@ export default function TabBar({ inviteCount }: Props) {
   const matchActive = pathname === '/' || pathname.startsWith('/match')
   return (
     <nav className="tabbar">
-      <NavLink to="/profil" className={({ isActive }) => (isActive ? 'active' : '')}>
+      <NavLink to="/profil" className={({ isActive }) => (isActive || pathname === '/shop' ? 'active' : '')}>
         {icons.profil}
         <span>Profil</span>
       </NavLink>

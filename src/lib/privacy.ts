@@ -6,5 +6,5 @@ export const PRIVACY = {
   controller: 'Max Ramien',
   contact: 'par-deux-app@gmx.de',
   supabaseRegion: 'Frankfurt am Main, Deutschland (AWS eu-central-1)',
-  updated: '22.12.2026',
+  updated: '23.12.2026',
 }

@@ -43,6 +43,12 @@ export default function Privacy({ loggedIn = false }: { loggedIn?: boolean }) {
             Abzeichen. Diese sind für alle freigegebenen Spieler sichtbar (Rangliste, Profile, Scorekarten).
           </li>
           <li>
+            <strong>P2 Coins und Shop (auch Spieldaten):</strong> Dein Kontostand wird aus deinen gewerteten Matches
+            berechnet. Gespeichert wird, welche Artikel du wann für wie viele Coins gekauft hast und was du gerade
+            trägst. Was du an deinem Profilbild trägst, sehen alle freigegebenen Spieler. Kontostand und Käufe zeigt die
+            App nur dir. P2 Coins haben keinen Geldwert, es werden keine Zahlungsdaten erhoben.
+          </li>
+          <li>
             <strong>Profilbild (freiwillig):</strong> Wird als Bild-Datei gespeichert und ist über seine Adresse
             öffentlich abrufbar. Du kannst es jederzeit im Profil entfernen.
           </li>
@@ -104,6 +110,7 @@ export default function Privacy({ loggedIn = false }: { loggedIn?: boolean }) {
             Bei einer Löschung wird dein Account entfernt. In bereits gespielten Matches bleibt dein Name mit
             Ergebnis als Gast-Eintrag stehen, ohne Verbindung zu einem Account.
           </li>
+          <li>Käufe im Shop und getragene Artikel: bis dein Account gelöscht wird, dann werden sie mit gelöscht.</li>
           <li>Abgelehnte Registrierungen werden sofort gelöscht.</li>
           <li>Abgebrochene Matches und nie gestartete Einladungen werden nach 7 Tagen automatisch gelöscht.</li>
           <li>Das Anmelde-Protokoll in der Datenbank wird nach 7 Tagen automatisch gelöscht.</li>

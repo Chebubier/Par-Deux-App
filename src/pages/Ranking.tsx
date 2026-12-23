@@ -111,7 +111,7 @@ function PodiumSpot({ player, rank, me, trend }: { player: Profile; rank: number
   return (
     <Link className={`podium-spot place-${rank} ${me ? 'me' : ''}`} to={me ? '/profil' : `/spieler/${player.id}`}>
       <span className="podium-avatar">
-        <Avatar name={player.display_name} url={player.avatar_url} size={rank === 1 ? 76 : 60} />
+        <Avatar name={player.display_name} url={player.avatar_url} look={player} size={rank === 1 ? 76 : 60} />
       </span>
       <span className="podium-name">{player.display_name.split(' ')[0]}</span>
       <span className="podium-rating">
@@ -126,7 +126,7 @@ function RankRow({ player, rank, me, trend }: { player: Profile; rank?: number; 
   return (
     <Link className={`rank-row ${me ? 'me' : ''}`} to={me ? '/profil' : `/spieler/${player.id}`}>
       <span className="rank">{rank ?? '–'}</span>
-      <Avatar name={player.display_name} url={player.avatar_url} size={40} />
+      <Avatar name={player.display_name} url={player.avatar_url} look={player} size={40} />
       <span className="grow">
         <span className="name block">{player.display_name}</span>
         <span className="muted small">
