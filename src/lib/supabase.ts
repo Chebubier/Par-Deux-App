@@ -47,3 +47,11 @@ export async function callUsersFunction(body: Record<string, unknown>): Promise<
 export function formatLk(lk: number): string {
   return Number(lk).toFixed(1).replace('.', ',')
 }
+
+/**
+ * Pro ist, wessen bestes Rating einmal mit „0,“ begann. Bleibt also erhalten, auch wenn das Rating
+ * wieder steigt. Gerundet wie angezeigt: 0,96 erscheint als 1,0 und zählt nicht.
+ */
+export function isPro(bestLk?: number | null): boolean {
+  return bestLk != null && Number(Number(bestLk).toFixed(1)) < 1
+}

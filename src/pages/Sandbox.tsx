@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { formatLk, supabase } from '../lib/supabase'
 import LkChange from '../components/LkChange'
+import { PlayerName } from '../components/ProBadge'
 
 type Settings = {
   id: 'live' | 'sandbox'
@@ -271,7 +272,9 @@ function PlayersCard({
       {players.length === 0 && <p className="muted small">Noch keine Sandbox-Spieler.</p>}
       {players.map((p) => (
         <div key={p.id} className="list-row">
-          <span className="grow name">{p.name}</span>
+          <span className="grow name">
+            <PlayerName name={p.name} bestLk={p.best_lk} />
+          </span>
           <span className="muted small">
             {p.matches_played} M · {p.wins} S · Start {formatLk(p.start_lk)}
           </span>

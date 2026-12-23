@@ -6,6 +6,7 @@ import { loadPlayers } from '../lib/matches'
 import Avatar from '../components/Avatar'
 import { loadHistory, rankPlayers } from '../lib/stats'
 import TopLogo from '../components/TopLogo'
+import { PlayerName } from '../components/ProBadge'
 
 /** Rating-Änderung im letzten gewerteten Match (negativ = besser). */
 type Trends = Map<string, number>
@@ -113,7 +114,9 @@ function PodiumSpot({ player, rank, me, trend }: { player: Profile; rank: number
       <span className="podium-avatar">
         <Avatar name={player.display_name} url={player.avatar_url} look={player} size={rank === 1 ? 76 : 60} />
       </span>
-      <span className="podium-name">{player.display_name.split(' ')[0]}</span>
+      <span className="podium-name">
+        <PlayerName name={player.display_name.split(' ')[0]} bestLk={player.best_lk} />
+      </span>
       <span className="podium-rating">
         {formatLk(player.lk)} <Trend value={trend} />
       </span>
@@ -128,7 +131,9 @@ function RankRow({ player, rank, me, trend }: { player: Profile; rank?: number; 
       <span className="rank">{rank ?? '–'}</span>
       <Avatar name={player.display_name} url={player.avatar_url} look={player} size={40} />
       <span className="grow">
-        <span className="name block">{player.display_name}</span>
+        <span className="name block">
+          <PlayerName name={player.display_name} bestLk={player.best_lk} />
+        </span>
         <span className="muted small">
           {player.matches_played} {player.matches_played === 1 ? 'Match' : 'Matches'} · {player.wins}{' '}
           {player.wins === 1 ? 'Sieg' : 'Siege'}

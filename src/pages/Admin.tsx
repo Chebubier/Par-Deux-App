@@ -4,6 +4,7 @@ import { callUsersFunction, formatLk, supabase, type Profile } from '../lib/supa
 import Avatar from '../components/Avatar'
 import Sandbox from './Sandbox'
 import TopLogo from '../components/TopLogo'
+import { PlayerName, joinNames } from '../components/ProBadge'
 
 export default function Admin() {
   const [players, setPlayers] = useState<Profile[]>([])
@@ -196,7 +197,7 @@ function PlayerRow({
         <Avatar name={player.display_name} url={player.avatar_url} look={player} size={36} />
         <div className="grow">
           <div className="name">
-            {player.display_name}
+            <PlayerName name={player.display_name} bestLk={player.best_lk} />
             {player.role === 'admin' && <span className="badge">Admin</span>}
             {player.status === 'deactivated' && <span className="badge muted-badge">deaktiviert</span>}
           </div>
@@ -303,8 +304,10 @@ function MatchesCard({ players }: { players: Profile[] }) {
     void load()
   }, [load])
 
-  const nameOf = (p: AdminMatch['match_participants'][number]) =>
-    p.guest_name ?? players.find((x) => x.id === p.player_id)?.display_name ?? '?'
+  const nameOf = (p: AdminMatch['match_participants'][number]) => {
+    const player = players.find((x) => x.id === p.player_id)
+    return <PlayerName name={p.guest_name ?? player?.display_name ?? '?'} bestLk={player?.best_lk} />
+  }
 
   const remove = async (m: AdminMatch) => {
     setError(null)
@@ -340,7 +343,7 @@ function MatchesCard({ players }: { players: Profile[] }) {
           <div key={m.id} className="row-block">
             <div className="row">
               <div className="grow">
-                <div className="name">{people.map(nameOf).join(', ')}</div>
+                <div className="name">{joinNames(people.map(nameOf), ', ')}</div>
                 <div className="muted small">
                   {new Date(m.created_at).toLocaleDateString('de-DE')} · {STATUS_LABEL[m.status]} ·{' '}
                   {m.rated ? 'gewertet' : 'ungewertet'}

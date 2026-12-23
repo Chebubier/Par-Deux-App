@@ -10,6 +10,7 @@
   --emerald-deep: #167776;
   --emerald-darker: #0c4445;
   --accent: #c8f53c;
+  --pro: #0a5cff;
   --white: #f4f7f6;
   /* Kräftiger als früher (0.6), damit Nebentexte auch draußen in der Sonne lesbar sind */
   --muted: rgba(244, 247, 246, 0.75);
@@ -2377,6 +2378,63 @@ input.search {
   margin: 0 88px 0 54px;
   font-size: 0.7rem;
   color: var(--muted);
+}
+
+/* Pro-Badge neben dem Namen (einmal Rating unter 1,0 erreicht), geneigt wie das Logo-Wappen */
+.pro-tail {
+  display: inline-flex;
+  /* Passt das Badge nicht mehr neben das Wort, rutscht es darunter statt den Namen zu kürzen */
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35em;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.pro-word {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Platz für Unterlängen und schräge Buchstaben, sonst schneidet overflow sie ab */
+  padding: 0.2em 0.1em 0.2em 0;
+  margin: -0.2em -0.1em -0.2em 0;
+}
+.podium-name:has(.pro-badge) {
+  display: flex;
+  justify-content: center;
+}
+.podium-name .pro-tail {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.recent-names .pro-tail,
+.recent-names .pro-word {
+  display: inline;
+}
+.recent-names .pro-badge {
+  display: inline-block;
+  margin-left: 0.5em;
+}
+.pro-badge {
+  flex: none;
+  padding: 0.16em 0.4em 0.14em 0.42em;
+  border-radius: 0.28em;
+  background: var(--pro);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: normal;
+  font-size: max(11px, 0.68em);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  top: -0.1em;
+  transform: skewX(-12deg);
+}
+/* Scorekarte: Statt den Namen für das Badge zu kürzen, darf er zweizeilig werden */
+.score-name.pro {
+  white-space: normal;
+  line-height: 1.2;
 }
 
 /* Sehr schmale iPhones (SE 1. Generation): Knöpfe etwas kleiner, damit der Name Platz hat */
