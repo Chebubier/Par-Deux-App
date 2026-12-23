@@ -6,6 +6,8 @@ export type Match = {
   id: string
   created_by: string | null
   rated: boolean
+  /** Vor dem Match festgelegte Lochanzahl (leer bei Matches vor Migration 018) */
+  hole_count?: number | null
   status: MatchStatus
   rating_applied: boolean
   created_at: string
@@ -36,7 +38,10 @@ export type Hole = { id: string; match_id: string; number: number; chosen_by: st
 export type Score = { hole_id: string; participant_id: string; strokes: number }
 
 export const PAR = 2
-export const MIN_RATED_HOLES = 5
+/** Grenzen für die Lochanzahl, geprüft in create_match (Migration 018) */
+export const MIN_HOLES = 6
+export const MAX_HOLES = 36
+export const DEFAULT_HOLES = 9
 /** Nach so vielen Minuten ohne Eintrag bricht die Datenbank das Match ab (Migration 014) */
 export const INACTIVITY_MINUTES = 20
 
@@ -95,7 +100,7 @@ export async function rpc<T = void>(fn: string, args: Record<string, unknown>): 
 // ---------------------------------------------------------------------------
 
 const QUEUE_KEY = 'pd-pending-scores'
-type Pending = Record<string, number | null> // key: holeId|participantId
+type Pending = Record<string, number> // key: holeId|participantId
 
 function readQueue(): Pending {
   try {
@@ -113,7 +118,7 @@ export function pendingScores(): Pending {
   return readQueue()
 }
 
-export function queueScore(holeId: string, participantId: string, strokes: number | null) {
+export function queueScore(holeId: string, participantId: string, strokes: number) {
   const q = readQueue()
   q[`${holeId}|${participantId}`] = strokes
   writeQueue(q)

@@ -125,7 +125,10 @@ export default function Home() {
 
       {invites.map((e) => (
         <section key={e.match.id} className="card highlight">
-          <div className="muted small upper">Einladung · {e.match.rated ? 'gewertet' : 'ungewertet'}</div>
+          <div className="muted small upper">
+            Einladung · {e.match.rated ? 'gewertet' : 'ungewertet'}
+            {e.match.hole_count ? ` · ${e.match.hole_count} Löcher` : ''}
+          </div>
           <h2>{nameOf(e.match.created_by)} fordert dich heraus</h2>
           <div className="row actions">
             <button className="btn primary grow" onClick={() => respond(e.match.id, true)}>
@@ -222,7 +225,7 @@ function PlaceBadge({ place }: { place: number | null }) {
   return <span className={`place-badge p${place ?? 0}`}>{place ? `${place}.` : '–'}</span>
 }
 
-/** Große Karte für ein laufendes Match: Loch, eigener Stand, wer als Nächstes wählt. */
+/** Große Karte für ein laufendes Match: Loch, eigener Stand, wer gerade aussucht. */
 function LiveCard({ data, meId, players }: { data: MatchData; meId: string; players: Map<string, Profile> }) {
   const team = data.participants
     .filter((p) => p.invite_status === 'accepted')
@@ -235,8 +238,8 @@ function LiveCard({ data, meId, players }: { data: MatchData; meId: string; play
   })
   const me = standings.find((x) => x.p.player_id === meId)
   const place = me ? standings.filter((x) => x.over < me.over).length + 1 : null
-  const next = team.length ? team[holes.length % team.length] : undefined
-  const current = holes[holes.length - 1]
+  const current = holes.at(-1)
+  const chooser = team.find((p) => p.id === current?.chosen_by)
 
   return (
     <Link className="card live-card" to={`/match/${data.match.id}`}>
@@ -258,7 +261,10 @@ function LiveCard({ data, meId, players }: { data: MatchData; meId: string; play
       </div>
       <div className="live-main">
         <div className="grow">
-          <div className="live-hole">{current ? `Loch ${current.number}` : 'Gleich geht’s los'}</div>
+          <div className="live-hole">
+            {current ? `Loch ${current.number}` : 'Gleich geht’s los'}
+            {current && data.match.hole_count && <span className="live-of"> von {data.match.hole_count}</span>}
+          </div>
           {me && current && (
             <div className="live-me">
               Du <strong className={me.over < 0 ? 'under' : ''}>{formatOverPar(me.over)}</strong> · Platz {place} von{' '}
@@ -270,10 +276,18 @@ function LiveCard({ data, meId, players }: { data: MatchData; meId: string; play
           ›
         </span>
       </div>
-      {next && (
+      {chooser && (
         <div className="live-next">
-          Nächstes Loch wählt{' '}
-          <strong>{next.player_id === meId ? 'du' : <ParticipantName p={next} players={players} />}</strong>
+          {chooser.player_id === meId ? (
+            <strong>Du suchst jetzt aus</strong>
+          ) : (
+            <>
+              Jetzt sucht aus:{' '}
+              <strong>
+                <ParticipantName p={chooser} players={players} />
+              </strong>
+            </>
+          )}
         </div>
       )}
     </Link>

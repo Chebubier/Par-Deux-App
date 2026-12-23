@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { notifyInvites } from '../lib/push'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
-import { loadPlayers, rpc } from '../lib/matches'
+import { DEFAULT_HOLES, MAX_HOLES, MIN_HOLES, loadPlayers, rpc } from '../lib/matches'
 import { formatLk, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
 import TopLogo from '../components/TopLogo'
@@ -13,6 +13,7 @@ export default function NewMatch() {
   const navigate = useNavigate()
   const [players, setPlayers] = useState<Profile[]>([])
   const [rated, setRated] = useState(true)
+  const [holes, setHoles] = useState(DEFAULT_HOLES)
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [guests, setGuests] = useState<string[]>([])
   const [guestInput, setGuestInput] = useState('')
@@ -55,6 +56,7 @@ export default function NewMatch() {
         p_rated: rated,
         p_player_ids: [...selected],
         p_guest_names: rated ? [] : guests,
+        p_hole_count: holes,
       })
       if (selected.size > 0) notifyInvites(id)
       navigate(`/match/${id}`)
@@ -85,9 +87,32 @@ export default function NewMatch() {
         </div>
         <p className="muted small hint">
           {rated
-            ? 'Zählt für das Rating. Mindestens 5 Löcher, nur Spieler mit Account.'
+            ? 'Zählt für das Rating. Nur Spieler mit Account.'
             : 'Zählt nicht für das Rating. Gäste ohne Account sind erlaubt.'}
         </p>
+      </section>
+
+      <section className="card">
+        <h2>Löcher</h2>
+        <div className="hole-picker">
+          <button className="step" aria-label="weniger Löcher" disabled={holes <= MIN_HOLES} onClick={() => setHoles(holes - 1)}>
+            −
+          </button>
+          <span className="hole-picker-value" aria-live="polite" aria-label={`${holes} Löcher`}>
+            {holes}
+          </span>
+          <button className="step" aria-label="mehr Löcher" disabled={holes >= MAX_HOLES} onClick={() => setHoles(holes + 1)}>
+            +
+          </button>
+        </div>
+        <div className="hole-presets">
+          {HOLE_PRESETS.map((n) => (
+            <button key={n} className={`chip ${holes === n ? 'active' : ''}`} onClick={() => setHoles(n)}>
+              {n}
+            </button>
+          ))}
+        </div>
+        <p className="muted small hint">Mindestens {MIN_HOLES}. Nach dem Anlegen steht die Zahl fest.</p>
       </section>
 
       <section className="card">
@@ -172,12 +197,13 @@ export default function NewMatch() {
 
       {error && <p className="error card">{error}</p>}
       <button className="btn primary big" disabled={busy || count === 0} onClick={create}>
-        {busy ? 'Wird angelegt …' : count === 0 ? 'Mitspieler auswählen' : `Match anlegen (${count + 1} Spieler)`}
+        {busy ? 'Wird angelegt …' : count === 0 ? 'Mitspieler auswählen' : `Match anlegen (${count + 1} Spieler, ${holes} Löcher)`}
       </button>
     </div>
   )
 }
 
+const HOLE_PRESETS = [6, 9, 12, 18]
 const RECENT_COUNT = 6
 const SHOW_ALL_UP_TO = 8
 

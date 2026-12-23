@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import {
   INACTIVITY_MINUTES,
-  MIN_RATED_HOLES,
   PAR,
   flushScores,
   formatOverPar,
@@ -133,7 +132,8 @@ function titleFor(d: MatchData) {
     case 'inviting':
       return 'Einladung'
     case 'running':
-      return d.holes.length === 0 ? 'Los geht’s' : `Loch ${d.holes.length}`
+      if (d.holes.length === 0) return 'Los geht’s'
+      return `Loch ${d.holes.length}${d.match.hole_count ? ` von ${d.match.hole_count}` : ''}`
     case 'finished':
       return 'Ergebnis'
     default:
@@ -147,8 +147,8 @@ type Props = {
   isScorekeeper: boolean
   myId: string
   reload: () => Promise<void>
-  pending: Record<string, number | null>
-  setPending: (p: Record<string, number | null>) => void
+  pending: Record<string, number>
+  setPending: (p: Record<string, number>) => void
 }
 
 function useAction(reload: () => Promise<void>) {
@@ -194,6 +194,7 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
             <PlayerName name={creator?.display_name || 'Jemand'} bestLk={creator?.best_lk} /> lädt dich ein
           </h2>
           <p className="muted small hint">
+            {data.match.hole_count ? `${data.match.hole_count} Löcher. ` : ''}
             {data.match.rated ? 'Gewertetes Match, zählt für dein Rating.' : 'Ungewertetes Match.'}
           </p>
           <div className="row actions">
@@ -208,7 +209,10 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
       )}
 
       <section className="card">
-        <h2>Spieler</h2>
+        <div className="hole-head">
+          <h2>Spieler</h2>
+          {data.match.hole_count && <span className="planned-holes">{data.match.hole_count} Löcher</span>}
+        </div>
         {data.participants.map((p) => (
           <div key={p.id} className="row player-row">
             <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} look={players.get(p.player_id ?? '')} size={36} />
@@ -272,11 +276,13 @@ function AbortButton({
 // Laufendes Match: Scorekarte
 // ---------------------------------------------------------------------------
 
-function Running({ data, players, isScorekeeper, reload, pending, setPending }: Props) {
+function Running({ data, players, isScorekeeper, myId, reload, pending, setPending }: Props) {
   const { busy, error, run } = useAction(reload)
   const [selectedHole, setSelectedHole] = useState<string | null>(null)
   const [confirmAbort, setConfirmAbort] = useState(false)
   const [confirmRemove, setConfirmRemove] = useState(false)
+  const [confirmFinish, setConfirmFinish] = useState(false)
+  const top = useRef<HTMLElement>(null)
   const navigate = useNavigate()
 
   const team = useMemo(
@@ -289,20 +295,24 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
 
   // Server-Werte mit lokal gepufferten Eingaben überlagern
   const scoreOf = useCallback(
-    (holeId: string, pid: string): number | null => {
+    (holeId: string, pid: string): number => {
       const key = `${holeId}|${pid}`
       if (key in pending) return pending[key]
-      return data.scores.find((s) => s.hole_id === holeId && s.participant_id === pid)?.strokes ?? null
+      return data.scores.find((s) => s.hole_id === holeId && s.participant_id === pid)?.strokes ?? PAR
     },
     [data.scores, pending],
   )
 
   const holes = data.holes
-  const current = holes.find((h) => h.id === selectedHole) ?? holes[holes.length - 1]
-  const nextChooser = team.length ? team[holes.length % team.length] : undefined
+  const latest = holes.at(-1)
+  // Ohne Auswahl immer das Loch zeigen, das gerade gespielt wird
+  const current = holes.find((h) => h.id === selectedHole) ?? latest
+  const chooser = team.find((p) => p.id === latest?.chosen_by)
+  const planned = data.match.hole_count ?? holes.length
+  const isLast = holes.length >= planned
   const [unsent, setUnsent] = useState(0)
 
-  const setScore = async (holeId: string, pid: string, strokes: number | null) => {
+  const setScore = async (holeId: string, pid: string, strokes: number) => {
     // Sofort lokal anzeigen, im Hintergrund speichern
     queueScore(holeId, pid, strokes)
     setPending(pendingScores())
@@ -317,29 +327,11 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
 
   const standings = team
     .map((p) => {
-      let total = 0
-      let played = 0
-      for (const h of holes) {
-        const s = scoreOf(h.id, p.id)
-        if (s != null) {
-          total += s
-          played += 1
-        }
-      }
-      return { p, total, over: total - PAR * played }
+      const total = holes.reduce((sum, h) => sum + scoreOf(h.id, p.id), 0)
+      return { p, total, over: total - PAR * holes.length }
     })
     .sort((a, b) => a.over - b.over)
   const overOf = new Map(standings.map((x) => [x.p.id, x.over]))
-
-  const complete = holes.every((h) => team.every((p) => scoreOf(h.id, p.id) != null))
-  const canFinish = holes.length > 0 && complete && (!data.match.rated || holes.length >= MIN_RATED_HOLES)
-  const finishHint = !holes.length
-    ? 'Noch kein Loch gespielt.'
-    : !complete
-      ? 'Es fehlen noch Schläge.'
-      : data.match.rated && holes.length < MIN_RATED_HOLES
-        ? `Gewertet erst ab ${MIN_RATED_HOLES} Löchern (noch ${MIN_RATED_HOLES - holes.length}).`
-        : ''
 
   // Kurz vor dem automatischen Abbruch warnen (die Seite lädt alle 15 Sekunden neu)
   const abortAt = data.match.last_activity_at
@@ -347,19 +339,33 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
     : null
   const abortSoon = abortAt != null && abortAt - Date.now() <= 5 * 60_000
 
-  const addHole = () =>
+  const nextHole = () =>
     run(async () => {
-      const id = await rpc<string>('add_hole', { p_match: data.match.id })
-      setSelectedHole(id)
+      await rpc('add_hole', { p_match: data.match.id })
+      setSelectedHole(null)
+      // Nach oben, damit sofort zu sehen ist, wer jetzt aussucht
+      top.current?.closest('.app-scroll')?.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+
+  const finish = () =>
+    run(async () => {
+      // Erst müssen alle Eingaben beim Server sein, sonst würden dort die vorausgewählten 2 zählen
+      if ((await flushScores()) > 0) throw new Error('Es sind noch nicht alle Eingaben gespeichert. Bitte gleich noch einmal versuchen.')
+      await rpc('finish_match', { p_match: data.match.id })
     })
 
   return (
     <>
-      {nextChooser && (
-        <section className="card chooser">
-          <div className="muted small upper">Nächstes Loch wählt</div>
-          <div className="chooser-name">
-            <ParticipantName p={nextChooser} players={players} />
+      {chooser && (
+        <section className="card chooser" ref={top} aria-live="polite">
+          <span className="winner-ring">
+            <Avatar name={participantName(chooser, players)} url={players.get(chooser.player_id ?? '')?.avatar_url} look={players.get(chooser.player_id ?? '')} size={60} />
+          </span>
+          <div className="chooser-text">
+            <div className="upper chooser-label">{chooser.player_id === myId ? 'Du suchst jetzt aus' : 'Jetzt sucht aus'}</div>
+            <div className="chooser-name">
+              <ParticipantName p={chooser} players={players} />
+            </div>
           </div>
         </section>
       )}
@@ -368,10 +374,7 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
         <section className="card">
           <div className="hole-head">
             <h2>Loch {current.number}</h2>
-            <span className="muted small">
-              Par {PAR} · gewählt von{' '}
-              <ParticipantName p={team.find((p) => p.id === current.chosen_by) ?? team[0]} players={players} />
-            </span>
+            <span className="muted small">Par {PAR}</span>
           </div>
           {team.map((p) => (
             <ScoreRow
@@ -389,8 +392,8 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
               {holes.map((h) => (
                 <button
                   key={h.id}
-                  className={`chip ${h.id === current.id ? 'active' : ''} ${team.every((p) => scoreOf(h.id, p.id) != null) ? '' : 'open'}`}
-                  onClick={() => setSelectedHole(h.id)}
+                  className={`chip ${h.id === current.id ? 'active' : ''}`}
+                  onClick={() => setSelectedHole(h.id === latest?.id ? null : h.id)}
                 >
                   {h.number}
                 </button>
@@ -400,11 +403,33 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
         </section>
       )}
 
-      {isScorekeeper && (
-        <button className="btn primary big" disabled={busy} onClick={addHole}>
-          + Loch {holes.length + 1}
-        </button>
-      )}
+      {isScorekeeper &&
+        (latest && current && current.id !== latest.id ? (
+          <button className="btn primary big" onClick={() => setSelectedHole(null)}>
+            Zurück zu Loch {latest.number}
+          </button>
+        ) : !isLast || !latest ? (
+          <button className="btn primary big" disabled={busy} onClick={nextHole}>
+            Weiter zu Loch {holes.length + 1}
+          </button>
+        ) : confirmFinish ? (
+          <section className="card highlight" ref={scrollToCenter}>
+            <h2>Stimmen alle Schläge?</h2>
+            <p className="muted small hint">Danach lässt sich nichts mehr ändern.</p>
+            <div className="row actions">
+              <button className="btn primary grow" disabled={busy} onClick={finish}>
+                Ja, beenden
+              </button>
+              <button className="btn ghost" onClick={() => setConfirmFinish(false)}>
+                Nein
+              </button>
+            </div>
+          </section>
+        ) : (
+          <button className="btn primary big" disabled={busy} onClick={() => setConfirmFinish(true)}>
+            Match beenden
+          </button>
+        ))}
 
       {abortSoon && (
         <p className="warning small">
@@ -450,16 +475,8 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
       {isScorekeeper && (
         <section className="card">
           <h2>Match</h2>
-          <button
-            className="btn primary"
-            disabled={busy || !canFinish}
-            onClick={() => run(() => rpc('finish_match', { p_match: data.match.id }))}
-          >
-            Match beenden
-          </button>
-          {finishHint && <p className="muted small hint">{finishHint}</p>}
           <div className="stack">
-            {holes.length > 0 &&
+            {holes.length > 1 &&
               (confirmRemove ? (
                 <div className="row actions">
                   <button
@@ -470,10 +487,11 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
                         await rpc('remove_last_hole', { p_match: data.match.id })
                         setSelectedHole(null)
                         setConfirmRemove(false)
+                        setConfirmFinish(false)
                       })
                     }
                   >
-                    Loch {holes.length} entfernen
+                    Loch {holes.length} wirklich zurücknehmen
                   </button>
                   <button className="btn ghost" onClick={() => setConfirmRemove(false)}>
                     Nein
@@ -481,7 +499,7 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
                 </div>
               ) : (
                 <button className="btn ghost" onClick={() => setConfirmRemove(true)}>
-                  Letztes Loch entfernen
+                  Loch {holes.length} zurücknehmen
                 </button>
               ))}
             <AbortButton
@@ -502,6 +520,11 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
   )
 }
 
+/** Rückfrage in die Bildmitte holen, sonst liegt sie halb hinter der Navigationsleiste */
+function scrollToCenter(el: HTMLElement | null) {
+  el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+}
+
 function ScoreRow({
   name,
   bestLk,
@@ -513,12 +536,11 @@ function ScoreRow({
   name: string
   bestLk?: number
   total: number
-  value: number | null
+  value: number
   editable: boolean
-  onChange: (v: number | null) => void
+  onChange: (v: number) => void
 }) {
-  const shown = value ?? PAR
-  const cls = value == null ? 'empty' : value < PAR ? 'under' : value === PAR ? 'par' : value <= PAR + 2 ? 'over' : 'bad'
+  const cls = value < PAR ? 'under' : value === PAR ? 'par' : value <= PAR + 2 ? 'over' : 'bad'
   return (
     <div className="score-row">
       <span className="grow score-who">
@@ -528,23 +550,18 @@ function ScoreRow({
         <span className={`score-total ${total < 0 ? 'under' : ''}`}>{formatOverPar(total)} gesamt</span>
       </span>
       {editable && (
-        <button className="step" aria-label="weniger" onClick={() => onChange(value == null ? PAR - 1 : Math.max(1, value - 1))}>
+        <button className="step" aria-label="weniger" onClick={() => onChange(Math.max(1, value - 1))}>
           −
         </button>
       )}
-      <button
-        className={`score-value ${cls}`}
-        disabled={!editable}
-        onClick={() => editable && value == null && onChange(PAR)}
-        aria-label={value == null ? 'Par eintragen' : `${value} Schläge`}
-      >
+      <span className={`score-value ${cls}`}>
         {/* key: bei jeder Änderung neu einblenden (kurzes „Pop“) */}
-        <span key={value ?? 'leer'} className={value == null ? '' : 'pop'}>
-          {value == null ? (editable ? shown : '–') : value}
+        <span key={value} className="pop">
+          {value}
         </span>
-      </button>
+      </span>
       {editable && (
-        <button className="step" aria-label="mehr" onClick={() => onChange(value == null ? PAR + 1 : Math.min(99, value + 1))}>
+        <button className="step" aria-label="mehr" onClick={() => onChange(Math.min(99, value + 1))}>
           +
         </button>
       )}

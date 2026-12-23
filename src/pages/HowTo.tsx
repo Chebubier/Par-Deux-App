@@ -64,24 +64,25 @@ export default function HowTo() {
           <li>2 bis 5 Spieler, Zählspiel: Wer am Ende die wenigsten Schläge hat, gewinnt.</li>
           <li>Reihum legt ein Spieler das nächste Loch fest, Abschlag und Ziel. Wer anfängt, lost die App aus.</li>
           <li>Jedes Loch ist ein Par 2, egal wie lang. Ein Loch darf auch 30 Schläge dauern.</li>
-          <li>Die Zahl der Löcher ist offen. Ihr spielt, solange ihr Lust habt.</li>
+          <li>Wie viele Löcher ihr spielt, legt der Ersteller vor dem Match fest, mindestens 6.</li>
         </ul>
       </Section>
 
       <Section icon={PhoneIcon} title="Die App" lead="Einer erstellt das Match und führt die Scorekarte, alle sehen live mit.">
         <ul>
           <li>
-            <strong>Neues Match:</strong> Mitspieler wählen, gewertet oder frei. Frei geht auch mit Gästen ohne
+            <strong>Neues Match:</strong> Lochanzahl und Mitspieler wählen, gewertet oder frei. Frei geht auch mit Gästen ohne
             Account.
           </li>
           <li>
             <strong>Einladung:</strong> Mitspieler treten bei, dann startet der Ersteller das Match.
           </li>
           <li>
-            <strong>Scorekarte:</strong> Leeres Feld antippen trägt Par (2) ein, mit − und + korrigierst du.
+            <strong>Scorekarte:</strong> 2 Schläge sind immer vorausgewählt, mit − und + änderst du sie. Ganz oben steht, wer
+            gerade das Loch aussucht.
           </li>
           <li>
-            <strong>Beenden:</strong> Gewertet ab 5 Löchern, alle Schläge müssen drin sein. Abbrechen geht jederzeit,
+            <strong>Beenden:</strong> Geht nach dem letzten Loch. Abbrechen geht jederzeit,
             dann ohne Wertung. Wird 20 Minuten nichts eingetragen, bricht das Match automatisch ohne Wertung ab.
           </li>
           <li>

@@ -10,12 +10,12 @@ Eine neue Golf-Variante für einen kleinen Freundeskreis:
 - Reihum denkt sich jeder Spieler ein Loch aus: **Abschlagspunkt und Zielloch** frei gewählt.
 - Jedes Loch ist ein **Par 2**, egal wie schwer. 30 Schläge auf einem Loch sind möglich.
 - **Zählspiel**: Am Ende zählt, wer wie viele Schläge über Par gebraucht hat.
-- Die Zahl der Löcher steht vorher nicht fest (mal 10, mal 25) und wird während des Matches erweitert.
+- Die Zahl der Löcher legt der Ersteller vor dem Match fest (6 bis 36).
 
 ## Was soll die App können?
 1. **Login** mit Benutzername (echter Vor- und Nachname) und Passwort, **ohne E-Mail**. Registrierung muss vom Admin freigegeben werden.
 2. **Match starten**, Mitspieler einladen; diese **müssen mit einem Klick zustimmen**. Niemand wird ohne Zustimmung in ein Match aufgenommen.
-3. **Scorekarte** (zunächst führt **ein Spieler** sie für alle; App zeigt, wer als Nächstes ein Loch wählt): Schläge pro Spieler und Loch, Anzeige über/unter Par, Löcher on the fly hinzufügen.
+3. **Scorekarte** (zunächst führt **ein Spieler** sie für alle; App zeigt, wer gerade ein Loch aussucht): Schläge pro Spieler und Loch, Anzeige über/unter Par, 2 Schläge sind vorausgewählt.
 4. **Match abschließen**: App berechnet die neue **Leistungsklasse (LK)** aller Teilnehmer und speichert sie.
 5. **Globale Rangliste**, Statistiken (LK-Verlauf, Siege, Head-to-Head), Profilbilder, How-to-Seite.
 6. **Versteckter Admin-Bereich** (nur Max): Registrierungen freigeben, Passwörter zurücksetzen, **Sandbox** zum Simulieren von Matches mit fiktiven Spielern.
