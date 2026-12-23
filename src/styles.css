@@ -1274,9 +1274,9 @@ a.who {
   flex: 0 0 auto;
   z-index: 20;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   width: 100%;
-  padding: 8px max(8px, calc((100% - 520px) / 2)) calc(env(safe-area-inset-bottom) + 8px);
+  padding: 8px max(4px, calc((100% - 520px) / 2)) calc(env(safe-area-inset-bottom) + 8px);
   background: rgba(11, 20, 20, 0.96);
   border-top: 1px solid var(--border);
 }
@@ -1297,7 +1297,8 @@ a.who {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.8rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   text-transform: uppercase;
   -webkit-tap-highlight-color: transparent;
 }
@@ -2556,7 +2557,7 @@ input.search {
   padding-top: 22px;
 }
 .shop-tile-name {
-  font-size: 0.8rem;
+  font-size: min(0.8rem, 3.2vw);
   white-space: nowrap;
   font-weight: 600;
 }

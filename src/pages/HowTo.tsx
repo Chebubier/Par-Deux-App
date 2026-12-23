@@ -113,7 +113,7 @@ export default function HowTo() {
             <strong>Tageslimit:</strong> Pro Tag zählen die ersten 5 gewerteten Matches.
           </li>
           <li>
-            <strong>Shop:</strong> Du findest ihn in deinem <Link to="/profil">Profil</Link>. Was du trägst, sehen alle an
+            <strong>Shop:</strong> Du findest ihn in der <Link to="/shop">Leiste unten</Link>. Was du trägst, sehen alle an
             deinem Profilbild.
           </li>
           <li>

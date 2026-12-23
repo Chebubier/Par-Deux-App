@@ -20,6 +20,12 @@ const icons = {
       <path d="M12 8v8M8 12h8" />
     </svg>
   ),
+  shop: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 8h14l1 12H4L5 8z" />
+      <path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4" />
+    </svg>
+  ),
   anleitung: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />
@@ -28,13 +34,13 @@ const icons = {
   ),
 }
 
-/** Feste Leiste am unteren Rand: Profil, Rangliste, Match, So geht's. */
+/** Feste Leiste am unteren Rand: Profil, Rangliste, Match, Shop, So geht's. */
 export default function TabBar({ inviteCount }: Props) {
   const { pathname } = useLocation()
   const matchActive = pathname === '/' || pathname.startsWith('/match')
   return (
     <nav className="tabbar">
-      <NavLink to="/profil" className={({ isActive }) => (isActive || pathname === '/shop' ? 'active' : '')}>
+      <NavLink to="/profil" className={({ isActive }) => (isActive ? 'active' : '')}>
         {icons.profil}
         <span>Profil</span>
       </NavLink>
@@ -48,6 +54,10 @@ export default function TabBar({ inviteCount }: Props) {
           {inviteCount > 0 && <span className="tab-badge">{inviteCount}</span>}
         </span>
         <span>Match</span>
+      </NavLink>
+      <NavLink to="/shop" className={({ isActive }) => (isActive ? 'active' : '')}>
+        {icons.shop}
+        <span>Shop</span>
       </NavLink>
       <NavLink to="/anleitung" className={({ isActive }) => (isActive ? 'active' : '')}>
         {icons.anleitung}
