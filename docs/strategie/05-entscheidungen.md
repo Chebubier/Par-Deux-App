@@ -30,4 +30,7 @@
 | 22.12.2026 | Gestartete Matches werden nach 20 Minuten ohne Eintrag automatisch ohne Wertung abgebrochen (Prüfung minütlich in der Datenbank per `pg_cron`). | Max |
 | 22.12.2026 | Datenbank bleibt so schlank wie möglich und räumt täglich auf. Abgebrochene Matches und nie gestartete Einladungen werden nach 7 Tagen gelöscht, beendete Matches nie. | Max |
 | 23.12.2026 | Alle Profilbilder tragen über die Feiertage eine Weihnachtsmütze, die ab 7. Januar 2027 von selbst verschwindet. | Max |
+| 23.12.2026 | In-Game-Währung **P2 Coins** (Limette): pro gewertetem Match Platz 1 = 10, Platz 2 = 5, Platz 3 = 3, danach 2, jedes Ass +2, Tageslimit 5 gewertete Matches. Alte Matches zählen rückwirkend. Nie mit Echtgeld kaufbar, nur in der App nutzbar. | Max |
+| 23.12.2026 | Shop: 9 Kopfbedeckungen zu 50 und 3 Rahmen zu 80 Coins, sichtbar an allen Profilbildern. Eine eigene Kopfbedeckung ersetzt die Weihnachtsmütze. | Max |
+| 23.12.2026 | Löscht der Admin ein Match, werden dessen Coins zurückgenommen. Das Konto darf ins Minus, gekaufte Artikel bleiben. Der Kontostand wird deshalb aus den Matches berechnet und nicht gespeichert. | Max |
 | 23.12.2026 | Pro-Badge in Signalblau neben dem Namen, überall in der App, sobald ein Rating einmal unter 1,0 lag (angezeigter Wert beginnt mit „0,“). Einmal verdient bleibt es, auch wenn das Rating wieder steigt. Wird aus dem gespeicherten besten Rating (`best_lk`) abgeleitet, nichts Neues in der Datenbank. | Max |

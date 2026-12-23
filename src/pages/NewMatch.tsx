@@ -102,7 +102,7 @@ export default function NewMatch() {
               if (!p) return null
               return (
                 <button key={id} className="chosen-chip" onClick={() => toggle(id)} aria-label={`${p.display_name} entfernen`}>
-                  <Avatar name={p.display_name} url={p.avatar_url} size={24} />
+                  <Avatar name={p.display_name} url={p.avatar_url} look={p} size={24} />
                   <span>
                     <PlayerName name={p.display_name} bestLk={p.best_lk} />
                   </span>
@@ -218,7 +218,7 @@ function PickList({
       {children}
       {players.map((p) => (
         <button key={p.id} className={`pick ${selected.has(p.id) ? 'picked' : ''}`} onClick={() => onToggle(p.id)}>
-          <Avatar name={p.display_name} url={p.avatar_url} size={36} />
+          <Avatar name={p.display_name} url={p.avatar_url} look={p} size={36} />
           <span className="grow left">
             <PlayerName name={p.display_name} bestLk={p.best_lk} />
           </span>

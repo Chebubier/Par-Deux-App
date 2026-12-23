@@ -44,6 +44,13 @@ const ChartIcon = (
   </svg>
 )
 
+const CoinIcon = (
+  <svg viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10 16.5v-9h2.6a2.7 2.7 0 0 1 0 5.4H10" />
+  </svg>
+)
+
 export default function HowTo() {
   return (
     <div className="screen">
@@ -94,6 +101,27 @@ export default function HowTo() {
           </li>
         </ul>
         <RatingExample />
+      </Section>
+
+      <Section icon={CoinIcon} title="P2 Coins und Shop" lead="Gewertete Matches bringen Coins für Kopfbedeckungen und Rahmen.">
+        <ul>
+          <li>
+            <strong>Pro gewertetem Match:</strong> Platz 1 bringt 10 Coins, Platz 2 bringt 5, Platz 3 bringt 3, alle
+            danach 2. Jedes Ass bringt 2 extra.
+          </li>
+          <li>
+            <strong>Tageslimit:</strong> Pro Tag zählen die ersten 5 gewerteten Matches.
+          </li>
+          <li>
+            <strong>Shop:</strong> Du findest ihn in deinem <Link to="/profil">Profil</Link>. Was du trägst, sehen alle an
+            deinem Profilbild.
+          </li>
+          <li>
+            <strong>Gelöschte Matches:</strong> Löscht der Admin ein Match, sind auch dessen Coins weg. Dein Konto kann
+            dadurch ins Minus rutschen, gekaufte Artikel behältst du.
+          </li>
+          <li>P2 Coins gibt es nie für echtes Geld und sie lassen sich nicht auszahlen.</li>
+        </ul>
       </Section>
 
       <p className="muted small center-text">

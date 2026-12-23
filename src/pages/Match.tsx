@@ -23,6 +23,8 @@ import TopLogo from '../components/TopLogo'
 import { ParticipantName, PlayerName, joinNames } from '../components/ProBadge'
 import { resultImageFile, shareFile } from '../lib/shareImage'
 import { useFirstView } from '../lib/motion'
+import CoinAmount from '../components/CoinAmount'
+import { loadMatchCoins, type MatchCoins } from '../lib/shop'
 
 export default function MatchPage() {
   const { id = '' } = useParams()
@@ -209,7 +211,7 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
         <h2>Spieler</h2>
         {data.participants.map((p) => (
           <div key={p.id} className="row player-row">
-            <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
+            <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} look={players.get(p.player_id ?? '')} size={36} />
             <span className="grow">
               <ParticipantName p={p} players={players} />
             </span>
@@ -565,6 +567,11 @@ function Finished({ data, players }: Props) {
   // Ergebnis-Auftritt nur beim ersten Öffnen auf diesem Gerät
   const reveal = useFirstView(`result-${data.match.id}`)
   const winners = ranked.filter((p) => p.place === 1)
+  const [coins, setCoins] = useState<MatchCoins | null>(null)
+
+  useEffect(() => {
+    if (showLk) loadMatchCoins(data.match.id).then(setCoins)
+  }, [showLk, data.match.id])
 
   // Bild schon vorbereiten, damit das Teilen-Menü sofort beim Antippen aufgeht
   useEffect(() => {
@@ -590,7 +597,7 @@ function Finished({ data, players }: Props) {
           <div className="winner-avatars">
             {winners.map((p) => (
               <span key={p.id} className="winner-ring">
-                <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={72} />
+                <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} look={players.get(p.player_id ?? '')} size={72} />
               </span>
             ))}
           </div>
@@ -616,7 +623,7 @@ function Finished({ data, players }: Props) {
             >
               <div className={`result-row ${p.place === 1 ? 'winner' : ''}`}>
                 <span className="place">{p.place}.</span>
-                <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
+                <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} look={players.get(p.player_id ?? '')} size={36} />
                 <span className="grow">
                   <ParticipantName p={p} players={players} />
                 </span>
@@ -630,6 +637,13 @@ function Finished({ data, players }: Props) {
           )
         })}
       </section>
+      {coins && (
+        <Link className="card coin-row" to="/shop">
+          <span className="grow">{coins.counted ? 'Deine P2 Coins' : 'Tageslimit erreicht, keine P2 Coins'}</span>
+          {coins.counted && <CoinAmount value={coins.coins} plus />}
+          <span className="chev">›</span>
+        </Link>
+      )}
       {data.match.rated && !data.match.rating_applied && (
         <p className="muted small center-text">Die Ratings werden gerade berechnet.</p>
       )}

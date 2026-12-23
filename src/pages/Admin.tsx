@@ -194,7 +194,7 @@ function PlayerRow({
   return (
     <div className="row-block">
       <div className="row">
-        <Avatar name={player.display_name} url={player.avatar_url} size={36} />
+        <Avatar name={player.display_name} url={player.avatar_url} look={player} size={36} />
         <div className="grow">
           <div className="name">
             <PlayerName name={player.display_name} bestLk={player.best_lk} />
