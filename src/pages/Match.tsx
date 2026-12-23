@@ -16,10 +16,11 @@ import {
   type MatchData,
   type Participant,
 } from '../lib/matches'
-import { supabase, type Profile } from '../lib/supabase'
+import { isPro, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
 import LkChange from '../components/LkChange'
 import TopLogo from '../components/TopLogo'
+import { ParticipantName, PlayerName, joinNames } from '../components/ProBadge'
 import { resultImageFile, shareFile } from '../lib/shareImage'
 import { useFirstView } from '../lib/motion'
 
@@ -42,7 +43,6 @@ export default function MatchPage() {
 
   useEffect(() => {
     void reload()
-    loadPlayers().then((list) => setPlayers(new Map(list.map((p) => [p.id, p]))))
 
     // Live-Aktualisierung für alle Teilnehmer
     const channel = supabase
@@ -72,6 +72,12 @@ export default function MatchPage() {
       window.removeEventListener('online', online)
     }
   }, [id, reload])
+
+  // Nach der Wertung neu laden, damit ein neu verdientes Pro-Badge sofort erscheint
+  const ratingApplied = data?.match.rating_applied ?? false
+  useEffect(() => {
+    loadPlayers().then((list) => setPlayers(new Map(list.map((p) => [p.id, p]))))
+  }, [ratingApplied])
 
   if (error) {
     return (
@@ -176,13 +182,15 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
     declined: 'abgelehnt',
     expired: 'abgelaufen',
   }
-  const creator = (data.match.created_by && players.get(data.match.created_by)?.display_name) || 'Jemand'
+  const creator = data.match.created_by ? players.get(data.match.created_by) : undefined
 
   return (
     <>
       {me?.invite_status === 'invited' && (
         <section className="card highlight">
-          <h2>{creator} lädt dich ein</h2>
+          <h2>
+            <PlayerName name={creator?.display_name || 'Jemand'} bestLk={creator?.best_lk} /> lädt dich ein
+          </h2>
           <p className="muted small hint">
             {data.match.rated ? 'Gewertetes Match, zählt für dein Rating.' : 'Ungewertetes Match.'}
           </p>
@@ -202,7 +210,9 @@ function Inviting({ data, players, isScorekeeper, myId, reload }: Props) {
         {data.participants.map((p) => (
           <div key={p.id} className="row player-row">
             <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
-            <span className="grow">{participantName(p, players)}</span>
+            <span className="grow">
+              <ParticipantName p={p} players={players} />
+            </span>
             <span className={`status-pill ${p.invite_status}`}>{labels[p.invite_status]}</span>
           </div>
         ))}
@@ -346,7 +356,9 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
       {nextChooser && (
         <section className="card chooser">
           <div className="muted small upper">Nächstes Loch wählt</div>
-          <div className="chooser-name">{participantName(nextChooser, players)}</div>
+          <div className="chooser-name">
+            <ParticipantName p={nextChooser} players={players} />
+          </div>
         </section>
       )}
 
@@ -356,13 +368,14 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
             <h2>Loch {current.number}</h2>
             <span className="muted small">
               Par {PAR} · gewählt von{' '}
-              {participantName(team.find((p) => p.id === current.chosen_by) ?? team[0], players)}
+              <ParticipantName p={team.find((p) => p.id === current.chosen_by) ?? team[0]} players={players} />
             </span>
           </div>
           {team.map((p) => (
             <ScoreRow
               key={p.id}
               name={participantName(p, players)}
+              bestLk={players.get(p.player_id ?? '')?.best_lk}
               total={overOf.get(p.id) ?? 0}
               value={scoreOf(current.id, p.id)}
               editable={isScorekeeper}
@@ -420,7 +433,9 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
           <tbody>
             {standings.map(({ p, total, over }) => (
               <tr key={p.id} className={over === standings[0].over ? 'leader' : ''}>
-                <td>{participantName(p, players)}</td>
+                <td>
+                  <ParticipantName p={p} players={players} />
+                </td>
                 <td>{total}</td>
                 <td className={over <= 0 ? 'under' : ''}>{formatOverPar(over)}</td>
               </tr>
@@ -487,12 +502,14 @@ function Running({ data, players, isScorekeeper, reload, pending, setPending }: 
 
 function ScoreRow({
   name,
+  bestLk,
   total,
   value,
   editable,
   onChange,
 }: {
   name: string
+  bestLk?: number
   total: number
   value: number | null
   editable: boolean
@@ -503,7 +520,9 @@ function ScoreRow({
   return (
     <div className="score-row">
       <span className="grow score-who">
-        <span className="score-name">{name}</span>
+        <span className={`score-name ${isPro(bestLk) ? 'pro' : ''}`}>
+          <PlayerName name={name} bestLk={bestLk} />
+        </span>
         <span className={`score-total ${total < 0 ? 'under' : ''}`}>{formatOverPar(total)} gesamt</span>
       </span>
       {editable && (
@@ -576,7 +595,9 @@ function Finished({ data, players }: Props) {
             ))}
           </div>
           <div className="upper winner-label">{winners.length > 1 ? 'Geteilter Sieg' : 'Sieg'}</div>
-          <div className="winner-name">{winners.map((p) => participantName(p, players)).join(' & ')}</div>
+          <div className="winner-name">
+            {joinNames(winners.map((p) => <ParticipantName p={p} players={players} />), ' & ')}
+          </div>
           <div className="winner-score">
             {formatOverPar((winners[0].total_strokes ?? 0) - PAR * holes)} · {winners[0].total_strokes} Schläge
           </div>
@@ -596,7 +617,9 @@ function Finished({ data, players }: Props) {
               <div className={`result-row ${p.place === 1 ? 'winner' : ''}`}>
                 <span className="place">{p.place}.</span>
                 <Avatar name={participantName(p, players)} url={players.get(p.player_id ?? '')?.avatar_url} size={36} />
-                <span className="grow">{participantName(p, players)}</span>
+                <span className="grow">
+                  <ParticipantName p={p} players={players} />
+                </span>
                 <span className="muted small">{p.total_strokes} Schläge</span>
                 <span className="result-over">{formatOverPar(over)}</span>
               </div>

@@ -15,6 +15,7 @@ import {
 } from '../lib/matches'
 import { LkDelta } from '../components/LkChange'
 import TopLogo from '../components/TopLogo'
+import { ParticipantName, PlayerName, joinNames } from '../components/ProBadge'
 import Avatar from '../components/Avatar'
 
 type MyEntry = {
@@ -99,7 +100,10 @@ export default function Home() {
     .filter((e) => e.invite_status === 'accepted' && e.match.status === 'finished')
     .sort((a, b) => (b.match.finished_at ?? '').localeCompare(a.match.finished_at ?? ''))
     .slice(0, 5)
-  const nameOf = (id: string | null) => (id && players.get(id)?.display_name) || 'Jemand'
+  const nameOf = (id: string | null) => {
+    const p = id ? players.get(id) : undefined
+    return <PlayerName name={p?.display_name || 'Jemand'} bestLk={p?.best_lk} />
+  }
 
   const respond = async (matchId: string, accept: boolean) => {
     setError(null)
@@ -178,7 +182,13 @@ export default function Home() {
                 <PlaceBadge place={e.place} />
                 <span className="grow recent-main">
                   <span className="recent-names">
-                    {others.length ? `mit ${others.map((p) => firstName(participantName(p, players))).join(', ')}` : 'Match'}
+                    {others.length ? (
+                      <>
+                        mit {joinNames(others.map((p) => <ParticipantName p={p} players={players} short />), ', ')}
+                      </>
+                    ) : (
+                      'Match'
+                    )}
                   </span>
                   <span className="recent-meta">
                     {new Date(e.match.finished_at ?? e.match.created_at).toLocaleDateString('de-DE', {
@@ -203,8 +213,6 @@ export default function Home() {
     </div>
   )
 }
-
-const firstName = (name: string) => name.split(' ')[0]
 
 function PlaceBadge({ place }: { place: number | null }) {
   return <span className={`place-badge p${place ?? 0}`}>{place ? `${place}.` : '–'}</span>
@@ -259,7 +267,8 @@ function LiveCard({ data, meId, players }: { data: MatchData; meId: string; play
       </div>
       {next && (
         <div className="live-next">
-          Nächstes Loch wählt <strong>{next.player_id === meId ? 'du' : participantName(next, players)}</strong>
+          Nächstes Loch wählt{' '}
+          <strong>{next.player_id === meId ? 'du' : <ParticipantName p={next} players={players} />}</strong>
         </div>
       )}
     </Link>

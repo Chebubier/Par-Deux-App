@@ -1,5 +1,5 @@
 import { PAR, formatOverPar, participantName, type MatchData } from './matches'
-import { formatLk, type Profile } from './supabase'
+import { formatLk, isPro, type Profile } from './supabase'
 import { P_PATH, SHIELD_PATH, TWO_PATH } from './logoPaths'
 
 /*
@@ -17,6 +17,7 @@ const C = {
   white: '#f4f7f6',
   muted: 'rgba(244,247,246,0.6)',
   red: '#e5675a',
+  pro: '#0a5cff',
 }
 const DISPLAY = "'Barlow Condensed', 'Arial Narrow', sans-serif"
 const SANS = "'Inter Variable', system-ui, sans-serif"
@@ -65,6 +66,24 @@ function fit(ctx: CanvasRenderingContext2D, text: string, max: number) {
   while (t.length > 1 && ctx.measureText(t + '…').width > max) t = t.slice(0, -1)
   return t + '…'
 }
+
+/** Pro-Badge wie in der App: blaues, um 12° geneigtes Schild. x = linke Kante, y = Mitte. */
+function drawPro(ctx: CanvasRenderingContext2D, x: number, y: number, h: number) {
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.transform(1, 0, Math.tan((-12 * Math.PI) / 180), 1, 0, 0)
+  roundRect(ctx, 0, -h / 2, h * PRO_RATIO, h, h * 0.2)
+  ctx.fillStyle = C.pro
+  ctx.fill()
+  ctx.fillStyle = '#ffffff'
+  ctx.font = `800 ${Math.round(h * 0.82)}px ${DISPLAY}`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText('PRO', (h * PRO_RATIO) / 2, h * 0.05)
+  ctx.restore()
+}
+/** Breite des Pro-Badges im Verhältnis zur Höhe */
+const PRO_RATIO = 1.75
 
 export async function renderResultImage(data: MatchData, players: Map<string, Profile>): Promise<Blob> {
   await Promise.all([
@@ -153,10 +172,15 @@ export async function renderResultImage(data: MatchData, players: Map<string, Pr
     const a = aces.get(p.id) ?? 0
     if (a > 0) sub.push(a === 1 ? '1 Ass' : `${a} Asse`)
     const hasRating = showRating && p.lk_before != null && p.lk_after != null
+    const nameSize = Math.min(52, rowH * 0.32)
     ctx.fillStyle = C.white
-    ctx.font = `700 ${Math.round(Math.min(52, rowH * 0.32))}px ${DISPLAY}`
+    ctx.font = `700 ${Math.round(nameSize)}px ${DISPLAY}`
     ctx.textBaseline = 'alphabetic'
-    ctx.fillText(fit(ctx, participantName(p, players).toUpperCase(), right - nameX - 200), nameX, mid - 4)
+    const proH = isPro(players.get(p.player_id ?? '')?.best_lk) ? nameSize * 0.62 : 0
+    const proSpace = proH ? proH * PRO_RATIO + 18 : 0
+    const name = fit(ctx, participantName(p, players).toUpperCase(), right - nameX - 200 - proSpace)
+    ctx.fillText(name, nameX, mid - 4)
+    if (proH) drawPro(ctx, nameX + ctx.measureText(name).width + 16, mid - 4 - nameSize * 0.35, proH)
     ctx.fillStyle = C.muted
     ctx.font = `500 ${Math.round(Math.min(30, rowH * 0.19))}px ${SANS}`
     ctx.fillText(sub.join(' · '), nameX, mid + Math.min(40, rowH * 0.26))
