@@ -1,12 +1,12 @@
 import { isStandalone } from './push'
 
 /**
- * iOS-Fehler (WebKit Bug 313800 / 301994): In Home-Bildschirm-Apps ist der sichtbare
- * Bereich auf manchen iOS-Versionen um die Höhe der Statusleiste kürzer als der
- * Bildschirm. Der fehlende Streifen liegt unten und ist für die Seite unerreichbar.
- * Dann liegt das Seitenende ohnehin schon über dem Home-Balken, und der zusätzliche
- * Abstand env(safe-area-inset-bottom) unter der Navigationsleiste wäre doppelt.
- * Wir messen die Lücke und setzen dann die Klasse "vp-short" am <html>.
+ * iOS-Fehler (WebKit Bug 301108 / 301994 / 313800): Home-Bildschirm-Apps starten um die Höhe der
+ * Statusleiste zu kurz, der fehlende Streifen liegt unten und ist für die Seite unerreichbar.
+ * Die min-height auf html (styles.css) bringt iOS dazu, den ganzen Bildschirm freizugeben, kurz
+ * nach dem Start kommt dann ein "resize". Solange (oder falls) das nicht passiert, endet die Seite
+ * schon über dem Home-Balken: Dann setzen wir die Klasse "vp-short" am <html>, und die
+ * Navigationsleiste lässt ihren Abstand zum Home-Balken weg.
  */
 export function watchViewport() {
   const check = () => {
@@ -19,4 +19,5 @@ export function watchViewport() {
   check()
   window.addEventListener('resize', check)
   window.addEventListener('orientationchange', check)
+  window.visualViewport?.addEventListener('resize', check)
 }
