@@ -273,6 +273,23 @@ input:focus {
   color: var(--white);
 }
 
+.avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+/* Ragt absichtlich über das Profilbild hinaus */
+.santa-hat {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
 .avatar {
   border-radius: 50%;
   object-fit: cover;
@@ -1743,12 +1760,11 @@ input.search {
 }
 .avatar-stack .avatar {
   border: 2px solid var(--surface);
-  margin-left: -5px;
   font-size: 0.6rem !important;
   letter-spacing: -0.02em;
 }
-.avatar-stack .avatar:first-child {
-  margin-left: 0;
+.avatar-stack .avatar-wrap + .avatar-wrap {
+  margin-left: -5px;
 }
 .live-card .avatar-stack .avatar {
   border-color: var(--emerald-darker);
@@ -1853,6 +1869,7 @@ input.search {
   min-width: 0;
 }
 .podium-avatar {
+  display: flex;
   position: relative;
   border-radius: 50%;
   padding: 3px;
@@ -1975,6 +1992,7 @@ input.search {
   margin-bottom: 6px;
 }
 .winner-ring {
+  display: flex;
   border-radius: 50%;
   padding: 3px;
   background: var(--accent);
