@@ -23,6 +23,7 @@ import Badges from '../components/Badges'
 import Avatar from '../components/Avatar'
 import LkChart from '../components/LkChart'
 import TopLogo from '../components/TopLogo'
+import { PlayerName } from '../components/ProBadge'
 
 export default function Player() {
   const { profile: me, refreshProfile, signOut } = useAuth()
@@ -67,7 +68,9 @@ export default function Player() {
           <section className="card profile-head">
             <Avatar name={player.display_name} url={player.avatar_url} size={88} />
             <div className="grow">
-              <div className="name big-name">{player.display_name}</div>
+              <div className="name big-name">
+                <PlayerName name={player.display_name} bestLk={player.best_lk} />
+              </div>
               <div className="lk-value">
                 <span className="lk-label">Rating</span>
                 <RatingShield lk={player.lk} />
@@ -199,7 +202,9 @@ function H2hSide({
         {state !== 'even' && <span className="h2h-arrow">{state === 'up' ? '▲' : '▼'}</span>}
       </div>
       <div className="h2h-wins">{wins}</div>
-      <div className="muted small">{label}</div>
+      <div className="muted small">
+        <PlayerName name={label} bestLk={player.best_lk} />
+      </div>
     </div>
   )
 }
@@ -218,7 +223,9 @@ function OpponentList({ records, players }: { records: HeadToHead[]; players: Pr
         return (
           <Link key={r.opponent} className="list-link" to={`/spieler/${r.opponent}`}>
             <Avatar name={r.player!.display_name} url={r.player!.avatar_url} size={32} />
-            <span className="grow">{r.player!.display_name}</span>
+            <span className="grow">
+              <PlayerName name={r.player!.display_name} bestLk={r.player!.best_lk} />
+            </span>
             <span className={`h2h-score ${state}`}>
               {state === 'up' ? '▲ ' : state === 'down' ? '▼ ' : ''}
               {r.wins}:{r.losses}

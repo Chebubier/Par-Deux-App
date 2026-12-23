@@ -6,6 +6,7 @@ import { loadPlayers, rpc } from '../lib/matches'
 import { formatLk, supabase, type Profile } from '../lib/supabase'
 import Avatar from '../components/Avatar'
 import TopLogo from '../components/TopLogo'
+import { PlayerName } from '../components/ProBadge'
 
 export default function NewMatch() {
   const { profile } = useAuth()
@@ -102,7 +103,9 @@ export default function NewMatch() {
               return (
                 <button key={id} className="chosen-chip" onClick={() => toggle(id)} aria-label={`${p.display_name} entfernen`}>
                   <Avatar name={p.display_name} url={p.avatar_url} size={24} />
-                  <span>{p.display_name}</span>
+                  <span>
+                    <PlayerName name={p.display_name} bestLk={p.best_lk} />
+                  </span>
                   <span className="x">×</span>
                 </button>
               )
@@ -216,7 +219,9 @@ function PickList({
       {players.map((p) => (
         <button key={p.id} className={`pick ${selected.has(p.id) ? 'picked' : ''}`} onClick={() => onToggle(p.id)}>
           <Avatar name={p.display_name} url={p.avatar_url} size={36} />
-          <span className="grow left">{p.display_name}</span>
+          <span className="grow left">
+            <PlayerName name={p.display_name} bestLk={p.best_lk} />
+          </span>
           <span className="muted small">Rating {formatLk(p.lk)}</span>
           <span className="check">{selected.has(p.id) ? '✓' : ''}</span>
         </button>

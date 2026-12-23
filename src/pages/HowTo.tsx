@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import TopLogo from '../components/TopLogo'
+import { ProBadge } from '../components/ProBadge'
 
 /** Aufklappbarer Abschnitt: Icon, Titel und ein kurzer Satz, Details erst beim Antippen. */
 function Section({ icon, title, lead, children, open }: { icon: ReactNode; title: string; lead: string; children: ReactNode; open?: boolean }) {
@@ -88,6 +89,9 @@ export default function HowTo() {
           <li>Jedes Match wird als Duelle gegen jeden Mitspieler gerechnet. Gleichauf zählt als halber Sieg.</li>
           <li>Schlägst du einen Stärkeren, gewinnst du viel. Gegen einen Schwächeren gibt es wenig, aber immer etwas.</li>
           <li>Bis 10 Löcher zählt jedes Match gleich, längere Matches etwas mehr.</li>
+          <li>
+            Wer einmal ein Rating unter 1,0 erreicht, trägt für immer das <ProBadge bestLk={0} /> Badge neben dem Namen.
+          </li>
         </ul>
         <RatingExample />
       </Section>
