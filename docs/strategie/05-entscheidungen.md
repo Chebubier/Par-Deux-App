@@ -35,3 +35,4 @@
 | 23.12.2026 | Löscht der Admin ein Match, werden dessen Coins zurückgenommen. Das Konto darf ins Minus, gekaufte Artikel bleiben. Der Kontostand wird deshalb aus den Matches berechnet und nicht gespeichert. | Max |
 | 23.12.2026 | Pro-Badge in Signalblau neben dem Namen, überall in der App, sobald ein Rating einmal unter 1,0 lag (angezeigter Wert beginnt mit „0,“). Einmal verdient bleibt es, auch wenn das Rating wieder steigt. Wird aus dem gespeicherten besten Rating (`best_lk`) abgeleitet, nichts Neues in der Datenbank. | Max |
 | 23.12.2026 | Rahmen kosten **100 statt 80 Coins** (Migration 017). Der Shop ist ein eigener Bereich in der Navigationsleiste. | Max |
+| 23.12.2026 | Kopfbedeckungen im Shop im Comic-Look (dunkle Konturen, klare Farbflächen, grobe Rippen und Nähte) und ohne Schatten auf dem Profilbild. Formen, Farben und Sitz bleiben. | Wirkte mit Schatten wie schlecht hineinmontiert |
