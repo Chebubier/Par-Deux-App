@@ -9,7 +9,7 @@
 - **Ein Sieg bringt immer etwas**, auch gegen einen viel schwächeren Gegner (z. B. LK 1,0 schlägt LK 19,0 → etwa +0,2). Der Verlierer verliert dann ebenso leicht.
 - **Gleichstand = halber Sieg.**
 - **Lochgewichtung:** Bis 10 Löcher zählt jedes Match gleich, darüber steigt das Gewicht leicht.
-- **Mindestens 5 Löcher** für ein gewertetes Match. Ungewertete Matches sind jederzeit möglich.
+- **Mindestens 6 Löcher** für jedes Match, die Zahl steht vor dem Start fest. Ungewertete Matches sind jederzeit möglich.
 
 ## Berechnung (direkt auf der LK-Skala)
 Ein Match mit n Spielern wird als **alle paarweisen Duelle** gewertet (bei 4 Spielern 6 Duelle).
@@ -49,8 +49,8 @@ Der Gewinner verbessert sich um x, der Verlierer verschlechtert sich um x. Das i
 Im letzten Fall verliert der Favorit etwas, weil von ihm ein Sieg erwartet wurde.
 
 ## Regeln rund um die Wertung
-- **Gewertet** wird ein Match nur, wenn es mit mindestens 5 Löchern beendet wird und nur Spieler mit Account teilnehmen.
-- Unter 5 Löchern kann ein Match nur **ungewertet abgebrochen** werden.
+- **Gewertet** wird ein Match nur, wenn alle geplanten Löcher (mindestens 6) gespielt sind und nur Spieler mit Account teilnehmen.
+- Vor dem letzten geplanten Loch kann ein Match nur **ungewertet abgebrochen** werden.
 - **Abbruch** ist jederzeit möglich (z. B. wenn jemand spontan ausscheidet); dann keine Wertung.
 - **Ungewertete Matches** (auch mit Gästen ohne Account) zählen nicht für LK und Statistiken.
 - Runden müssen nicht vollständig sein.

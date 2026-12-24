@@ -24,16 +24,16 @@
 
 ### 3. Während des Matches
 - Scorekarte als Tabelle: Zeilen = Löcher, Spalten = Spieler.
-- „+ Loch“ fügt ein Loch hinzu (Par 2 fix).
+- Die Lochanzahl (6 bis 36) legt der Ersteller beim Anlegen fest. „Weiter zu Loch X“ öffnet das nächste Loch (Par 2 fix).
 - **Wer wählt als Nächstes?** Die App bestimmt beim Start **zufällig**, wer das erste Loch auswählt, danach geht es **reihum**. Die App zeigt deutlich an, wer gerade dran ist, und speichert pro Loch, wer es gewählt hat. Runden müssen nicht vollständig sein.
-- Pro Loch und Spieler: Schläge mit großen +/– Buttons eintragen.
+- Pro Loch und Spieler: Schläge mit großen +/– Buttons eintragen, 2 ist immer vorausgewählt.
 - Laufende Summe: Schläge gesamt und **+/– zu Par**.
 - Nur der Scorekeeper schreibt. Die anderen können die Scorekarte live ansehen (Lesen).
 - **Offline-Puffer:** Eingaben werden sofort lokal auf dem Handy gespeichert und bei Netz synchronisiert. Bei einem einzigen Schreiber ist das einfach und schützt vor Funklöchern.
 
 ### 4. Match abschließen
 - Scorekeeper tippt „Match beenden“. **Keine Bestätigung** durch die Mitspieler nötig.
-- „Beenden“ mit Wertung erst ab **5 Löchern**. Darunter gibt es nur „Abbrechen (ohne Wertung)“.
+- „Beenden“ erst nach dem letzten geplanten Loch. Davor gibt es nur „Abbrechen (ohne Wertung)“.
 - „Abbrechen (ohne Wertung)“ ist jederzeit möglich, z. B. wenn jemand spontan ausscheidet.
 - LK-Berechnung **nur nach Platzierung** (siehe `03-ranglisten-system.md`), einmalig und atomar auf dem Server.
 - Ergebnisübersicht: Platzierung, +/– Par, LK alt → neu.

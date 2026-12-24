@@ -7,7 +7,7 @@
 - Backend: **Supabase Free**, Frontend auf **GitHub Pages**, **ein öffentliches Repository**.
 - Login: Vor- und Nachname + Passwort, ohne E-Mail. Admin: Freigabe, Passwort-Reset, Sandbox. Doppelte Namen: Admin bekommt Hinweis und ergänzt den Namen.
 - Match-Start mit denen, die schon zugestimmt haben. Keine Bestätigung des Endergebnisses.
-- Abbruch ohne Wertung jederzeit möglich. Gewertet ab 5 Löchern. Ungewertete Matches (auch mit Gästen) möglich.
+- Abbruch ohne Wertung jederzeit möglich. Mindestens 6 Löcher, Zahl steht vorher fest (seit 23.12.2026, vorher ab 5 gewertet). Ungewertete Matches (auch mit Gästen) möglich.
 - Lochwahl: erster Wähler zufällig, dann reihum, App zeigt an, wer dran ist. Runden müssen nicht vollständig sein.
 - LK: nur Platzierung, Bereich 0,0–20,0, Start 15,0, spürbare Veränderung, Mindestgewinn bei Sieg, Gleichstand = halber Sieg, leichte Lochgewichtung ab 10 Löchern.
 - Statistiken: LK-Verlauf, Siege, Matches, beste LK, Head-to-Head mit grünem/rotem Dreieck.
