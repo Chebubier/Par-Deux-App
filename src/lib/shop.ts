@@ -8,14 +8,14 @@ import beanie3 from '../assets/shop/beanie3.webp'
 import visor1 from '../assets/shop/visor1.webp'
 import visor2 from '../assets/shop/visor2.webp'
 import visor3 from '../assets/shop/visor3.webp'
-import diamant from '../assets/shop/diamant.webp'
-import feuer from '../assets/shop/feuer.webp'
-import stern from '../assets/shop/stern.webp'
+import holz from '../assets/shop/holz.webp'
+import golfball from '../assets/shop/golfball.webp'
+import fairway from '../assets/shop/fairway.webp'
 
 export type ItemKind = 'hat' | 'frame'
 export type Item = { id: string; kind: ItemKind; name: string; image: string }
 
-/** Namen und Bilder der Artikel. Die Preise stehen in der Datenbank (shop_items, Migration 016). */
+/** Namen und Bilder der Artikel. Die Preise stehen in der Datenbank (shop_items, Migration 019). */
 export const ITEMS: Item[] = [
   { id: 'cap1', kind: 'hat', name: 'Cap Teal', image: cap1 },
   { id: 'cap2', kind: 'hat', name: 'Cap Schwarz', image: cap2 },
@@ -26,9 +26,9 @@ export const ITEMS: Item[] = [
   { id: 'visor1', kind: 'hat', name: 'Visor Weiß', image: visor1 },
   { id: 'visor2', kind: 'hat', name: 'Visor Blau', image: visor2 },
   { id: 'visor3', kind: 'hat', name: 'Visor Pink', image: visor3 },
-  { id: 'diamant', kind: 'frame', name: 'Diamant', image: diamant },
-  { id: 'feuer', kind: 'frame', name: 'Feuer', image: feuer },
-  { id: 'stern', kind: 'frame', name: 'Stern', image: stern },
+  { id: 'holz', kind: 'frame', name: 'Holz', image: holz },
+  { id: 'golfball', kind: 'frame', name: 'Golfball', image: golfball },
+  { id: 'fairway', kind: 'frame', name: 'Fairway', image: fairway },
 ]
 
 const byId = new Map(ITEMS.map((i) => [i.id, i]))

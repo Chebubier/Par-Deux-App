@@ -37,3 +37,5 @@
 | 23.12.2026 | Rahmen kosten **100 statt 80 Coins** (Migration 017). Der Shop ist ein eigener Bereich in der Navigationsleiste. | Max |
 | 23.12.2026 | Kopfbedeckungen im Shop im Comic-Look (dunkle Konturen, klare und matte Farbflächen, grobe Rippen, Nähte nur angedeutet) und ohne Schatten auf dem Profilbild. Formen, Farben und Sitz bleiben. | Wirkte mit Schatten wie schlecht hineinmontiert |
 | 23.12.2026 | Die Lochanzahl legt der Ersteller **vor dem Match** fest, mindestens 6 (vorher offen, gewertet ab 5). Kein „Loch hinzufügen“ mehr, 2 Schläge sind bei jedem Loch vorausgewählt. Im laufenden Match steht nur noch groß, wer **gerade** aussucht (Migration 018). | Max |
+| 24.12.2026 | Neue, dezentere Rahmen im Comic-Look: **Holz** (mit Efeu), **Golfball**, **Fairway**. Sie ersetzen Diamant, Feuer und Stern, gekaufte alte Rahmen werden ohne Aufpreis umgetauscht (Migration 019). | Max |
+| 24.12.2026 | Preise verdoppelt: Kopfbedeckungen **100**, Rahmen **200** Coins. Frühere Käufe behalten ihren bezahlten Preis. | Max |
