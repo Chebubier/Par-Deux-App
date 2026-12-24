@@ -28,7 +28,7 @@ export default function Avatar({ name, url, size = 44, look, santa = true }: Pro
   // Unter einer Kopfbedeckung rücken die Initialen nach unten, damit sie lesbar bleiben
   const fallbackStyle = hat ? { ...style, fontSize: size * 0.35, paddingTop: size * 0.28 } : style
   return (
-    <span className={`avatar-wrap ${frame && size <= 44 ? 'framed-small' : ''}`}>
+    <span className={`avatar-wrap ${frame ? 'framed' : ''}`}>
       {url ? (
         <img className="avatar" src={url} alt={name} style={style} />
       ) : (

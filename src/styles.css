@@ -300,9 +300,9 @@ input:focus {
   pointer-events: none;
 }
 
-/* In Listen etwas kleiner, damit der Rahmen nicht an den Namen stößt */
-.avatar-wrap.framed-small {
-  transform: scale(0.88);
+/* Der Rahmen ersetzt den dunklen Rand, den Bilder auf Podium und in Stapeln haben */
+.avatar-wrap.framed .avatar {
+  border: none !important;
 }
 
 /* Artikel aus dem Shop: ragen über das Bild hinaus, die Bildmitte ist die Mitte des Profilbilds */
